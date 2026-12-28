@@ -1,0 +1,297 @@
+{
+  "id": "checkpoint_n5_m4",
+  "moduleId": "m4",
+  "moduleNumber": 4,
+  "titleRu": "Контрольная модуля 4 · Простой стиль",
+  "subtitleRu": "15 заданий по урокам 16–20: ない-форма, субстантивация の/こと, た-форма, простой стиль, 〜と思う/言う, определительные придаточные и 〜とき",
+  "passPercent": 80,
+  "isFinalExam": false,
+  "questions": [
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильную ない-форму глагола 会う (あう — встречаться):",
+      "promptJp": "会う → ＿＿",
+      "audioText": null,
+      "options": [
+        "会あない",
+        "会わない",
+        "会ない",
+        "会いない"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Глаголы 1-го спряжения на う перед ない всегда меняют う на わ: 会う → 会わない."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильную форму: «Завтра выходной, поэтому не обязательно идти в компанию»:",
+      "promptJp": "あしたは 休日ですから、会社へ ＿＿。",
+      "audioText": null,
+      "options": [
+        "行かないでください",
+        "行かなければなりません",
+        "行かなくてもいいです",
+        "行ってはいけません"
+      ],
+      "correctIndex": 2,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Отсутствие обязанности («можно не идти / не обязательно») выражается через V-ない (без い) + くてもいいです: 行かなくてもいいです."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Заполни пропуск для вежливой просьбы «Пожалуйста, не трогайте этот фотоаппарат» (触る → 触ら＿＿):",
+      "promptJp": "この カメラに 触ら＿＿。",
+      "audioText": null,
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "ないでください",
+        "naidekudasai",
+        "naide kudasai"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Вежливая отрицательная просьба: V-ない + でください → 触らないでください."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Как правильно сказать «Аня умеет читать японские книги»?",
+      "promptJp": "アーニャさんは 日本語の 本を ＿＿。",
+      "audioText": null,
+      "options": [
+        "読むことが できます",
+        "読みますことが できます",
+        "読むのが できます",
+        "読んだことが できます"
+      ],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Способность выражается строго через словарную форму + ことが できます: 読むことが できます."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильную форму перед 前に («Вчера перед ужином я помыла руки»):",
+      "promptJp": "きのう 晩ご飯を ＿＿前に、手を 洗いました。",
+      "audioText": null,
+      "options": [
+        "食べた",
+        "食べます",
+        "食べる",
+        "食べて"
+      ],
+      "correctIndex": 2,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Перед 前に глагол ВСЕГДА стоит в словарной форме (食べる前に), даже если предложение рассказывает о прошлом!"
+    },
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Выбери верную た-форму глагола 行く (いく — идти/ехать):",
+      "promptJp": "行く → ＿＿",
+      "audioText": null,
+      "options": [
+        "行いた",
+        "行った",
+        "行んだ",
+        "行きた"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "行く — единственное исключение среди глаголов на く: 行って → 行った (а не 行いた!)."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Заверши вопрос о жизненном опыте «Ты когда-нибудь бывал в Киото?» (京都へ 行った＿＿ありますか):",
+      "promptJp": "京都へ 行った＿＿ありますか。",
+      "audioText": null,
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "ことが",
+        "kotoga",
+        "koto ga"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Конструкция жизненного опыта: V-た + ことが ありますか → 京都へ 行ったことが ありますか."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Какой вариант грамматически ВЕРЕН для «В воскресенье я читаю, гуляю и отдыхаю»?",
+      "promptJp": "日曜日は ＿＿。",
+      "audioText": null,
+      "options": [
+        "本を 読んだり、散歩したり します",
+        "本を 読んたり、散歩したり します",
+        "本を 読んだり、散歩します",
+        "本を 読むたり、散歩するたり します"
+      ],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "読む → 読んだ → 読んだり (звонкое だり!), 散歩する → 散歩したり, и в конце обязательно замыкающий глагол します!"
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильный совет «Лучше не пить много кофе на ночь»:",
+      "promptJp": "夜は あまり コーヒーを ＿＿。",
+      "audioText": null,
+      "options": [
+        "飲まなかったほうが いいです",
+        "飲まないほうが いいです",
+        "飲んだほうが いいです",
+        "飲みないほうが いいです"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Для отрицательного совета используется настоящая ない-форма: V-ない + ほうがいいです → 飲まないほうが いいです."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Заполни пропуск в мнении «Я думаю, что Кэн — хороший друг» (友達 — существительное!):",
+      "promptJp": "ケンは いい 友達＿＿思います。",
+      "audioText": null,
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "だと",
+        "dato",
+        "da to"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "После существительных и な-прилагательных перед と 思います обязательно ставится связка だ: 友達だと 思います."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильную частицу внутри определительного придаточного («Роман, который написал мой друг»):",
+      "promptJp": "これは 友達＿＿ 書いた 小説です。",
+      "audioText": null,
+      "options": [
+        "は",
+        "を",
+        "が",
+        "で"
+      ],
+      "correctIndex": 2,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Внутри определительного придаточного исполнитель действия помечается частицей が (или の), но не は: 友達が 書いた 小説."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "По дороге домой (ДО прихода домой) Аня покупает хлеб у станции. Какая форма нужна перед とき?",
+      "promptJp": "うちへ ＿＿ とき、駅で パンを 買います。",
+      "audioText": null,
+      "options": [
+        "帰った",
+        "帰る",
+        "帰って",
+        "帰ります"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Покупка происходит по дороге, ДО того как человек вернулся домой → словарная форма 帰る とき! (А 帰った とき значило бы уже после прихода домой.)"
+    },
+    {
+      "phase": "C",
+      "kind": "TILE_ORDER",
+      "promptRu": "Собери фразу: «После того как посмотрю фильм, вернусь домой»:",
+      "promptJp": "",
+      "audioText": null,
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [
+        "映画",
+        "を",
+        "見た",
+        "後で、",
+        "うちへ 帰ります"
+      ],
+      "acceptedTileOrders": [
+        [
+          "映画",
+          "を",
+          "見た",
+          "後で、",
+          "うちへ 帰ります"
+        ]
+      ],
+      "explanationRu": "V-た + 後で (映画を 見た 後で) = «после того как посмотрю фильм», затем главное действие うちへ 帰ります."
+    },
+    {
+      "phase": "C",
+      "kind": "TILE_ORDER",
+      "promptRu": "Собери фразу: «Книга, которую я вчера купила в книжном, очень интересная»:",
+      "promptJp": "",
+      "audioText": null,
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [
+        "きのう",
+        "書店で 買った",
+        "本",
+        "は",
+        "とても 面白いです"
+      ],
+      "acceptedTileOrders": [
+        [
+          "きのう",
+          "書店で 買った",
+          "本",
+          "は",
+          "とても 面白いです"
+        ]
+      ],
+      "explanationRu": "Определительное придаточное きのう 書店で 買った стоит прямо перед 本 без の, затем тема は и сказуемое とても 面白いです."
+    },
+    {
+      "phase": "C",
+      "kind": "LISTENING",
+      "promptRu": "Прослушай сообщение Кэна и выбери верное утверждение:",
+      "promptJp": "",
+      "audioText": "あしたの 会議は 九時からだから、八時五十分までに 来なければならないよ。でも、新しい ノートは 買わなくてもいいよ。",
+      "options": [
+        "Нужно прийти к 9:00 и обязательно купить новую тетрадь.",
+        "Нужно прийти к 8:50, а новую тетрадь покупать не обязательно.",
+        "Не нужно приходить на встречу, но нужно купить новую тетрадь.",
+        "Встреча начнётся в 8:50, и опаздывать можно."
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Прозвучало: 「八時五十分までに 来なければならないよ。でも、新しい ノートは 買わなくてもいいよ」 — «Нужно прийти к 8:50, но новую тетрадь покупать не обязательно».",
+      "audioReading": "あしたのかいぎわくじからだから、はちじごじゅっぷんまでにこなければならないよ。でも、あたらしいのーとわかわなくてもいいよ。"
+    }
+  ]
+}

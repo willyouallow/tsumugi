@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tsumugi</string>
+    <string name="tab_library">Чтение</string>
+    <string name="tab_study">Учёба</string>
+    <string name="tab_dictionary">Словарь</string>
+    <string name="tab_progress">Граф</string>
+    <string name="process_text_label">Tsumugi · Словарь</string>
+</resources>

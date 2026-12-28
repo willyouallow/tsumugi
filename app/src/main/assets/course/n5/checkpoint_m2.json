@@ -1,0 +1,271 @@
+{
+  "id": "checkpoint_n5_m2",
+  "moduleId": "m2",
+  "moduleNumber": 2,
+  "titleRu": "Контрольная модуля 2 · Действия и описания",
+  "subtitleRu": "15 заданий по урокам 6–10: 3 группы глаголов, を/で, 〜ませんか/ましょう, あげる/もらう/くれる, もう/まだ, い/な-прилагательные, が好き/分かる, から, счётчики, だけ и しか〜ない.",
+  "passPercent": 80,
+  "isFinalExam": false,
+  "questions": [
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Выбери верную форму ます от глагола 待つ (まつ — ждать, 1-я группа годан):",
+      "promptJp": "待つ → ＿＿",
+      "audioText": "まちます",
+      "options": [
+        "待ます",
+        "待ちます",
+        "待てます",
+        "待します"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "В 1-й группе слог つ из ряда う переходит в ち из ряда い → 待ちます."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Вставь правильную частицу места активного действия: «Я ем суши в ресторане».",
+      "promptJp": "レストラン【＿＿】寿司を 食べます。",
+      "audioText": "レストランですしをたべます。",
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "で"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "С активными глаголами (食べます, 勉強します, 買います) место действия маркируется частицей で."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Как мягко пригласить друга: «Не выпить ли нам вместе кофе?»",
+      "promptJp": "一緒に コーヒーを ＿＿。",
+      "audioText": "いっしょにコーヒーをのみませんか。",
+      "options": [
+        "飲みます",
+        "飲みませんか",
+        "飲みませんでした",
+        "飲みましたか"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Вежливое приглашение строится через окончание 〜ませんか."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильный глагол дарения: «Мама подарила мне тёплые перчатки».",
+      "promptJp": "母は 私に 手袋を ＿＿。",
+      "audioText": "はははわたしにてぶくろをくれました。",
+      "options": [
+        "あげました",
+        "くれました",
+        "もらいました",
+        "借りました"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Когда даритель передаёт вещь МНЕ (私に), всегда используется くれます / くれました."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Вставь частицу инструмента: «В Японии едят рис палочками».",
+      "promptJp": "日本では 箸【＿＿】ご飯を 食べます。",
+      "audioText": "にほんでははしでごはんをたべます。",
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "で"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Инструмент действия (箸で, はさみで, パソコンで) маркируется частицей で."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери верный отрицательный ответ на вопрос もう 宿題を しましたか:",
+      "promptJp": "いいえ、＿＿。",
+      "audioText": "いいえ、まだです。",
+      "options": [
+        "もう しませんでした",
+        "まだです",
+        "まだ しました",
+        "もう です"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Антоним «уже» (もう〜ました) в отрицании — «ещё нет» (いいえ、まだです)."
+    },
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Поставь い-прилагательное 忙しい («занятой») в прошедшее отрицание («не был занят»):",
+      "promptJp": "きのうは ＿＿ です。",
+      "audioText": "きのうはいそがしくなかったです。",
+      "options": [
+        "忙しくなかった",
+        "忙しいじゃありませんでした",
+        "忙しかったない",
+        "忙しくないでした"
+      ],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Прошедшее отрицание い-прилагательного: い → くなかったです (忙しくなかったです)."
+    },
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильную форму な-прилагательного перед существительным: «тихий парк».",
+      "promptJp": "＿＿ 公園",
+      "audioText": "しずかなこうえん",
+      "options": [
+        "静か 公園",
+        "静かな 公園",
+        "静かい 公園",
+        "静かの 公園"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "な-прилагательные перед существительным всегда берут связку な: 静かな 公園."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильное продолжение после наречия 全然: «Этот экзамен совсем не был сложным».",
+      "promptJp": "この 試験は 全然 ＿＿。",
+      "audioText": "このしけんはぜんぜんむずかしくなかったです。",
+      "options": [
+        "難しかったです",
+        "難しいです",
+        "難しくなかったです",
+        "とても 難しいです"
+      ],
+      "correctIndex": 2,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "全然 («совсем не») всегда требует отрицательной формы сказуемого: 難しくなかったです."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Вставь правильную частицу с 好きです: «Я люблю японскую историю».",
+      "promptJp": "私は 日本の 歴史【＿＿】好きです。",
+      "audioText": "わたしはにほんのれきしがすきです。",
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "が"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "С 好き / 嫌い / 上手 / 下手 / 分かる объект всегда маркируется частицей が."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери верный перевод реплики すみません、土曜日は ちょっと…:",
+      "promptJp": "すみません、土曜日は ちょっと…。",
+      "audioText": "すみません、どようびはちょっと。",
+      "options": [
+        "Извините, в субботу у меня не получится (вежливый отказ).",
+        "В субботу я приду ненадолго.",
+        "В субботу будет немного прохладно.",
+        "В субботу у меня есть немного денег."
+      ],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Недосказанное ちょっと… — стандартный вежливый отказ в японском общении."
+    },
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Как правильно посчитать «3 бутылки молока»?",
+      "promptJp": "牛乳が ＿＿ あります。",
+      "audioText": "ぎゅうにゅうがさんぼんあります。",
+      "options": [
+        "三本 (さんほん)",
+        "三本 (さんぼん)",
+        "三枚 (さんまい)",
+        "三冊 (さんさつ)"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Бутылки считаются на 本; после 三 происходит озвончение → さんぼん."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Вставь частицу «всего лишь» перед отрицанием: «У меня осталась всего одна книга».",
+      "promptJp": "本が 一冊【＿＿】ありません。",
+      "audioText": "ほんがいっさつしかありません。",
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "しか"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Конструкция しか + отрицание (ありません) означает «всего лишь ~ (мало)»."
+    },
+    {
+      "phase": "C",
+      "kind": "TILE_ORDER",
+      "promptRu": "Собери фразу с открытым списком: «В супермаркете купил яблоки, мандарины и прочее».",
+      "promptJp": "",
+      "audioText": "スーパーでりんごやみかんなどをかいました。",
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [
+        "スーパー",
+        "で",
+        "りんごや",
+        "みかんなどを",
+        "買いました。"
+      ],
+      "acceptedTileOrders": [],
+      "explanationRu": "Неполный список: A や B など + を + 買いました."
+    },
+    {
+      "phase": "C",
+      "kind": "LISTENING",
+      "promptRu": "Прослушай фразу и выбери точный смысл:",
+      "promptJp": "🎧 Нажми, чтобы послушать",
+      "audioText": "じかんが ありませんでしたから、サンドイッチだけ たべました。",
+      "options": [
+        "Поскольку не было времени, я съел только сэндвич.",
+        "Поскольку было много времени, я приготовил ужин.",
+        "Я не стал есть сэндвич, потому что он невкусный.",
+        "Я купил сэндвич для Юки."
+      ],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "時間がありませんでしたから (т.к. не было времени) + サンドイッチだけ食べました (съел только сэндвич).",
+      "audioReading": "じかんがありませんでしたから、さんどいっちだけたべました。"
+    }
+  ]
+}

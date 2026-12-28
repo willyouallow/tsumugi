@@ -1,0 +1,1262 @@
+{
+  "n3_ba_hodo": [
+    {
+      "jp": "この町は歩けば歩くほど好きになる。",
+      "reading": "このまちはあるけばあるくほどすきになる。",
+      "ru": "Чем больше я гуляю по этому городу, тем больше он мне нравится.",
+      "en": "The more I walk around this town, the more I like it."
+    },
+    {
+      "jp": "練習すればするほど自信がつく。",
+      "reading": "れんしゅうすればするほどじしんがつく。",
+      "ru": "Чем больше тренируешься, тем увереннее становишься.",
+      "en": "Practice builds confidence."
+    }
+  ],
+  "n3_baai": [
+    {
+      "jp": "道に迷った場合は、ここに電話してください。",
+      "reading": "みちにまよったばあいは、ここにでんわしてください。",
+      "ru": "Если заблудитесь, позвоните сюда.",
+      "en": "If you get lost, call this number."
+    },
+    {
+      "jp": "雨の場合は体育館に集まります。",
+      "reading": "あめのばあいはたいいくかんにあつまります。",
+      "ru": "В случае дождя собираемся в спортзале.",
+      "en": "If it rains, we meet in the gym."
+    }
+  ],
+  "n3_beki_da": [
+    {
+      "jp": "約束したことは守るべきだ。",
+      "reading": "やくそくしたことはまもるべきだ。",
+      "ru": "Обещания следует выполнять.",
+      "en": "You should keep your promises."
+    },
+    {
+      "jp": "人を見た目で判断すべきではない。",
+      "reading": "ひとをみためではんだんすべきではない。",
+      "ru": "Не следует судить людей по внешности.",
+      "en": "We should not judge people by appearances."
+    }
+  ],
+  "n3_dake_de_naku": [
+    {
+      "jp": "姉は英語だけでなく手話もできる。",
+      "reading": "あねはえいごだけでなくしゅわもできる。",
+      "ru": "Сестра владеет и английским, и жестовым языком.",
+      "en": "My sister knows both English and sign language."
+    },
+    {
+      "jp": "味だけでなく香りもいい。",
+      "reading": "あじだけでなくかおりもいい。",
+      "ru": "И вкус, и аромат превосходны.",
+      "en": "It tastes and smells good."
+    }
+  ],
+  "n3_darake": [
+    {
+      "jp": "猫が帰ってきた。足が泥だらけだ。",
+      "reading": "ねこがかえってきた。あしがどろだらけだ。",
+      "ru": "Кот вернулся с лапами в грязи.",
+      "en": "The cat is back with muddy paws."
+    },
+    {
+      "jp": "古い机は傷だらけだった。",
+      "reading": "ふるいつくえはきずだらけだった。",
+      "ru": "Старый стол был весь в царапинах.",
+      "en": "The old desk was covered in scratches."
+    }
+  ],
+  "n3_furi_wo_suru": [
+    {
+      "jp": "弟は寝たふりをした。",
+      "reading": "おとうとはねたふりをした。",
+      "ru": "Брат притворился спящим.",
+      "en": "My brother pretended to be asleep."
+    },
+    {
+      "jp": "知らないふりをしないで。",
+      "reading": "しらないふりをしないで。",
+      "ru": "Не притворяйся, что не знаешь.",
+      "en": "Do not pretend you do not know."
+    }
+  ],
+  "n3_gachi": [
+    {
+      "jp": "忙しいと朝ご飯を抜きがちだ。",
+      "reading": "いそがしいとあさごはんをぬきがちだ。",
+      "ru": "Когда я занят, часто пропускаю завтрак.",
+      "en": "I tend to skip breakfast when busy."
+    },
+    {
+      "jp": "冬は運動不足になりがちだ。",
+      "reading": "ふゆはうんどうふそくになりがちだ。",
+      "ru": "Зимой часто не хватает движения.",
+      "en": "We tend to get too little exercise in winter."
+    }
+  ],
+  "n3_gimi": [
+    {
+      "jp": "今日は少し疲れ気味だ。",
+      "reading": "きょうはすこしつかれぎみだ。",
+      "ru": "Я сегодня немного утомлён.",
+      "en": "I feel a little tired today."
+    },
+    {
+      "jp": "最近、寝不足気味です。",
+      "reading": "さいきん、ねぶそくぎみです。",
+      "ru": "Последнее время я немного недосыпаю.",
+      "en": "I have been a little short of sleep lately."
+    }
+  ],
+  "n3_ippou_de": [
+    {
+      "jp": "駅前は便利な一方で、夜も騒がしい。",
+      "reading": "えきまえはべんりないっぽうで、よるもさわがしい。",
+      "ru": "У станции удобно жить, но даже ночью шумно.",
+      "en": "The station area is convenient but noisy even at night."
+    },
+    {
+      "jp": "兄は静かな一方で、弟はよく話す。",
+      "reading": "あにはしずかないっぽうで、おとうとはよくはなす。",
+      "ru": "Старший брат тихий, а младший разговорчивый.",
+      "en": "The older brother is quiet while the younger talks a lot."
+    }
+  ],
+  "n3_ka_no_you_ni": [
+    {
+      "jp": "まるで春が来たかのように暖かい。",
+      "reading": "まるではるがきたかのようにあたたかい。",
+      "ru": "Так тепло, словно уже весна.",
+      "en": "It is warm as if spring had come."
+    },
+    {
+      "jp": "何もなかったかのように笑った。",
+      "reading": "なにもなかったかのようにわらった。",
+      "ru": "Он улыбнулся как ни в чём не бывало.",
+      "en": "He smiled as if nothing had happened."
+    }
+  ],
+  "n3_kakeru_n3": [
+    {
+      "jp": "何か言いかけて、彼は口を閉じた。",
+      "reading": "なにかいいかけて、かれはくちをとじた。",
+      "ru": "Он начал было что-то говорить, но замолчал.",
+      "en": "He started to say something and fell silent."
+    },
+    {
+      "jp": "駅で転びかけた。",
+      "reading": "えきでころびかけた。",
+      "ru": "Я чуть не упал на станции.",
+      "en": "I nearly fell at the station."
+    }
+  ],
+  "n3_kara_ni_wa": [
+    {
+      "jp": "引き受けたからには最後までやります。",
+      "reading": "ひきうけたからにはさいごまでやります。",
+      "ru": "Раз уж я взялся, доведу дело до конца.",
+      "en": "Having accepted the job, I will see it through."
+    },
+    {
+      "jp": "出るからには勝ちたい。",
+      "reading": "でるからにはかちたい。",
+      "ru": "Раз уж участвую, хочу победить.",
+      "en": "If I enter, I want to win."
+    }
+  ],
+  "n3_kire_nai": [
+    {
+      "jp": "この量は一人では食べ切れない。",
+      "reading": "このりょうはひとりではたべきれない。",
+      "ru": "Мне одному столько не съесть.",
+      "en": "I cannot finish all this by myself."
+    },
+    {
+      "jp": "山道を最後まで歩き切った。",
+      "reading": "さんどうをさいごまであるききった。",
+      "ru": "Я прошёл горную тропу до самого конца.",
+      "en": "I walked the entire mountain trail."
+    }
+  ],
+  "n3_koto_ka": [
+    {
+      "jp": "この日をどれほど待ったことか。",
+      "reading": "このひをどれほどまったことか。",
+      "ru": "Как же долго я ждал этого дня!",
+      "en": "How long I have waited for this day!"
+    },
+    {
+      "jp": "何度やり直したことか。",
+      "reading": "なんどやりなおしたことか。",
+      "ru": "Сколько же раз я переделывал!",
+      "en": "How many times I had to start over!"
+    }
+  ],
+  "n3_koto_kara": [
+    {
+      "jp": "形が星に似ていることから、星の島と呼ばれている。",
+      "reading": "かたちがほしににていることから、ほしのしまとよばれている。",
+      "ru": "Из-за формы его называют Звёздным островом.",
+      "en": "Its shape earned it the name Star Island."
+    },
+    {
+      "jp": "足跡があることから誰かが来たと分かった。",
+      "reading": "あしあとがあることからだれかがきたとわかった。",
+      "ru": "По следам я понял, что кто-то приходил.",
+      "en": "The footprints showed that someone had come."
+    }
+  ],
+  "n3_koto_naku": [
+    {
+      "jp": "彼は一度も休むことなく走った。",
+      "reading": "かれはいちどもやすむことなくはしった。",
+      "ru": "Он бежал без единой остановки.",
+      "en": "He ran without stopping once."
+    },
+    {
+      "jp": "道に迷うことなく着いた。",
+      "reading": "みちにまようことなくついた。",
+      "ru": "Я добрался, ни разу не заблудившись.",
+      "en": "I arrived without losing my way."
+    }
+  ],
+  "n3_koto_ni_wa": [
+    {
+      "jp": "驚いたことに、犬が自分でドアを開けた。",
+      "reading": "おどろいたことに、いぬがじぶんでどあをあけた。",
+      "ru": "К моему удивлению, пёс сам открыл дверь.",
+      "en": "To my surprise, the dog opened the door itself."
+    },
+    {
+      "jp": "嬉しいことに、全員が集まった。",
+      "reading": "うれしいことに、ぜんいんがあつまった。",
+      "ru": "К моей радости, собрались все.",
+      "en": "To my delight, everyone came."
+    }
+  ],
+  "n3_koto_wa_dekiru_n3": [
+    {
+      "jp": "まだ時間がある。急ぐことはないよ。",
+      "reading": "まだじかんがある。いそぐことはないよ。",
+      "ru": "Время ещё есть. Спешить незачем.",
+      "en": "There is still time. No need to hurry."
+    },
+    {
+      "jp": "そんなに心配することはない。",
+      "reading": "そんなにしんぱいすることはない。",
+      "ru": "Незачем так волноваться.",
+      "en": "There is no need to worry so much."
+    }
+  ],
+  "n3_koto_wa_koto_da_ga": [
+    {
+      "jp": "泳げることは泳げるが、速くはない。",
+      "reading": "およげることはおよげるが、はやくはない。",
+      "ru": "Плавать-то я умею, но медленно.",
+      "en": "I can swim, though not fast."
+    },
+    {
+      "jp": "読めることは読めるが、意味が分からない。",
+      "reading": "よめることはよめるが、いみがわからない。",
+      "ru": "Прочитать могу, а смысла не понимаю.",
+      "en": "I can read it but cannot understand it."
+    }
+  ],
+  "n3_muke_muki": [
+    {
+      "jp": "これは子供向けの地図です。",
+      "reading": "これはこどもむけのちずです。",
+      "ru": "Эта карта предназначена для детей.",
+      "en": "This map is designed for children."
+    },
+    {
+      "jp": "この道は初心者向きだ。",
+      "reading": "このみちはしょしんしゃむきだ。",
+      "ru": "Эта тропа подходит начинающим.",
+      "en": "This trail suits beginners."
+    }
+  ],
+  "n3_ni_chigai_n3_sou_ni_nai": [
+    {
+      "jp": "雨はまだやみそうにない。",
+      "reading": "あめはまだやみそうにない。",
+      "ru": "Дождь пока вряд ли прекратится.",
+      "en": "The rain shows no sign of stopping."
+    },
+    {
+      "jp": "今日中には終わりそうにない。",
+      "reading": "きょうちゅうにはおわりそうにない。",
+      "ru": "За сегодня вряд ли закончим.",
+      "en": "We are unlikely to finish today."
+    }
+  ],
+  "n3_ni_kagira_zu": [
+    {
+      "jp": "学生に限らず、誰でも参加できます。",
+      "reading": "がくせいにかぎらず、だれでもさんかできます。",
+      "ru": "Участвовать могут все, включая тех, кто уже закончил учёбу.",
+      "en": "Anyone can join, students and others alike."
+    },
+    {
+      "jp": "週末に限らず、平日も混んでいる。",
+      "reading": "しゅうまつにかぎらず、へいじつもこんでいる。",
+      "ru": "Людно и по выходным, и по будням.",
+      "en": "It is crowded on weekdays as well as weekends."
+    }
+  ],
+  "n3_ni_kurabete": [
+    {
+      "jp": "去年に比べて雪が少ない。",
+      "reading": "きょねんにくらべてゆきがすくない。",
+      "ru": "Снега меньше, чем в прошлом году.",
+      "en": "There is less snow than last year."
+    },
+    {
+      "jp": "以前に比べて歩くのが速くなった。",
+      "reading": "いぜんにくらべてあるくのがはやくなった。",
+      "ru": "Я стал ходить быстрее, чем раньше.",
+      "en": "I walk faster than I used to."
+    }
+  ],
+  "n3_ni_totte": [
+    {
+      "jp": "私にとってここは第二の故郷だ。",
+      "reading": "わたしにとってここはだいにのこきょうだ。",
+      "ru": "Для меня это вторая родина.",
+      "en": "This is a second home to me."
+    },
+    {
+      "jp": "私にとって大切な一枚です。",
+      "reading": "わたしにとってたいせつないちまいです。",
+      "ru": "Эта фотография мне дорога.",
+      "en": "This photo means a lot to me."
+    }
+  ],
+  "n3_ni_tsuite": [
+    {
+      "jp": "町の歴史について調べています。",
+      "reading": "まちのれきしについてしらべています。",
+      "ru": "Я изучаю историю города.",
+      "en": "I am researching the history of the town."
+    },
+    {
+      "jp": "祭りについて教えてください。",
+      "reading": "まつりについておしえてください。",
+      "ru": "Расскажите о празднике.",
+      "en": "Tell me about the festival."
+    }
+  ],
+  "n3_ni_tsuite_kan_shite": [
+    {
+      "jp": "費用に関して質問があります。",
+      "reading": "ひようにかんしてしつもんがあります。",
+      "ru": "У меня вопрос по поводу расходов.",
+      "en": "I have a question about the cost."
+    },
+    {
+      "jp": "予約に関してお知らせがあります。",
+      "reading": "よやくにかんしておしらせがあります。",
+      "ru": "Есть объявление по поводу бронирования.",
+      "en": "We have news about reservations."
+    }
+  ],
+  "n3_ni_tsuke": [
+    {
+      "jp": "この曲を聞くにつけ、故郷を思い出す。",
+      "reading": "このきょくをきくにつけ、こきょうをおもいだす。",
+      "ru": "Всякий раз, когда слышу эту песню, вспоминаю родные места.",
+      "en": "This song always reminds me of home."
+    },
+    {
+      "jp": "写真を見るにつけ、あの夏を思い出す。",
+      "reading": "しゃしんをみるにつけ、あのなつをおもいだす。",
+      "ru": "При виде фотографии каждый раз вспоминаю то лето.",
+      "en": "The photo always brings back that summer."
+    }
+  ],
+  "n3_ni_yoru_to": [
+    {
+      "jp": "予報によると、午後は晴れるそうだ。",
+      "reading": "よほうによると、ごごははれるそうだ。",
+      "ru": "По прогнозу после обеда прояснится.",
+      "en": "The forecast says it will clear up this afternoon."
+    },
+    {
+      "jp": "新聞によれば、来年橋ができるそうだ。",
+      "reading": "しんぶんによれば、らいねんきょうができるそうだ。",
+      "ru": "По сообщению газеты, мост построят в следующем году.",
+      "en": "The paper says the bridge will be ready next year."
+    }
+  ],
+  "n3_ppoi": [
+    {
+      "jp": "このスープは少し水っぽい。",
+      "reading": "このすーぷはすこしみずっぽい。",
+      "ru": "Этот суп чуть водянистый.",
+      "en": "This soup is a bit watery."
+    },
+    {
+      "jp": "あの子は大人っぽい。",
+      "reading": "あのこはおとなっぽい。",
+      "ru": "Этот ребёнок выглядит по-взрослому.",
+      "en": "That child seems mature."
+    }
+  ],
+  "n3_sae_ba": [
+    {
+      "jp": "地図さえあれば一人で行けます。",
+      "reading": "ちずさえあればひとりでいけます。",
+      "ru": "Была бы карта, я и один доберусь.",
+      "en": "With just a map I can get there alone."
+    },
+    {
+      "jp": "名前さえ分かれば調べられる。",
+      "reading": "なまえさえわかればしらべられる。",
+      "ru": "Если знать хотя бы имя, можно поискать.",
+      "en": "A name is all I need to look it up."
+    }
+  ],
+  "n3_sae_even": [
+    {
+      "jp": "忙しくて昼ご飯を食べる時間さえない。",
+      "reading": "いそがしくてひるごはんをたべるじかんさえない。",
+      "ru": "Столько работы, что даже пообедать некогда.",
+      "en": "I have no time even for lunch."
+    },
+    {
+      "jp": "風の音さえ聞こえない。",
+      "reading": "かぜのおとさえきこえない。",
+      "ru": "Не слышно даже ветра.",
+      "en": "I cannot even hear the wind."
+    }
+  ],
+  "n3_shidai": [
+    {
+      "jp": "日程が決まり次第、ご連絡します。",
+      "reading": "にっていがきまりしだい、ごれんらくします。",
+      "ru": "Свяжусь с вами, как только определятся даты.",
+      "en": "I will contact you as soon as the dates are set."
+    },
+    {
+      "jp": "準備ができ次第、出発します。",
+      "reading": "じゅんびができしだい、しゅっぱつします。",
+      "ru": "Отправимся сразу по готовности.",
+      "en": "We leave as soon as we are ready."
+    }
+  ],
+  "n3_ta_totan": [
+    {
+      "jp": "窓を開けたとたんに鳥が飛び込んできた。",
+      "reading": "まどをあけたとたんにとりがとびこんできた。",
+      "ru": "Едва я открыл окно, как влетела птица.",
+      "en": "A bird flew in the moment I opened the window."
+    },
+    {
+      "jp": "座ったとたんに眠くなった。",
+      "reading": "すわったとたんにねむくなった。",
+      "ru": "Едва я сел, как меня потянуло в сон.",
+      "en": "I got sleepy the moment I sat down."
+    }
+  ],
+  "n3_te_kureru_yokatta": [
+    {
+      "jp": "返事を待ってばかりはいられない。",
+      "reading": "へんじをまってばかりはいられない。",
+      "ru": "Нельзя только и делать, что ждать ответа.",
+      "en": "We cannot just keep waiting for a reply."
+    },
+    {
+      "jp": "悩んでばかりはいられない。",
+      "reading": "なやんでばかりはいられない。",
+      "ru": "Нельзя всё время только переживать.",
+      "en": "I cannot just keep worrying."
+    }
+  ],
+  "n3_to_ittemo": [
+    {
+      "jp": "旅行といっても、隣の町に行くだけだ。",
+      "reading": "りょこうといっても、となりのまちにいくだけだ。",
+      "ru": "Путешествие громко сказано. Едем всего лишь в соседний город.",
+      "en": "Our trip is only to the next town."
+    },
+    {
+      "jp": "料理といっても、卵を焼くだけです。",
+      "reading": "りょうりといっても、たまごをやくだけです。",
+      "ru": "Вся моя готовка сводится к жарке яиц.",
+      "en": "All I cook is eggs."
+    }
+  ],
+  "n3_to_shite_mo_n3": [
+    {
+      "jp": "行くにしても、夕方になるよ。",
+      "reading": "いくにしても、ゆうがたになるよ。",
+      "ru": "Даже если пойду, то только к вечеру.",
+      "en": "Even if I go, it will be in the evening."
+    },
+    {
+      "jp": "断るにしても理由を話そう。",
+      "reading": "ことわるにしてもりゆうをはなそう。",
+      "ru": "Даже если откажемся, объясним причину.",
+      "en": "Even if we refuse, let us explain why."
+    }
+  ],
+  "n3_toori_ni": [
+    {
+      "jp": "先生が書いたとおりに線を引いた。",
+      "reading": "せんせいがかいたとおりにせんをひいた。",
+      "ru": "Я провёл линию точно по образцу учителя.",
+      "en": "I drew a line just as the teacher did."
+    },
+    {
+      "jp": "地図のとおりに進んだ。",
+      "reading": "ちずのとおりにすすんだ。",
+      "ru": "Мы шли в точности по карте.",
+      "en": "We followed the map exactly."
+    }
+  ],
+  "n3_toshite_wa": [
+    {
+      "jp": "初めての作品としては上手だ。",
+      "reading": "はじめてのさくひんとしてはじょうずだ。",
+      "ru": "Для первой работы получилось хорошо.",
+      "en": "It is good for a first attempt."
+    },
+    {
+      "jp": "春としては寒い朝だ。",
+      "reading": "はるとしてはさむいあさだ。",
+      "ru": "Для весны утро холодное.",
+      "en": "It is a cold morning for spring."
+    }
+  ],
+  "n3_tsui_ni": [
+    {
+      "jp": "探していた鍵がついに見つかった。",
+      "reading": "さがしていたかぎがついにみつかった。",
+      "ru": "Наконец нашлись ключи, которые я искал.",
+      "en": "I finally found the keys I had been looking for."
+    },
+    {
+      "jp": "やっと春が来た。",
+      "reading": "やっとはるがきた。",
+      "ru": "Наконец наступила весна.",
+      "en": "Spring is finally here."
+    }
+  ],
+  "n3_uchi_ni_n3": [
+    {
+      "jp": "温かいうちに召し上がってください。",
+      "reading": "あたたかいうちにめしあがってください。",
+      "ru": "Ешьте, пока не остыло.",
+      "en": "Please eat it while it is warm."
+    },
+    {
+      "jp": "忘れないうちに書いておこう。",
+      "reading": "わすれないうちにかいておこう。",
+      "ru": "Запишу, пока не забыл.",
+      "en": "I will write it down before I forget."
+    }
+  ],
+  "n3_ue_de": [
+    {
+      "jp": "家族と相談した上で決めます。",
+      "reading": "かぞくとそうだんしたうえできめます。",
+      "ru": "Приму решение, посоветовавшись с семьёй.",
+      "en": "I will decide after consulting my family."
+    },
+    {
+      "jp": "よく考えた上で返事をした。",
+      "reading": "よくかんがえたうえでへんじをした。",
+      "ru": "Я ответил, хорошенько подумав.",
+      "en": "I replied after careful thought."
+    }
+  ],
+  "n3_wake_de_wa_nai": [
+    {
+      "jp": "甘い物が全部嫌いなわけではない。",
+      "reading": "あまいものがぜんぶきらいなわけではない。",
+      "ru": "Кое-что из сладкого мне нравится.",
+      "en": "I do like some sweets."
+    },
+    {
+      "jp": "行きたくないわけではない。",
+      "reading": "いきたくないわけではない。",
+      "ru": "Я бы и сам не прочь пойти.",
+      "en": "It is not that I do not want to go."
+    }
+  ],
+  "n3_wake_ga_nai": [
+    {
+      "jp": "そんなに早く着くわけがない。",
+      "reading": "そんなにはやくつくわけがない。",
+      "ru": "Невозможно добраться так быстро.",
+      "en": "There is no way to arrive that early."
+    },
+    {
+      "jp": "彼が知らないわけがない。",
+      "reading": "かれがしらないわけがない。",
+      "ru": "Он наверняка знает.",
+      "en": "He cannot possibly be unaware."
+    }
+  ],
+  "n3_you_ni_mieru": [
+    {
+      "jp": "遠くからは島のように見える。",
+      "reading": "とおくからはしまのようにみえる。",
+      "ru": "Издалека это похоже на остров.",
+      "en": "It looks like an island from afar."
+    },
+    {
+      "jp": "この雲は魚のように見える。",
+      "reading": "このくもはさかなのようにみえる。",
+      "ru": "Это облако похоже на рыбу.",
+      "en": "This cloud looks like a fish."
+    }
+  ],
+  "n3_you_to_shinai": [
+    {
+      "jp": "弟は理由を話そうとしない。",
+      "reading": "おとうとはりゆうをはなそうとしない。",
+      "ru": "Брат никак не хочет объяснять причину.",
+      "en": "My brother refuses to say why."
+    },
+    {
+      "jp": "猫は箱から出ようとしない。",
+      "reading": "ねこははこからでようとしない。",
+      "ru": "Кошка никак не хочет вылезать из коробки.",
+      "en": "The cat refuses to leave the box."
+    }
+  ],
+  "n3_zuru_n3_moshikashitara": [
+    {
+      "jp": "もしかしたら電車に間に合うかもしれない。",
+      "reading": "もしかしたらでんしゃにまにあうかもしれない。",
+      "ru": "Может быть, мы ещё успеем на поезд.",
+      "en": "We might still catch the train."
+    },
+    {
+      "jp": "もしかしたら明日会えるかもしれない。",
+      "reading": "もしかしたらあしたあえるかもしれない。",
+      "ru": "Может быть, завтра удастся встретиться.",
+      "en": "Perhaps we can meet tomorrow."
+    }
+  ],
+  "n2_amari": [
+    {
+      "jp": "緊張のあまり名前を忘れた。",
+      "reading": "きんちょうのあまりなまえをわすれた。",
+      "ru": "От волнения я забыл имя.",
+      "en": "I was so nervous that I forgot the name."
+    }
+  ],
+  "n2_dokoro_de_wa_nai": [
+    {
+      "jp": "締め切りが近くて旅行どころではない。",
+      "reading": "しめきりがちかくてりょこうどころではない。",
+      "ru": "Срок сдачи близко, мне сейчас не до поездок.",
+      "en": "The deadline is close, so travel is out of the question."
+    }
+  ],
+  "n2_dokoro_ka": [
+    {
+      "jp": "歩くどころか立つこともできなかった。",
+      "reading": "あるくどころかたつこともできなかった。",
+      "ru": "Я даже стоять не мог, куда уж идти.",
+      "en": "I could not even stand, let alone walk."
+    }
+  ],
+  "n2_gatai": [
+    {
+      "jp": "あの夜の景色は忘れがたい。",
+      "reading": "あのよるのけしきはわすれがたい。",
+      "ru": "Трудно забыть тот ночной пейзаж.",
+      "en": "The view that night is hard to forget."
+    }
+  ],
+  "n2_ijou_wa": [
+    {
+      "jp": "参加する以上は規則を守ってください。",
+      "reading": "さんかするいじょうはきそくをまもってください。",
+      "ru": "Раз участвуете, соблюдайте правила.",
+      "en": "Since you are taking part, please follow the rules."
+    }
+  ],
+  "n2_kane_nai": [
+    {
+      "jp": "このままでは誤解を招きかねない。",
+      "reading": "このままではごかいをまねきかねない。",
+      "ru": "Так можно вызвать недоразумение.",
+      "en": "This may lead to a misunderstanding."
+    }
+  ],
+  "n2_kaneru": [
+    {
+      "jp": "個人の住所はお教えしかねます。",
+      "reading": "こじんのじゅうしょはおおしえしかねます。",
+      "ru": "К сожалению, мы не можем сообщить частный адрес.",
+      "en": "I am afraid we cannot disclose a private address."
+    }
+  ],
+  "n2_koto_da_advice": [
+    {
+      "jp": "上達したいなら毎日少しずつ練習することだ。",
+      "reading": "じょうたつしたいならまいにちすこしずつれんしゅうすることだ。",
+      "ru": "Хочешь улучшить навык — занимайся понемногу каждый день.",
+      "en": "To improve, practice a little every day."
+    }
+  ],
+  "n2_koto_da_kara": [
+    {
+      "jp": "時間に正確な彼のことだから、もう着いているだろう。",
+      "reading": "じかんにせいかくなかれのことだから、もうついているだろう。",
+      "ru": "Зная его пунктуальность, думаю, он уже на месте.",
+      "en": "Knowing how punctual he is, I expect he has arrived."
+    }
+  ],
+  "n2_koto_kara_n2": [
+    {
+      "jp": "この字は父が書いたに違いない。",
+      "reading": "このじはちちがかいたにちがいない。",
+      "ru": "Это наверняка почерк отца.",
+      "en": "My father must have written this."
+    }
+  ],
+  "n2_koto_wa_nai_n2": [
+    {
+      "jp": "もう同じ失敗は繰り返すまい。",
+      "reading": "もうおなじしっぱいはくりかえすまい。",
+      "ru": "Больше я этой ошибки не повторю.",
+      "en": "I am determined never to repeat that mistake."
+    }
+  ],
+  "n2_mono_ka": [
+    {
+      "jp": "こんなところで負けるものか。",
+      "reading": "こんなところでまけるものか。",
+      "ru": "Ни за что не сдамся на этом этапе!",
+      "en": "I refuse to lose at this point."
+    }
+  ],
+  "n2_mono_no": [
+    {
+      "jp": "切符は買ったものの、まだ予定が決まっていない。",
+      "reading": "きっぷはかったものの、まだよていがきまっていない。",
+      "ru": "Билет я купил, но планы ещё не определились.",
+      "en": "I bought a ticket but have yet to settle my plans."
+    }
+  ],
+  "n2_ni_kagitte": [
+    {
+      "jp": "急いでいる日に限ってバスが遅れる。",
+      "reading": "いそいでいるひにかぎってばすがおくれる。",
+      "ru": "Автобус опаздывает как раз тогда, когда я спешу.",
+      "en": "The bus is late precisely on days when I am in a hurry."
+    }
+  ],
+  "n2_ni_kawatte": [
+    {
+      "jp": "部長に代わって私が説明します。",
+      "reading": "ぶちょうにかわってわたしがせつめいします。",
+      "ru": "Я дам пояснения вместо начальника отдела.",
+      "en": "I will explain on behalf of the manager."
+    }
+  ],
+  "n2_ni_kotaete": [
+    {
+      "jp": "読者の声に応えて地図を加えた。",
+      "reading": "どくしゃのこえにこたえてちずをくわえた。",
+      "ru": "По просьбам читателей добавили карту.",
+      "en": "We added a map in response to reader feedback."
+    }
+  ],
+  "n2_ni_mo_kakawarazu": [
+    {
+      "jp": "強い風にもかかわらず、試合は続いた。",
+      "reading": "つよいかぜにもかかわらず、しあいはつづいた。",
+      "ru": "Несмотря на сильный ветер, матч продолжился.",
+      "en": "The game continued despite the strong wind."
+    }
+  ],
+  "n2_ni_oite": [
+    {
+      "jp": "会議は市役所において開かれた。",
+      "reading": "かいぎはしやくしょにおいてひらかれた。",
+      "ru": "Заседание состоялось в мэрии.",
+      "en": "The meeting was held at city hall."
+    }
+  ],
+  "n2_ni_saishite": [
+    {
+      "jp": "入学に際して必要な書類を送ります。",
+      "reading": "にゅうがくにさいしてひつようなしょるいをおくります。",
+      "ru": "Высылаю документы, необходимые при поступлении.",
+      "en": "I am sending the documents required for enrollment."
+    }
+  ],
+  "n2_ni_saki_datte": [
+    {
+      "jp": "開演に先立って監督が挨拶した。",
+      "reading": "かいえんにさきだってかんとくがあいさつした。",
+      "ru": "Перед началом спектакля выступил режиссёр.",
+      "en": "The director greeted the audience before the show."
+    }
+  ],
+  "n2_ni_shitagatte": [
+    {
+      "jp": "山を登るにしたがって気温が下がった。",
+      "reading": "やまをのぼるにしたがってきおんがさがった。",
+      "ru": "По мере подъёма в горы становилось холоднее.",
+      "en": "It got colder as we climbed."
+    }
+  ],
+  "n2_ni_tomonatte": [
+    {
+      "jp": "人口の増加に伴って学校も増えた。",
+      "reading": "じんこうのぞうかにともなってがっこうもふえた。",
+      "ru": "С ростом населения выросло и число школ.",
+      "en": "The number of schools grew with the population."
+    }
+  ],
+  "n2_nomi_narazu": [
+    {
+      "jp": "この本は国内のみならず海外でも人気だ。",
+      "reading": "このほんはこくないのみならずかいがいでもにんきだ。",
+      "ru": "Книга популярна и внутри страны, и за рубежом.",
+      "en": "The book is popular at home and abroad."
+    }
+  ],
+  "n2_ppanashi": [
+    {
+      "jp": "水を出しっぱなしにしないで。",
+      "reading": "みずをだしっぱなしにしないで。",
+      "ru": "Не оставляй воду включённой.",
+      "en": "Do not leave the water running."
+    }
+  ],
+  "n2_shidai_de": [
+    {
+      "jp": "結果は準備次第だ。",
+      "reading": "けっかはじゅんびしだいだ。",
+      "ru": "Результат зависит от подготовки.",
+      "en": "The result depends on preparation."
+    }
+  ],
+  "n2_shika_nai_n2": [
+    {
+      "jp": "終電を逃したので歩くしかない。",
+      "reading": "しゅうでんをのがしたのであるくしかない。",
+      "ru": "Последний поезд ушёл, остаётся идти пешком.",
+      "en": "We missed the last train, so we have to walk."
+    }
+  ],
+  "n2_ta_mono_da": [
+    {
+      "jp": "子供のころはよくこの川で遊んだものだ。",
+      "reading": "こどものころはよくこのかわであそんだものだ。",
+      "ru": "В детстве мы часто играли у этой реки.",
+      "en": "We used to play by this river as children."
+    }
+  ],
+  "n2_to_shitara": [
+    {
+      "jp": "引っ越すとしたら海の近くがいい。",
+      "reading": "ひっこすとしたらうみのちかくがいい。",
+      "ru": "Если переезжать, то поближе к морю.",
+      "en": "If I were to move, I would like to live near the sea."
+    }
+  ],
+  "n2_to_shitara_te_demo": [
+    {
+      "jp": "休みを取ってでも見に行きたい。",
+      "reading": "やすみをとってでもみにいきたい。",
+      "ru": "Я хочу это увидеть, даже если придётся взять выходной.",
+      "en": "I would take a day off just to see it."
+    }
+  ],
+  "n2_ue_ni": [
+    {
+      "jp": "この部屋は広い上に日当たりもいい。",
+      "reading": "このへやはひろいうえにひあたりもいい。",
+      "ru": "Комната просторная, да ещё и солнечная.",
+      "en": "The room is spacious and sunny too."
+    }
+  ],
+  "n2_ue_wa": [
+    {
+      "jp": "約束した上は責任を持ってやります。",
+      "reading": "やくそくしたうえはせきにんをもってやります。",
+      "ru": "Раз уж пообещал, выполню со всей ответственностью.",
+      "en": "Having promised, I will take responsibility for it."
+    }
+  ],
+  "n2_wake_ni_wa_ikanai": [
+    {
+      "jp": "明日は試験だから遊ぶわけにはいかない。",
+      "reading": "あしたはしけんだからあそぶわけにはいかない。",
+      "ru": "Завтра экзамен, так что я не могу позволить себе развлечения.",
+      "en": "I cannot go out for fun with an exam tomorrow."
+    }
+  ],
+  "n2_wo_chushin_ni": [
+    {
+      "jp": "駅を中心に店が集まっている。",
+      "reading": "えきをちゅうしんにみせがあつまっている。",
+      "ru": "Магазины сосредоточены вокруг станции.",
+      "en": "Shops cluster around the station."
+    }
+  ],
+  "n2_wo_kikkake_ni": [
+    {
+      "jp": "留学をきっかけに料理を始めた。",
+      "reading": "りゅうがくをきっかけにりょうりをはじめた。",
+      "ru": "Учёба за границей подтолкнула меня начать готовить.",
+      "en": "Studying abroad got me into cooking."
+    }
+  ],
+  "n2_wo_moto_ni": [
+    {
+      "jp": "日記をもとに小説を書いた。",
+      "reading": "にっきをもとにしょうせつをかいた。",
+      "ru": "Я написал роман на основе дневника.",
+      "en": "I wrote a novel based on a diary."
+    }
+  ],
+  "n2_wo_tooshite": [
+    {
+      "jp": "交流会を通じて友人ができた。",
+      "reading": "こうりゅうかいをつうじてゆうじんができた。",
+      "ru": "На встрече для общения я завёл друзей.",
+      "en": "I made friends through the exchange meeting."
+    }
+  ],
+  "n1_be_ku": [
+    {
+      "jp": "原因を探るべく現地へ向かった。",
+      "reading": "げんいんをさぐるべくげんちへむかった。",
+      "ru": "Мы отправились на место, чтобы выяснить причину.",
+      "en": "We headed to the site to determine the cause."
+    }
+  ],
+  "n1_bekarazu": [
+    {
+      "jp": "ここに車を止めるべからず。",
+      "reading": "ここにくるまをとめるべからず。",
+      "ru": "Машины здесь не оставлять.",
+      "en": "No parking here."
+    }
+  ],
+  "n1_dani": [
+    {
+      "jp": "あの日のことは想像するだに恐ろしい。",
+      "reading": "あのひのことはそうぞうするだにおそろしい。",
+      "ru": "Страшно даже представить тот день.",
+      "en": "The mere thought of that day is terrifying."
+    }
+  ],
+  "n1_ga_gotoku": [
+    {
+      "jp": "彼は風のごとく走り去った。",
+      "reading": "かれはかぜのごとくはしりさった。",
+      "ru": "Он умчался, словно ветер.",
+      "en": "He ran off like the wind."
+    }
+  ],
+  "n1_kagiri_da": [
+    {
+      "jp": "皆様にお会いできて嬉しい限りです。",
+      "reading": "みなさまにおあいできてうれしいかぎりです。",
+      "ru": "Безмерно рад встрече со всеми вами.",
+      "en": "I am delighted to meet you all."
+    }
+  ],
+  "n1_kiwamaru": [
+    {
+      "jp": "人の話を無視するとは失礼極まりない。",
+      "reading": "ひとのはなしをむしするとはしつれいきわまりない。",
+      "ru": "Игнорировать слова собеседника крайне невежливо.",
+      "en": "Ignoring the speaker is extremely rude."
+    }
+  ],
+  "n1_koto_no_hoka": [
+    {
+      "jp": "今年の冬はことのほか寒い。",
+      "reading": "ことしのふゆはことのほかさむい。",
+      "ru": "Зима в этом году на редкость холодная.",
+      "en": "This winter is exceptionally cold."
+    }
+  ],
+  "n1_mo_saru_koto_nagara": [
+    {
+      "jp": "味もさることながら、器も見事だ。",
+      "reading": "あじもさることながら、うつわもみごとだ。",
+      "ru": "Помимо замечательного вкуса, восхищает и посуда.",
+      "en": "The dishes are beautiful as well as the food being delicious."
+    }
+  ],
+  "n1_mono_wo": [
+    {
+      "jp": "一言知らせてくれれば迎えに行ったものを。",
+      "reading": "ひとことしらせてくれればむかえにいったものを。",
+      "ru": "Дай ты мне знать, я бы встретил тебя.",
+      "en": "Had you let me know, I would have met you."
+    }
+  ],
+  "n1_nari_ni": [
+    {
+      "jp": "子供は子供なりに考えている。",
+      "reading": "こどもはこどもなりにかんがえている。",
+      "ru": "Дети тоже размышляют, по-своему.",
+      "en": "Children think things through in their own way."
+    }
+  ],
+  "n1_ni_hoka_naranai": [
+    {
+      "jp": "成功は努力の結果にほかならない。",
+      "reading": "せいこうはどりょくのけっかにほかならない。",
+      "ru": "Успех есть прямой результат усилий.",
+      "en": "Success is nothing other than the result of effort."
+    }
+  ],
+  "n1_ni_ita_ru_made": [
+    {
+      "jp": "紙の色に至るまで自分で選んだ。",
+      "reading": "かみのいろにいたるまでじぶんでえらんだ。",
+      "ru": "Я сам выбирал всё вплоть до цвета бумаги.",
+      "en": "I chose everything down to the color of the paper."
+    }
+  ],
+  "n1_ni_katakunai": [
+    {
+      "jp": "彼女がどれほど喜んだかは想像に難くない。",
+      "reading": "かのじょがどれほどよろこんだかはそうぞうにかたくない。",
+      "ru": "Нетрудно представить, как она обрадовалась.",
+      "en": "It is easy to imagine how happy she was."
+    }
+  ],
+  "n1_ni_shite": [
+    {
+      "jp": "彼女は医師にして作家でもある。",
+      "reading": "かのじょはいしにしてさっかでもある。",
+      "ru": "Она одновременно врач и писательница.",
+      "en": "She is both a physician and a writer."
+    }
+  ],
+  "n1_ni_taeru": [
+    {
+      "jp": "この報告書は十分に検討に堪える。",
+      "reading": "このほうこくしょはじゅうぶんにけんとうにたえる。",
+      "ru": "Этот доклад вполне выдерживает тщательную проверку.",
+      "en": "This report stands up to close scrutiny."
+    }
+  ],
+  "n1_ni_tsuke_n1": [
+    {
+      "jp": "困難な状況にあっても希望を失わなかった。",
+      "reading": "こんなんなじょうきょうにあってもきぼうをうしなわなかった。",
+      "ru": "Даже в трудных обстоятельствах мы сохраняли надежду.",
+      "en": "Even in difficult circumstances we kept our hope."
+    }
+  ],
+  "n1_sura": [
+    {
+      "jp": "彼は自分の名前すら書けなかった。",
+      "reading": "かれはじぶんのなまえすらかけなかった。",
+      "ru": "Он не мог написать даже своё имя.",
+      "en": "He could not even write his own name."
+    }
+  ],
+  "n1_to_areba": [
+    {
+      "jp": "友人の頼みとあれば断れない。",
+      "reading": "ゆうじんのたのみとあればことわれない。",
+      "ru": "Когда просит друг, отказать невозможно.",
+      "en": "I cannot refuse a request from a friend."
+    }
+  ],
+  "n1_to_itte_mo_kagon": [
+    {
+      "jp": "彼が町を救ったと言っても過言ではない。",
+      "reading": "かれがまちをすくったといってもかごんではない。",
+      "ru": "Без преувеличения можно сказать, что он спас город.",
+      "en": "It is no exaggeration to say he saved the town."
+    }
+  ],
+  "n1_to_kuru_to": [
+    {
+      "jp": "自分で作るとなると話は別だ。",
+      "reading": "じぶんでつくるとなるとはなしはべつだ。",
+      "ru": "Когда дело доходит до самостоятельного изготовления, всё иначе.",
+      "en": "Making it yourself is another matter."
+    }
+  ],
+  "n1_to_wa_ie": [
+    {
+      "jp": "春とはいえ、朝はまだ冷える。",
+      "reading": "はるとはいえ、あさはまだひえる。",
+      "ru": "Хоть уже весна, по утрам всё ещё холодно.",
+      "en": "Even though it is spring, mornings are still chilly."
+    }
+  ],
+  "n1_tsutsu_aru": [
+    {
+      "jp": "古い町並みが消えつつある。",
+      "reading": "ふるいまちなみがきえつつある。",
+      "ru": "Старинные городские улицы постепенно исчезают.",
+      "en": "The old streets are gradually disappearing."
+    }
+  ],
+  "n1_tsutsu_mo": [
+    {
+      "jp": "悪いと知りつつも黙っていた。",
+      "reading": "わるいとしりつつもだまっていた。",
+      "ru": "Я молчал, хотя понимал, что это неправильно.",
+      "en": "I kept quiet despite knowing it was wrong."
+    }
+  ],
+  "n1_wo_kawa_kiri_ni": [
+    {
+      "jp": "大阪を皮切りに全国を回る。",
+      "reading": "おおさかをかわきりにぜんこくをまわる。",
+      "ru": "Тур по стране начнётся с Осаки.",
+      "en": "The national tour starts in Osaka."
+    }
+  ],
+  "n1_wo_oite": [
+    {
+      "jp": "この役を任せられるのは彼をおいてほかにない。",
+      "reading": "このやくをまかせられるのはかれをおいてほかにない。",
+      "ru": "Эту роль можно доверить только ему.",
+      "en": "He alone can be trusted with this role."
+    }
+  ],
+  "n1_yamu_wo_enai": [
+    {
+      "jp": "大雪で中止もやむを得ない。",
+      "reading": "おおゆきでちゅうしもやむをえない。",
+      "ru": "Из-за снегопада отмена неизбежна.",
+      "en": "Cancellation is unavoidable given the heavy snow."
+    }
+  ],
+  "n1_yue_ni": [
+    {
+      "jp": "若さゆえに失敗した。",
+      "reading": "わかさゆえにしっぱいした。",
+      "ru": "Я ошибся по молодости.",
+      "en": "I made a mistake because of my youth."
+    }
+  ],
+  "n1_zaru": [
+    {
+      "jp": "知られざる町の歴史を紹介する。",
+      "reading": "しられざるまちのれきしをしょうかいする。",
+      "ru": "Расскажу о малоизвестной истории города.",
+      "en": "I will introduce the lesser-known history of the town."
+    }
+  ],
+  "n3_hodo": [
+    {
+      "jp": "声が出ないほど驚いた。",
+      "reading": "こえがでないほどおどろいた。",
+      "ru": "Я так удивился, что потерял дар речи.",
+      "en": "I was too surprised to speak."
+    }
+  ],
+  "n3_kake": [
+    {
+      "jp": "読みかけの本を机に置いた。",
+      "reading": "よみかけのほんをつくえにおいた。",
+      "ru": "Я положил недочитанную книгу на стол.",
+      "en": "I put my unfinished book on the desk."
+    }
+  ],
+  "n3_kawari_ni": [
+    {
+      "jp": "車の代わりに自転車を使う。",
+      "reading": "くるまのかわりにじてんしゃをつかう。",
+      "ru": "Вместо машины езжу на велосипеде.",
+      "en": "I use a bike instead of a car."
+    }
+  ],
+  "n3_koro_ni_wa": [
+    {
+      "jp": "帰る頃には暗くなっていた。",
+      "reading": "かえるころにはくらくなっていた。",
+      "ru": "Когда пришло время возвращаться, уже стемнело.",
+      "en": "It was dark by the time we left."
+    }
+  ],
+  "n3_koto_ni_naru": [
+    {
+      "jp": "来月引っ越すことになった。",
+      "reading": "らいげつひっこすことになった。",
+      "ru": "Решено, что в следующем месяце мы переезжаем.",
+      "en": "It has been decided that we will move next month."
+    }
+  ],
+  "n3_ni_taishite": [
+    {
+      "jp": "子供に対しても丁寧に話す。",
+      "reading": "こどもにたいしてもていねいにはなす。",
+      "ru": "Он и с детьми говорит вежливо.",
+      "en": "He speaks politely even to children."
+    }
+  ],
+  "n3_okage_sei": [
+    {
+      "jp": "霧のせいで島が見えない。",
+      "reading": "きりのせいでしまがみえない。",
+      "ru": "Из-за тумана острова не видно.",
+      "en": "Fog hides the island."
+    }
+  ],
+  "n3_tabi_ni": [
+    {
+      "jp": "会うたびに新しい発見がある。",
+      "reading": "あうたびにあたらしいはっけんがある。",
+      "ru": "При каждой встрече узнаю что-то новое.",
+      "en": "I discover something new each time we meet."
+    }
+  ],
+  "n3_to_shite": [
+    {
+      "jp": "通訳として会議に出た。",
+      "reading": "つうやくとしてかいぎにでた。",
+      "ru": "Я участвовал во встрече в качестве переводчика.",
+      "en": "I attended the meeting as an interpreter."
+    }
+  ],
+  "n3_toshitemo": [
+    {
+      "jp": "負けたとしても後悔しない。",
+      "reading": "まけたとしてもこうかいしない。",
+      "ru": "Даже если проиграю, жалеть не буду.",
+      "en": "I will have no regrets even if I lose."
+    }
+  ],
+  "n3_tsuzukeru": [
+    {
+      "jp": "弟は暗くなるまで走り続けた。",
+      "reading": "おとうとはくらくなるまではしりつづけた。",
+      "ru": "Брат продолжал бегать до темноты.",
+      "en": "My brother kept running until dark."
+    }
+  ],
+  "n3_wake_da": [
+    {
+      "jp": "今日は祝日か。店が閉まっているわけだ。",
+      "reading": "きょうはしゅくじつか。みせがしまっているわけだ。",
+      "ru": "Сегодня праздник? Вот почему магазин закрыт.",
+      "en": "A holiday today? That explains the closed shop."
+    }
+  ],
+  "n3_zu_ni": [
+    {
+      "jp": "辞書を使わずに読んだ。",
+      "reading": "じしょをつかわずによんだ。",
+      "ru": "Я прочитал без словаря.",
+      "en": "I read it without a dictionary."
+    }
+  ]
+}

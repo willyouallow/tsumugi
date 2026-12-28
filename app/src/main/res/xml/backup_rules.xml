@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="database" path="." />
+    <exclude domain="file" path="datastore/tsumugi_prefs.preferences_pb" />
+    <exclude domain="file" path="databases/" />
+    <exclude domain="file" path="models/" />
+    <exclude domain="file" path="audio_packs/" />
+    <exclude domain="file" path="apkg_media/" />
+    <exclude domain="file" path="mined_audio/" />
+    <exclude domain="file" path="mined_media/" />
+    <exclude domain="file" path="mined_frames/" />
+    <exclude domain="file" path="book_covers/" />
+</full-backup-content>

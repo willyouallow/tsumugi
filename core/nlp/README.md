@@ -1,0 +1,26 @@
+# `:core:nlp`
+
+Pure-Kotlin Japanese NLP, game & pedagogy engines (no Android UI dependencies):
+
+- `KuromojiMorphologicalEngine` — Shared singleton (`KuromojiMorphologicalEngine.shared`) MeCab IPADIC Viterbi morphological tokenizer, coverage analyzer, and contextual span reading extractor (`extractKanaForSpan`) for exact Cloze hiragana answers.
+- `Deinflector` — Yomitan-compatible verb/adjective deinflector.
+- `KanaUtils` — Hiragana/Katakana conversion, mora splitting, search Romaji converter, and expanded **live interactive Romaji→Hiragana IME** (`romajiToHiraganaLive`, `normalizeKanaAnswer` with Kunrei `sya/tya/zya` + `tsa/va/who` + `ー` chōonpu vowel-expansion equivalence, `tch`→`っ`, `ltsu`/`xtu`/`xa..xo`, `fa/fi/fe/fo`, `che/she/je`).
+- `KanaCurriculum` — Pure-Kotlin **Kana Mastery Gate («Ворота Каны»)** engine: **31 balanced micro-steps** (`max 15 chars/step`, with split voiced/yōon decks + backwards-compatible legacy ID expansion), Russian mnemonics, sokuon/long vowels with Katakana `ッ` minimal pairs (`コプ/コップ`, `カット/カート`, etc.), curated confusable trap sets (`シ/ツ`, `ソ/ン`, `ぬ/め`, `わ/れ/ね`, `る/ろ`), 40-question Express Placement Test, and Romaji/Kana answer grading.
+- `KanjiStrokeEngine` — KanjiVG SVG parser, handwriting recognizer, and real-time single-stroke verification (`verifyUserStroke`).
+- `KanjiConfusableCatalog` — **34 curated N5–N4 look-alike twin kanji groups** (`待/持/特/時`, `貸/借`, `開/閉/間/聞/問`, `売/買/読`, `午/牛`, `体/休`, etc.) with Russian distinction cues (`groupsFor`, `twinsFor`).
+- `KeiseiPhoneticEngine` — Pure-Kotlin **Keisei (`形声`) phono-semantic kanji family engine** grouping Joyo/JLPT kanji sharing an on'yomi-verified phonetic component (including productive radicals like `方/白/皮/非/工/里/門` and 1-mora series like `寺/義`, while rejecting junk graphemes and mismatched-on'yomi coincidences).
+- `TransitivityPairsCatalog` — **107 curated JLPT N5–N3 `自動詞 ↔ 他動詞` pairs** with everyday mini-phrases, strict reading-aware `findMatch` (never mis-matching homographs like `止める やめる` / `開く ひらく`), and JMdict POS transitivity detection (`detectPosTransitivity`).
+- `NumberAudioBlitzEngine` — Pure-Kotlin Numbiro-style 60-sec blind audio generator for Japanese prices (`¥`), times (`時/分`), dates (`月/日`), and big numbers (`万`, incl. `いっせんまん`) with exact rendaku/sokuon kana and visual `万` chunking (`3|4800 → 3万 4800`).
+- `JapaneseConjugator` & `JapaneseCountersEngine` — Full verb/adjective conjugator (full `keiyoushi`/`keiyodoshi` POS inference without `quasi-adjective` collision, 1-kanji `vs-s` potential `愛せる`, compound `〜ていく`, `v5u-s` `問う/請う`, hiragana `よい → よさそう`, word-aware `availableFormsFor(DrillWord)` keigo guards, 6-form `buildCompactTable`, full + contracted short `CAUSATIVE_PASSIVE`) + **16 Japanese counters** including full **calendar days `1–31日`** and **duration in months `1–12か月`**.
+- `ShiritoriEngine` — Authentic Japanese Shiritori (`しりとり`) rules (small kana promotion, long vowel `ー` resolution, `ん` loss detection).
+- `CrosswordGenerator` — Orthogonal Japanese Hiragana Crossword (J-Crosswords) generator with shuffled kana tile bank.
+- `LessonDrillBuilder` — 3-phase **`練習A → 練習B → 練習C`** lesson drill builder for JSON N5 & N4 lessons, Module Checkpoints, and legacy lessons with an **80% mastery threshold**.
+- `LessonCurriculumCatalog` & `LessonCurriculumPart2` — 24 verified authorial legacy structured Japanese lessons across 6 chapters (preserved as collapsible overview track alongside the new JSON N5/N4 courses).
+- `GrammarComparisonCatalog` — **37 bilingual DBJG-style nuance comparison groups** equipped with **`〇 / △ / ×` grammatical constraint matrices (`ConstraintRow`)** + Kuromoji/reading-hint Fill-in-the-Blank Cloze generator & pedagogical trap evaluator (394 grouped guide articles for 397 entries).
+- `RussianGovernmentCatalog` — **17 Nechaeva-inspired RU→JP verb particle government entries** (`会うに`, `乗るに`, `降りるを`, `分かるが`, `卒業するを`, `渡るを`, `相談するに/と`, `結婚すると`, `似ているに`, etc.) + **5 Russian aspect vs `〜ている` contrasts**.
+- `TextbookScheduleCatalog` — Curated mastery schedules including **full chapter-by-chapter Genki I (12 ch)**, **Minna no Nihongo I (25 ch)**, **Genki II (11 ch)**, and **Minna no Nihongo II (25 ch)**, plus Tobira and JLPT packs.
+- `PlacementTestEngine` — Pure-Kotlin 12-question 3-minute diagnostic placement test across 4 tiers (`KANA`, `N5`, `N4`, `N3`) returning `RecommendedStart` (`ZERO_KANA`, `N5_BEGINNER`, `N4_ELEMENTARY`, `N3_IMMERSION`) with baseline JLPT auto-calibration flags.
+- `ChokaiAndOutputCatalog` — **30 exam `聴解` N5/N4 tasks**, **100 offline RU→JP Active Translation drills** (`evaluateRuToJpAnswer` particle/grammar checklist grader with natural spoken variants), and **10 Module Mini-Diary `日記` prompts** (`evaluateDiaryChecklist` live checklist).
+- `TatoebaIPlusOneRanker` — Ranks Tatoeba bilingual example sentences personally against the learner's live Knowledge Graph (`i+1 ★` ideal 0-other-unknown prioritization with inflected stem matching incl. `くる`/`いい`, 3-char `suru`-compound detection, and kana homophone isolation).
+- `OfflineSentenceXRay` — 100% offline morphological, particle-role, auxiliary-first verb/adjective inflection, and 397-rule grammar breakdown engine powered by `KuromojiMorphologicalEngine.shared.rawTokens`.
+- `GrammarDetector` & `SubtitleParser` — Regex grammar matcher and `.srt`/`.ass` subtitle parser.

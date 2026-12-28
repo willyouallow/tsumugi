@@ -1,0 +1,288 @@
+{
+  "id": "checkpoint_n5_m1",
+  "moduleId": "m1",
+  "moduleNumber": 1,
+  "titleRu": "Контрольная модуля 1 · Каркас фразы",
+  "subtitleRu": "15 заданий по урокам 1–5: は/です/も/か, こ・そ・あ・ど, の, あります/います, предлоги места, время/дни недели, から〜まで, ごろ/ぐらい и глаголы движения.",
+  "passPercent": 80,
+  "isFinalExam": false,
+  "questions": [
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Выбери вежливое отрицание связки です: «Я не преподаватель».",
+      "promptJp": "私は 先生 ＿＿。",
+      "audioText": "わたしはせんせいじゃありません。",
+      "options": [
+        "です",
+        "じゃありません",
+        "ありません",
+        "いません"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Вежливое отрицание связки です — じゃありません (или ではありません)."
+    },
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Предмет находится рядом с собеседником (далеко от тебя). Какое указательное слово выбрать?",
+      "promptJp": "＿＿ は ユキさんの かばんですか。",
+      "audioText": "それはユキさんのかばんですか。",
+      "options": [
+        "これ",
+        "それ",
+        "あれ",
+        "どれ"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Ряд そ (それ / その / そこ) указывает на то, что рядом с собеседником."
+    },
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Выбери верное указательное слово перед существительным «книга»: «Эта книга — моя».",
+      "promptJp": "＿＿ 本は 私の です。",
+      "audioText": "このほんはわたしのです。",
+      "options": [
+        "これ",
+        "この",
+        "ここ",
+        "どれ"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Перед существительным всегда используется форма на の: この本, その本, あの本, どの本."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Вставь частицу «тоже»: «Юки — студентка. Аня тоже студентка».",
+      "promptJp": "ユキさんは 学生です。アーニャさん【＿＿】学生です。",
+      "audioText": "アーニャさんもがくせいです。",
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "も"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Частица も («тоже») полностью заменяет は."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильный глагол существования: «В комнате есть собака».",
+      "promptJp": "部屋に 犬が ＿＿。",
+      "audioText": "へやにいぬがいます。",
+      "options": [
+        "あります",
+        "います",
+        "です",
+        "ありません"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Собака (犬) — одушевлённое существо, поэтому используется います."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильный глагол существования: «Перед университетом растёт дерево».",
+      "promptJp": "大学の 前に 木が ＿＿。",
+      "audioText": "だいがくのまえにきがあります。",
+      "options": [
+        "います",
+        "いません",
+        "あります",
+        "じゃありません"
+      ],
+      "correctIndex": 2,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Растения не двигаются сами, поэтому с 木 всегда используется あります."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Вставь частицу места существования: «Холодильник стоит на кухне».",
+      "promptJp": "冷蔵庫は 台所【＿＿】あります。",
+      "audioText": "れいぞうこはだいどころにあります。",
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "に"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Место нахождения с あります / います всегда маркируется частицей に."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Как перевести 本棚の 上に?",
+      "promptJp": "本棚の 上に",
+      "audioText": "ほんだなのうえに",
+      "options": [
+        "Под книжной полкой",
+        "Внутри книжной полки",
+        "На книжной полке",
+        "Рядом с книжной полкой"
+      ],
+      "correctIndex": 2,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "上 (うえ) — «верх / на поверхности»: 本棚の上に = «на книжной полке»."
+    },
+    {
+      "phase": "A",
+      "kind": "CHOICE",
+      "promptRu": "Как правильно читается «9 часов 30 минут»?",
+      "promptJp": "九時半 ＝ ＿＿",
+      "audioText": "くじはん",
+      "options": [
+        "きゅうじはん",
+        "くじはん",
+        "くときはん",
+        "きゅうときはん"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "9 часов всегда читается くじ, половина — はん → くじはん."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери верное слово: «Обеденный перерыв длится примерно один час».",
+      "promptJp": "昼休みは 一時間 ＿＿ です。",
+      "audioText": "ひるやすみはいちじかんぐらいです。",
+      "options": [
+        "ごろ",
+        "ぐらい",
+        "から",
+        "まで"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "一時間 — это длительность («один час»), поэтому нужен ぐらい (а ごろ ставится после точки времени вроде 一時ごろ)."
+    },
+    {
+      "phase": "B",
+      "kind": "FILL_BLANK",
+      "promptRu": "Вставь частицу-рамку «до»: «Банк открыт с девяти до трёх».",
+      "promptJp": "銀行は 九時から 三時【＿＿】です。",
+      "audioText": "ぎんこうはくじからさんじまでです。",
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [
+        "まで"
+      ],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Связка 〜から〜まで задаёт интервал «с … до …»."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери правильную форму прошедшего отрицания: «Вчера я никуда не ходил».",
+      "promptJp": "きのう どこへも ＿＿。",
+      "audioText": "きのうどこへもいきませんでした。",
+      "options": [
+        "行きません",
+        "行きました",
+        "行きませんでした",
+        "行きます"
+      ],
+      "correctIndex": 2,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "Прошедшее отрицание глаголов на ます — 〜ませんでした: 行きませんでした."
+    },
+    {
+      "phase": "B",
+      "kind": "CHOICE",
+      "promptRu": "Выбери верную фразу: «Я хожу в университет пешком».",
+      "promptJp": "＿＿ 大学へ 行きます。",
+      "audioText": "あるいてだいがくへいきます。",
+      "options": [
+        "歩いてで",
+        "歩いて",
+        "歩きで",
+        "歩いてに"
+      ],
+      "correctIndex": 1,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "«Пешком» — это 歩いて без частицы で."
+    },
+    {
+      "phase": "C",
+      "kind": "TILE_ORDER",
+      "promptRu": "Собери фразу: «В субботу я ездил с Кэном в музей на метро».",
+      "promptJp": "",
+      "audioText": "どようびケンさんとちかてつではくぶつかんへいきました。",
+      "options": [],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [
+        "土曜日",
+        "ケンさん",
+        "と",
+        "地下鉄",
+        "で",
+        "博物館",
+        "へ",
+        "行きました。"
+      ],
+      "acceptedTileOrders": [
+        [
+          "土曜日",
+          "地下鉄",
+          "で",
+          "ケンさん",
+          "と",
+          "博物館",
+          "へ",
+          "行きました。"
+        ]
+      ],
+      "explanationRu": "Время (土曜日) + с кем (ケンさんと) + на чём (地下鉄で) + куда (博物館へ) + глагол (行きました)."
+    },
+    {
+      "phase": "C",
+      "kind": "LISTENING",
+      "promptRu": "Прослушай диалог и выбери верный факт:",
+      "promptJp": "🎧 Нажми, чтобы послушать",
+      "audioText": "この かさは いくらですか。せんごひゃくえんです。",
+      "options": [
+        "Зонт стоит 1 500 иен.",
+        "Зонт стоит 5 100 иен.",
+        "Книга стоит 150 иен.",
+        "Зонт находится в комнате."
+      ],
+      "correctIndex": 0,
+      "acceptedFillAnswers": [],
+      "orderedTiles": [],
+      "acceptedTileOrders": [],
+      "explanationRu": "この傘はいくらですか (Сколько стоит этот зонт?) — 千五百円です (1 500 иен).",
+      "audioReading": "このかさわいくらですか。せんごひゃくえんです。"
+    }
+  ]
+}

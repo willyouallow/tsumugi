@@ -1,0 +1,8 @@
+# `:core:dictionary`
+
+Offline-first unified Japanese dictionary, Tatoeba corpus, KanjiVG, Guided Path, and Grammar repository:
+
+* **`CoreDbBootstrapper`** — Atomic streaming unpacker for Schema v8_5 `assets/tsumugi_core.db.gz` (auto-cleans v1–v8_4), FTS5 query sanitizer, and Kangxi radical variant normalizer.
+* **`CoreDictionaryRepository`** — Runs FTS5 multilingual search (255,768 JMdict + canonical kana pronouns/everyday headwords + resolved Warodai cross-references + Yomitan), prefers non-empty `gloss_ru` in exact/reading lookups, provides Kuromoji-aware `lookupFromReaderOffset`, chunked `lookupKanji` queries, offline kanji search `searchKanji` (662 hand-crafted Russian mnemonics across all N5–N3 kanji + cleaned N2–N1 hints), resolves kana alongside kanji from `kanji_strokes`, queries **54,994 Tatoeba JP–RU–EN sentences**, **397 N5–N1 grammar records**, **Kanji dependency trees**, **63 SQLite starter texts** (including 9 extensive N5+/N4/N3 readers, 10 controlled module stories, 10 practical everyday mini-texts, 14 Aozora classics), and `$i+1$`-cleaned **`course_packs`** (2,095 items across 47 lessons).
+* **`N5CourseRepository`** — Loads bundled JSON course assets for **JLPT N5** (`assets/course/n5/`), **JLPT N4** (`assets/course/n4/`, 22 lessons across 5 modules), and **10 Practical Everyday Mini-Texts** (`assets/course/practical_mini_texts.json`) via `kotlinx.serialization`, exposing unified `読解` lookup (`getComprehensionForMedia`).
+* **`YomitanImporter`** — Low-RAM streaming parser that copies standard Yomitan `.zip` archives to temp storage and imports one `term_bank_*.json` at a time into persistent Room storage with zip-bomb caps.

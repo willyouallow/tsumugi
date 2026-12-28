@@ -1,0 +1,2432 @@
+{
+  "n3_saichuu": {
+    "title_jp": "〜最中に",
+    "formation": "Vている・Nの ＋ 最中に",
+    "summary_ru": "Именно в разгар действия происходит что-то ещё.",
+    "summary_en": "Right in the middle of.",
+    "pattern_regex": "最中に",
+    "examples": [
+      {
+        "jp": "会議の最中に電話が鳴った。",
+        "reading": "かいぎのさいちゅうにでんわがなった。",
+        "ru": "Звонок раздался в разгар встречи.",
+        "en": "The phone rang mid-meeting."
+      },
+      {
+        "jp": "食事の最中に客が来た。",
+        "reading": "しょくじのさいちゅうにきゃくがきた。",
+        "ru": "Гость пришёл прямо за обедом.",
+        "en": "A guest arrived during lunch."
+      },
+      {
+        "jp": "話している最中にベルが鳴った。",
+        "reading": "はなしているさいちゅうにべるがなった。",
+        "ru": "Звонок прервал разговор.",
+        "en": "The bell rang while I was speaking."
+      }
+    ],
+    "category": "Time",
+    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_en": "Identify the earlier event and the action in progress."
+  },
+  "n3_tokoro_ni": {
+    "title_jp": "〜ところに",
+    "formation": "Vている・Vた ＋ ところに",
+    "summary_ru": "Другое событие приходится как раз на этот момент.",
+    "summary_en": "Just when.",
+    "pattern_regex": "ところに",
+    "examples": [
+      {
+        "jp": "困っているところに友達が来た。",
+        "reading": "こまっているところにともだちがきた。",
+        "ru": "Как раз когда я растерялся, пришёл друг.",
+        "en": "A friend came just when I was stuck."
+      },
+      {
+        "jp": "出かけるところに電話が来た。",
+        "reading": "でかけるところにでんわがきた。",
+        "ru": "Мне позвонили перед самым выходом.",
+        "en": "A call came just as I was leaving."
+      },
+      {
+        "jp": "帰ったところに客が来た。",
+        "reading": "かえったところにきゃくがきた。",
+        "ru": "Едва я вернулся, пришёл гость.",
+        "en": "A guest came just as I got home."
+      }
+    ],
+    "category": "Time",
+    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_en": "Identify the earlier event and the action in progress."
+  },
+  "n3_tokoro_datta": {
+    "title_jp": "〜ところだった",
+    "formation": "V辞書形 ＋ ところだった",
+    "summary_ru": "Едва не случилось, часто с 危うく.",
+    "summary_en": "Almost happened.",
+    "pattern_regex": "ところだった",
+    "examples": [
+      {
+        "jp": "危うく転ぶところだった。",
+        "reading": "あやうくころぶところだった。",
+        "ru": "Я чуть не упал.",
+        "en": "I nearly fell."
+      },
+      {
+        "jp": "鍵を忘れるところだった。",
+        "reading": "かぎをわすれるところだった。",
+        "ru": "Я чуть не забыл ключ.",
+        "en": "I almost forgot my key."
+      },
+      {
+        "jp": "電車に乗り遅れるところだった。",
+        "reading": "でんしゃにのりおくれるところだった。",
+        "ru": "Я едва успел на поезд.",
+        "en": "I nearly missed the train."
+      }
+    ],
+    "category": "Time",
+    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_en": "Identify the earlier event and the action in progress."
+  },
+  "n3_te_irai": {
+    "title_jp": "〜て以来",
+    "formation": "Vて ＋ 以来",
+    "summary_ru": "С этого события до настоящего момента продолжается новое состояние.",
+    "summary_en": "Ever since.",
+    "pattern_regex": "て以来",
+    "examples": [
+      {
+        "jp": "卒業して以来、会っていない。",
+        "reading": "そつぎょうしていらい、あっていない。",
+        "ru": "Мы не виделись с выпуска.",
+        "en": "We have not met since graduation."
+      },
+      {
+        "jp": "ここに来て以来、よく歩く。",
+        "reading": "ここにきていらい、よくあるく。",
+        "ru": "С приезда сюда я много хожу.",
+        "en": "I walk a lot since coming here."
+      },
+      {
+        "jp": "引っ越して以来、毎日自炊している。",
+        "reading": "ひっこしていらい、まいにちじすいしている。",
+        "ru": "С переезда я каждый день готовлю сам.",
+        "en": "I have cooked daily since moving."
+      }
+    ],
+    "category": "Time",
+    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_en": "Identify the earlier event and the action in progress."
+  },
+  "n3_te_kara_denai": {
+    "title_jp": "〜てからでないと",
+    "formation": "Vて ＋ からでないと",
+    "summary_ru": "Сначала необходимо выполнить условие, иначе продолжить нельзя.",
+    "summary_en": "Not until.",
+    "pattern_regex": "てからでないと",
+    "examples": [
+      {
+        "jp": "見てからでないと選べない。",
+        "reading": "みてからでないとえらべない。",
+        "ru": "Пока не увижу, не выберу.",
+        "en": "I cannot choose without seeing it first."
+      },
+      {
+        "jp": "聞いてからでないと分からない。",
+        "reading": "きいてからでないとわからない。",
+        "ru": "Пока не спрошу, не узнаю.",
+        "en": "I will not know until I ask."
+      },
+      {
+        "jp": "予約してからでないと入れない。",
+        "reading": "よやくしてからでないとはいれない。",
+        "ru": "Без предварительной записи не войти.",
+        "en": "You cannot enter without booking first."
+      }
+    ],
+    "category": "Time",
+    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_en": "Identify the earlier event and the action in progress."
+  },
+  "n3_aida_while": {
+    "title_jp": "〜間",
+    "formation": "Vている・Nの ＋ 間",
+    "summary_ru": "Второе действие занимает весь указанный период.",
+    "summary_en": "Throughout a period.",
+    "pattern_regex": "間[、は]",
+    "examples": [
+      {
+        "jp": "留守の間、犬を預かった。",
+        "reading": "るすのあいだ、いぬをあずかった。",
+        "ru": "Я присматривал за собакой всё время их отсутствия.",
+        "en": "I kept their dog while they were away."
+      },
+      {
+        "jp": "待っている間、音楽を聞いた。",
+        "reading": "まっているあいだ、おんがくをきいた。",
+        "ru": "Пока ждал, слушал музыку.",
+        "en": "I listened to music while waiting."
+      },
+      {
+        "jp": "夏休みの間は祖母の家にいた。",
+        "reading": "なつやすみのあいだはそぼのいえにいた。",
+        "ru": "Все каникулы я гостил у бабушки.",
+        "en": "I stayed with Grandma all summer."
+      }
+    ],
+    "category": "Time",
+    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_en": "Identify the earlier event and the action in progress."
+  },
+  "n3_made_ni_deadline": {
+    "title_jp": "〜までに",
+    "formation": "時刻・V辞書形 ＋ までに",
+    "summary_ru": "Назовите крайний срок однократного действия.",
+    "summary_en": "By a deadline.",
+    "pattern_regex": "までに",
+    "examples": [
+      {
+        "jp": "五時までに戻ります。",
+        "reading": "ごじまでにもどります。",
+        "ru": "Вернусь к пяти.",
+        "en": "I will be back by five."
+      },
+      {
+        "jp": "寝るまでに読みます。",
+        "reading": "ねるまでによみます。",
+        "ru": "Прочту до сна.",
+        "en": "I will read it before bed."
+      },
+      {
+        "jp": "金曜日までに送ってください。",
+        "reading": "きんようびまでにおくってください。",
+        "ru": "Отправьте до пятницы.",
+        "en": "Send it by Friday."
+      }
+    ],
+    "category": "Time",
+    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_en": "Identify the earlier event and the action in progress."
+  },
+  "n3_to_douji": {
+    "title_jp": "〜と同時に",
+    "formation": "N・V辞書形 ＋ と同時に",
+    "summary_ru": "Два события происходят одновременно.",
+    "summary_en": "At the same time as.",
+    "pattern_regex": "と同時に",
+    "examples": [
+      {
+        "jp": "合図と同時に走った。",
+        "reading": "あいずとどうじにはしった。",
+        "ru": "Я побежал по сигналу.",
+        "en": "I ran at the signal."
+      },
+      {
+        "jp": "到着と同時に雨がやんだ。",
+        "reading": "とうちゃくとどうじにあめがやんだ。",
+        "ru": "Дождь прекратился с нашим прибытием.",
+        "en": "The rain stopped as we arrived."
+      },
+      {
+        "jp": "立つと同時に声を出した。",
+        "reading": "たつとどうじにこえをだした。",
+        "ru": "Он заговорил, одновременно вставая.",
+        "en": "He spoke as he stood up."
+      }
+    ],
+    "category": "Time",
+    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_en": "Identify the earlier event and the action in progress."
+  },
+  "n3_ka_to_omottara": {
+    "title_jp": "〜かと思ったら",
+    "formation": "Vた ＋ かと思ったら",
+    "summary_ru": "За событием сразу следует неожиданный поворот.",
+    "summary_en": "No sooner than.",
+    "pattern_regex": "かと思ったら",
+    "examples": [
+      {
+        "jp": "晴れたかと思ったら雨だ。",
+        "reading": "はれたかとおもったらあめだ。",
+        "ru": "Только прояснилось, и снова дождь.",
+        "en": "Sunshine gave way to rain at once."
+      },
+      {
+        "jp": "寝たかと思ったら起きた。",
+        "reading": "ねたかとおもったらおきた。",
+        "ru": "Едва заснул, как проснулся.",
+        "en": "He woke as soon as he fell asleep."
+      },
+      {
+        "jp": "来たかと思ったらもう帰った。",
+        "reading": "きたかとおもったらもうかえった。",
+        "ru": "Он только пришёл и уже ушёл.",
+        "en": "He left almost as soon as he came."
+      }
+    ],
+    "category": "Time",
+    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_en": "Identify the earlier event and the action in progress."
+  },
+  "n3_amari_ni": {
+    "title_jp": "〜あまりにも",
+    "formation": "あまりにも＋述語",
+    "summary_ru": "Признак превышает ожидания говорящего.",
+    "summary_en": "Excessively.",
+    "pattern_regex": "あまりにも",
+    "examples": [
+      {
+        "jp": "あまりにも静かだ。",
+        "reading": "あまりにもしずかだ。",
+        "ru": "Уж слишком тихо.",
+        "en": "It is far too quiet."
+      },
+      {
+        "jp": "あまりにも急で驚いた。",
+        "reading": "あまりにもきゅうでおどろいた。",
+        "ru": "Меня поразила такая внезапность.",
+        "en": "It was so sudden I was startled."
+      },
+      {
+        "jp": "あまりにも遠くて歩けない。",
+        "reading": "あまりにもとおくてあるけない。",
+        "ru": "Слишком далеко, чтобы идти пешком.",
+        "en": "It is too far to walk."
+      }
+    ],
+    "category": "Cause",
+    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
+  },
+  "n3_sei_ka": {
+    "title_jp": "〜せいか",
+    "formation": "普通形・Nの ＋ せいか",
+    "summary_ru": "Предположительная причина обычно неприятного результата.",
+    "summary_en": "Perhaps because.",
+    "pattern_regex": "せいか",
+    "examples": [
+      {
+        "jp": "暑さのせいか眠れない。",
+        "reading": "あつさのせいかねむれない。",
+        "ru": "Видимо, из-за жары не спится.",
+        "en": "Perhaps the heat keeps me awake."
+      },
+      {
+        "jp": "疲れたせいか足が重い。",
+        "reading": "つかれたせいかあしがおもい。",
+        "ru": "Наверное, от усталости ноги тяжёлые.",
+        "en": "My legs feel heavy, perhaps from fatigue."
+      },
+      {
+        "jp": "風のせいか音が聞こえない。",
+        "reading": "かぜのせいかおとがきこえない。",
+        "ru": "Может, из-за ветра ничего не слышно.",
+        "en": "Perhaps the wind drowns out the sound."
+      }
+    ],
+    "category": "Cause",
+    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
+  },
+  "n3_mono_dakara": {
+    "title_jp": "〜ものだから",
+    "formation": "普通形・Nな ＋ ものだから",
+    "summary_ru": "Объяснение личной причины с оттенком оправдания.",
+    "summary_en": "Giving an excuse.",
+    "pattern_regex": "ものだから",
+    "examples": [
+      {
+        "jp": "急いでいたものだから、忘れました。",
+        "reading": "いそいでいたものだから、わすれました。",
+        "ru": "Я забыл, потому что спешил.",
+        "en": "I forgot because I was in a hurry."
+      },
+      {
+        "jp": "初めてなものだから、迷いました。",
+        "reading": "はじめてなものだから、まよいました。",
+        "ru": "Я заблудился, ведь я здесь впервые.",
+        "en": "I got lost as it was my first time."
+      },
+      {
+        "jp": "道が混んでいたものだから、遅れました。",
+        "reading": "みちがこんでいたものだから、おくれました。",
+        "ru": "Я опоздал из-за пробок.",
+        "en": "Traffic made me late."
+      }
+    ],
+    "category": "Cause",
+    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
+  },
+  "n3_bakari_ni": {
+    "title_jp": "〜ばかりに",
+    "formation": "普通形・Nである ＋ ばかりに",
+    "summary_ru": "Одна причина привела к досадным последствиям.",
+    "summary_en": "Only because, with regret.",
+    "pattern_regex": "ばかりに",
+    "examples": [
+      {
+        "jp": "寝坊したばかりに試合を見逃した。",
+        "reading": "ねぼうしたばかりにしあいをみのがした。",
+        "ru": "Я проспал и из-за этого пропустил матч.",
+        "en": "I missed the match just because I overslept."
+      },
+      {
+        "jp": "急いだばかりに間違えた。",
+        "reading": "いそいだばかりにまちがえた。",
+        "ru": "Я ошибся лишь из-за спешки.",
+        "en": "I erred simply because I rushed."
+      },
+      {
+        "jp": "安いばかりに買いすぎた。",
+        "reading": "やすいばかりにかいすぎた。",
+        "ru": "Только из-за низкой цены я купил слишком много.",
+        "en": "I bought too much just because it was cheap."
+      }
+    ],
+    "category": "Cause",
+    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
+  },
+  "n3_kara_koso": {
+    "title_jp": "〜からこそ",
+    "formation": "普通形 ＋ からこそ",
+    "summary_ru": "Подчеркните решающую причину.",
+    "summary_en": "Precisely because.",
+    "pattern_regex": "からこそ",
+    "examples": [
+      {
+        "jp": "友達だからこそ言う。",
+        "reading": "ともだちだからこそいう。",
+        "ru": "Именно как друг я это говорю.",
+        "en": "I say this precisely because we are friends."
+      },
+      {
+        "jp": "難しいからこそ面白い。",
+        "reading": "むずかしいからこそおもしろい。",
+        "ru": "Тем и интересно, что трудно.",
+        "en": "It is interesting precisely because it is hard."
+      },
+      {
+        "jp": "努力したからこそ勝てた。",
+        "reading": "どりょくしたからこそかてた。",
+        "ru": "Победить удалось именно благодаря труду.",
+        "en": "Hard work is exactly why we won."
+      }
+    ],
+    "category": "Cause",
+    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
+  },
+  "n3_ni_yori_cause": {
+    "title_jp": "〜により",
+    "formation": "N ＋ により",
+    "summary_ru": "Письменное указание причины в объявлениях.",
+    "summary_en": "Due to, formal.",
+    "pattern_regex": "により",
+    "examples": [
+      {
+        "jp": "大雪により休校です。",
+        "reading": "おおゆきによりきゅうこうです。",
+        "ru": "Из-за снегопада занятия отменены.",
+        "en": "School is closed due to snow."
+      },
+      {
+        "jp": "工事により通行できません。",
+        "reading": "こうじによりつうこうできません。",
+        "ru": "Проход закрыт из-за работ.",
+        "en": "Construction has closed the passage."
+      },
+      {
+        "jp": "強風により船が出ません。",
+        "reading": "きょうふうによりふねがでません。",
+        "ru": "Судно не выходит из-за ветра.",
+        "en": "High winds have stopped the ferry."
+      }
+    ],
+    "category": "Cause",
+    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
+  },
+  "n3_tame_da": {
+    "title_jp": "〜ためだ",
+    "formation": "普通形・Nの ＋ ためだ",
+    "summary_ru": "Объяснение причины в конце высказывания.",
+    "summary_en": "It is because.",
+    "pattern_regex": "ためだ",
+    "examples": [
+      {
+        "jp": "遅れたのは雪のためだ。",
+        "reading": "おくれたのはゆきのためだ。",
+        "ru": "Задержка вызвана снегом.",
+        "en": "Snow caused the delay."
+      },
+      {
+        "jp": "静かなのは休日のためだ。",
+        "reading": "しずかなのはきゅうじつのためだ。",
+        "ru": "Здесь тихо из-за выходного.",
+        "en": "It is quiet because it is a holiday."
+      },
+      {
+        "jp": "休むのは熱があるためだ。",
+        "reading": "やすむのはねつがあるためだ。",
+        "ru": "Я беру выходной из-за температуры.",
+        "en": "I am off because I have a fever."
+      }
+    ],
+    "category": "Cause",
+    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
+  },
+  "n3_kekka": {
+    "title_jp": "〜結果",
+    "formation": "Vた・Nの ＋ 結果",
+    "summary_ru": "Сообщите результат длительного действия или проверки.",
+    "summary_en": "As a result.",
+    "pattern_regex": "結果[、は]",
+    "examples": [
+      {
+        "jp": "調べた結果、原因が分かった。",
+        "reading": "しらべたけっか、げんいんがわかった。",
+        "ru": "Проверка выявила причину.",
+        "en": "The investigation revealed the cause."
+      },
+      {
+        "jp": "相談の結果、延期した。",
+        "reading": "そうだんのけっか、えんきした。",
+        "ru": "После обсуждения решили отложить.",
+        "en": "We postponed it after discussion."
+      },
+      {
+        "jp": "練習した結果、速くなった。",
+        "reading": "れんしゅうしたけっか、はやくなった。",
+        "ru": "Тренировки помогли стать быстрее.",
+        "en": "Practice made me faster."
+      }
+    ],
+    "category": "Cause",
+    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
+  },
+  "n3_ageku": {
+    "title_jp": "〜あげく",
+    "formation": "Vた・Nの ＋ あげく",
+    "summary_ru": "После долгих усилий итог часто разочаровывает.",
+    "summary_en": "After much effort, often in vain.",
+    "pattern_regex": "あげく",
+    "examples": [
+      {
+        "jp": "迷ったあげく、何も買わなかった。",
+        "reading": "まよったあげく、なにもかわなかった。",
+        "ru": "Я долго выбирал и ничего не купил.",
+        "en": "After much hesitation I bought nothing."
+      },
+      {
+        "jp": "待ったあげく、会えなかった。",
+        "reading": "まったあげく、あえなかった。",
+        "ru": "Я долго ждал, но так и не встретился с ним.",
+        "en": "After a long wait I never saw him."
+      },
+      {
+        "jp": "議論のあげく、話は元に戻った。",
+        "reading": "ぎろんのあげく、はなしはもとにもどった。",
+        "ru": "После споров мы вернулись к началу.",
+        "en": "After much debate we were back at square one."
+      }
+    ],
+    "category": "Cause",
+    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
+  },
+  "n3_kurai_nara": {
+    "title_jp": "〜くらいなら",
+    "formation": "V辞書形 ＋ くらいなら",
+    "summary_ru": "Из двух нежелательных вариантов говорящий предпочитает второй.",
+    "summary_en": "Rather than.",
+    "pattern_regex": "くらいなら",
+    "examples": [
+      {
+        "jp": "待つくらいなら歩く。",
+        "reading": "まつくらいならあるく。",
+        "ru": "Лучше пойду пешком, чем ждать.",
+        "en": "I would rather walk than wait."
+      },
+      {
+        "jp": "捨てるくらいなら私にください。",
+        "reading": "すてるくらいならわたしにください。",
+        "ru": "Лучше отдайте мне, чем выбрасывать.",
+        "en": "Give it to me rather than throw it away."
+      },
+      {
+        "jp": "急ぐくらいなら明日にしよう。",
+        "reading": "いそぐくらいならあしたにしよう。",
+        "ru": "Лучше перенесём на завтра, чем спешить.",
+        "en": "Let us wait until tomorrow rather than rush."
+      }
+    ],
+    "category": "Contrast",
+    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_en": "Identify the two alternatives and the emphasis."
+  },
+  "n3_nanka": {
+    "title_jp": "〜なんか",
+    "formation": "N ＋ なんか",
+    "summary_ru": "Разговорно снижает важность примера или собственной роли.",
+    "summary_en": "Things like, playing down.",
+    "pattern_regex": "なんか",
+    "examples": [
+      {
+        "jp": "私なんかまだまだです。",
+        "reading": "わたしなんかまだまだです。",
+        "ru": "Мне ещё далеко до мастерства.",
+        "en": "I still have a long way to go."
+      },
+      {
+        "jp": "心配なんかしていないよ。",
+        "reading": "しんぱいなんかしていないよ。",
+        "ru": "Я вовсе не волнуюсь.",
+        "en": "I am not worried at all."
+      },
+      {
+        "jp": "値段なんか気にしない。",
+        "reading": "ねだんなんかきにしない。",
+        "ru": "Меня такие вещи, как цена, не волнуют.",
+        "en": "I do not care about things like price."
+      }
+    ],
+    "category": "Contrast",
+    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_en": "Identify the two alternatives and the emphasis."
+  },
+  "n3_koso": {
+    "title_jp": "〜こそ",
+    "formation": "N・副詞 ＋ こそ",
+    "summary_ru": "Выделите именно этот предмет, момент или человека.",
+    "summary_en": "This very one.",
+    "pattern_regex": "(?<!から)こそ",
+    "examples": [
+      {
+        "jp": "今度こそ勝つ。",
+        "reading": "こんどこそかつ。",
+        "ru": "Вот теперь-то я выиграю.",
+        "en": "This time I will win."
+      },
+      {
+        "jp": "こちらこそありがとう。",
+        "reading": "こちらこそありがとう。",
+        "ru": "Это мне вас благодарить.",
+        "en": "I should be thanking you."
+      },
+      {
+        "jp": "今日こそ片づけよう。",
+        "reading": "きょうこそかたづけよう。",
+        "ru": "Вот сегодня-то наведём порядок.",
+        "en": "Today we really will tidy up."
+      }
+    ],
+    "category": "Contrast",
+    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_en": "Identify the two alternatives and the emphasis."
+  },
+  "n3_bakari_ka": {
+    "title_jp": "〜ばかりか",
+    "formation": "普通形・N ＋ ばかりか",
+    "summary_ru": "Вторая часть усиливает первую неожиданным добавлением.",
+    "summary_en": "Not only, but even.",
+    "pattern_regex": "ばかりか",
+    "examples": [
+      {
+        "jp": "彼は歌うばかりか作曲もする。",
+        "reading": "かれはうたうばかりかさっきょくもする。",
+        "ru": "Он и поёт, и сам пишет музыку.",
+        "en": "He even composes as well as sings."
+      },
+      {
+        "jp": "雨ばかりか雪も降った。",
+        "reading": "あめばかりかゆきもふった。",
+        "ru": "Помимо дождя пошёл даже снег.",
+        "en": "It snowed as well as rained."
+      },
+      {
+        "jp": "近いばかりか安い。",
+        "reading": "ちかいばかりかやすい。",
+        "ru": "Тут и близко, и дёшево.",
+        "en": "It is cheap as well as close."
+      }
+    ],
+    "category": "Contrast",
+    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_en": "Identify the two alternatives and the emphasis."
+  },
+  "n3_mo_ba_mo": {
+    "title_jp": "〜も〜ば〜も",
+    "formation": "Nも＋条件形＋Nも",
+    "summary_ru": "Перечисление двух равноправных свойств.",
+    "summary_en": "Both qualities.",
+    "pattern_regex": "も[^。]{1,10}ば[^。]{1,8}も",
+    "examples": [
+      {
+        "jp": "兄は料理もできれば裁縫もできる。",
+        "reading": "あにはりょうりもできればさいほうもできる。",
+        "ru": "Брат умеет и готовить, и шить.",
+        "en": "My brother can both cook and sew."
+      },
+      {
+        "jp": "庭には木もあれば池もある。",
+        "reading": "にわにはきもあればいけもある。",
+        "ru": "В саду есть и деревья, и пруд.",
+        "en": "The garden has both trees and a pond."
+      },
+      {
+        "jp": "彼は歌も歌えば絵も描く。",
+        "reading": "かれはうたもうたえばえもえがく。",
+        "ru": "Он и поёт, и рисует.",
+        "en": "He both sings and draws."
+      }
+    ],
+    "category": "Contrast",
+    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_en": "Identify the two alternatives and the emphasis."
+  },
+  "n3_hanmen": {
+    "title_jp": "〜反面",
+    "formation": "普通形・な形容詞な ＋ 反面",
+    "summary_ru": "Покажите обратную сторону одного явления.",
+    "summary_en": "On the other hand.",
+    "pattern_regex": "反面",
+    "examples": [
+      {
+        "jp": "便利な反面、費用がかかる。",
+        "reading": "べんりなはんめん、ひようがかかる。",
+        "ru": "Удобно, зато дорого.",
+        "en": "It is convenient but costly."
+      },
+      {
+        "jp": "静かな反面、少し寂しい。",
+        "reading": "しずかなはんめん、すこしさびしい。",
+        "ru": "Тихо, но немного одиноко.",
+        "en": "It is quiet but rather lonely."
+      },
+      {
+        "jp": "自由な反面、責任も重い。",
+        "reading": "じゆうなはんめん、せきにんもおもい。",
+        "ru": "Свобода велика, как и ответственность.",
+        "en": "Freedom comes with great responsibility."
+      }
+    ],
+    "category": "Contrast",
+    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_en": "Identify the two alternatives and the emphasis."
+  },
+  "n3_wa_mochiron": {
+    "title_jp": "〜はもちろん",
+    "formation": "N ＋ はもちろん",
+    "summary_ru": "Первый пункт очевиден, второй добавляет информацию.",
+    "summary_en": "Of course, and also.",
+    "pattern_regex": "はもちろん",
+    "examples": [
+      {
+        "jp": "平日はもちろん日曜も開いている。",
+        "reading": "へいじつはもちろんにちようもあいている。",
+        "ru": "Открыто в будни и даже по воскресеньям.",
+        "en": "Open on weekdays and even Sundays."
+      },
+      {
+        "jp": "味はもちろん見た目もいい。",
+        "reading": "あじはもちろんみためもいい。",
+        "ru": "Помимо вкуса хорош и внешний вид.",
+        "en": "It looks as good as it tastes."
+      },
+      {
+        "jp": "子供はもちろん大人も楽しめる。",
+        "reading": "こどもはもちろんおとなもたのしめる。",
+        "ru": "Интересно и детям, и взрослым.",
+        "en": "Adults enjoy it as well as children."
+      }
+    ],
+    "category": "Contrast",
+    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_en": "Identify the two alternatives and the emphasis."
+  },
+  "n3_to_iu_yori": {
+    "title_jp": "〜というより",
+    "formation": "普通形・N ＋ というより",
+    "summary_ru": "Замените первое описание более точным.",
+    "summary_en": "Rather than, more like.",
+    "pattern_regex": "というより",
+    "examples": [
+      {
+        "jp": "家というより城だ。",
+        "reading": "いえというよりしろだ。",
+        "ru": "Это скорее замок, чем дом.",
+        "en": "It is more a castle than a house."
+      },
+      {
+        "jp": "寒いというより涼しい。",
+        "reading": "さむいというよりすずしい。",
+        "ru": "Скорее прохладно, чем холодно.",
+        "en": "It is cool rather than cold."
+      },
+      {
+        "jp": "怒ったというより驚いた。",
+        "reading": "おこったというよりおどろいた。",
+        "ru": "Я скорее удивился, чем рассердился.",
+        "en": "I was surprised rather than angry."
+      }
+    ],
+    "category": "Contrast",
+    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_en": "Identify the two alternatives and the emphasis."
+  },
+  "n3_ni_kawatte": {
+    "title_jp": "〜にかわって",
+    "formation": "N ＋ にかわって",
+    "summary_ru": "Один предмет занимает место другого при перемене привычек.",
+    "summary_en": "In place of an earlier choice.",
+    "pattern_regex": "にかわって",
+    "examples": [
+      {
+        "jp": "手紙にかわってメールが広まった。",
+        "reading": "てがみにかわってめーるがひろまった。",
+        "ru": "Электронная почта вытеснила письма.",
+        "en": "Email took the place of letters."
+      },
+      {
+        "jp": "紙にかわって画面を使う。",
+        "reading": "かみにかわってがめんをつかう。",
+        "ru": "Вместо бумаги используют экран.",
+        "en": "We use a screen in place of paper."
+      },
+      {
+        "jp": "車にかわって自転車が増えた。",
+        "reading": "くるまにかわってじてんしゃがふえた。",
+        "ru": "Вместо машин стало больше велосипедов.",
+        "en": "Bicycles are replacing cars."
+      }
+    ],
+    "category": "Contrast",
+    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_en": "Identify the two alternatives and the emphasis."
+  },
+  "n3_te_hajimete": {
+    "title_jp": "〜て初めて",
+    "formation": "Vて ＋ 初めて",
+    "summary_ru": "Только после события стало возможно новое понимание.",
+    "summary_en": "Only after doing.",
+    "pattern_regex": "[てで]初めて",
+    "examples": [
+      {
+        "jp": "住んで初めて良さが分かった。",
+        "reading": "すんではじめてよさがわかった。",
+        "ru": "Я оценил место, только пожив здесь.",
+        "en": "Only living here showed me its charms."
+      },
+      {
+        "jp": "会って初めて気づいた。",
+        "reading": "あってはじめてきづいた。",
+        "ru": "Я заметил это лишь при встрече.",
+        "en": "I only noticed when we met."
+      },
+      {
+        "jp": "使って初めて便利だと分かった。",
+        "reading": "つかってはじめてべんりだとわかった。",
+        "ru": "Удобство я оценил лишь на практике.",
+        "en": "Only using it showed how handy it was."
+      }
+    ],
+    "category": "Aspect",
+    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_en": "Distinguish process, result and continuing state."
+  },
+  "n3_ta_mama": {
+    "title_jp": "〜たままで",
+    "formation": "Vた ＋ ままで",
+    "summary_ru": "Состояние сохраняется во время другого действия.",
+    "summary_en": "Leaving a state unchanged.",
+    "pattern_regex": "たままで",
+    "examples": [
+      {
+        "jp": "靴を履いたままで入った。",
+        "reading": "くつをはいたままではいった。",
+        "ru": "Он вошёл в обуви.",
+        "en": "He came in with his shoes on."
+      },
+      {
+        "jp": "座ったままで話した。",
+        "reading": "すわったままではなした。",
+        "ru": "Я говорил сидя.",
+        "en": "I spoke while seated."
+      },
+      {
+        "jp": "窓を開けたままで寝た。",
+        "reading": "まどをあけたままでねた。",
+        "ru": "Я спал с открытым окном.",
+        "en": "I slept with the window open."
+      }
+    ],
+    "category": "Aspect",
+    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_en": "Distinguish process, result and continuing state."
+  },
+  "n3_tsuideni": {
+    "title_jp": "〜ついでに",
+    "formation": "V辞書形・Vた・Nの ＋ ついでに",
+    "summary_ru": "Используйте удобный случай для второго дела.",
+    "summary_en": "While you are at it.",
+    "pattern_regex": "ついでに",
+    "examples": [
+      {
+        "jp": "散歩のついでにパンを買う。",
+        "reading": "さんぽのついでにぱんをかう。",
+        "ru": "Заодно с прогулкой куплю хлеб.",
+        "en": "I will get bread on my walk."
+      },
+      {
+        "jp": "寄ったついでに本を返した。",
+        "reading": "よったついでにほんをかえした。",
+        "ru": "Раз уж зашёл, вернул книгу.",
+        "en": "I returned a book while there."
+      },
+      {
+        "jp": "買い物のついでに手紙を出した。",
+        "reading": "かいもののついでにてがみをだした。",
+        "ru": "По пути за покупками я отправил письмо.",
+        "en": "I mailed a letter while shopping."
+      }
+    ],
+    "category": "Aspect",
+    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_en": "Distinguish process, result and continuing state."
+  },
+  "n3_te_kuru_change": {
+    "title_jp": "〜てくる",
+    "formation": "Vて ＋ くる",
+    "summary_ru": "Изменение развивается от прошлого к настоящему.",
+    "summary_en": "Change up to now.",
+    "pattern_regex": "[てで]きた",
+    "examples": [
+      {
+        "jp": "風が強くなってきた。",
+        "reading": "かぜがつよくなってきた。",
+        "ru": "Ветер начал крепчать.",
+        "en": "The wind has picked up."
+      },
+      {
+        "jp": "少し分かってきた。",
+        "reading": "すこしわかってきた。",
+        "ru": "Я начал понемногу понимать.",
+        "en": "I am starting to understand."
+      },
+      {
+        "jp": "空が明るくなってきた。",
+        "reading": "そらがあかるくなってきた。",
+        "ru": "Начало светать.",
+        "en": "The sky has grown brighter."
+      }
+    ],
+    "category": "Aspect",
+    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_en": "Distinguish process, result and continuing state."
+  },
+  "n3_ta_tokoro": {
+    "title_jp": "〜たところ",
+    "formation": "Vた ＋ ところ",
+    "summary_ru": "После пробного действия обнаружился результат.",
+    "summary_en": "Upon doing, discovered.",
+    "pattern_regex": "たところ、",
+    "examples": [
+      {
+        "jp": "調べたところ、無料だった。",
+        "reading": "しらべたところ、むりょうだった。",
+        "ru": "Я проверил и выяснил, что это бесплатно.",
+        "en": "I checked and found it was free."
+      },
+      {
+        "jp": "電話したところ、留守だった。",
+        "reading": "でんわしたところ、るすだった。",
+        "ru": "Я позвонил, но дома никого не оказалось.",
+        "en": "I called and found nobody home."
+      },
+      {
+        "jp": "聞いたところ、明日だそうだ。",
+        "reading": "きいたところ、あしただそうだ。",
+        "ru": "Я спросил и узнал, что это завтра.",
+        "en": "I asked and heard it was tomorrow."
+      }
+    ],
+    "category": "Aspect",
+    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_en": "Distinguish process, result and continuing state."
+  },
+  "n3_te_bakari": {
+    "title_jp": "〜てばかりいる",
+    "formation": "Vて ＋ ばかりいる",
+    "summary_ru": "Одно действие повторяется слишком часто, звучит как упрёк.",
+    "summary_en": "Keep doing one thing.",
+    "pattern_regex": "[てで]ばかりい",
+    "examples": [
+      {
+        "jp": "弟は寝てばかりいる。",
+        "reading": "おとうとはねてばかりいる。",
+        "ru": "Брат только и делает, что спит.",
+        "en": "My brother sleeps all the time."
+      },
+      {
+        "jp": "遊んでばかりいてはいけない。",
+        "reading": "あそんでばかりいてはいけない。",
+        "ru": "Нельзя всё время развлекаться.",
+        "en": "You cannot play all the time."
+      },
+      {
+        "jp": "文句を言ってばかりいる。",
+        "reading": "もんくをいってばかりいる。",
+        "ru": "Он вечно жалуется.",
+        "en": "He complains all the time."
+      }
+    ],
+    "category": "Aspect",
+    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_en": "Distinguish process, result and continuing state."
+  },
+  "n3_tochuu": {
+    "title_jp": "〜途中で",
+    "formation": "V辞書形・Nの ＋ 途中で",
+    "summary_ru": "Действие прервано или изменилось по пути.",
+    "summary_en": "Partway through.",
+    "pattern_regex": "途中で",
+    "examples": [
+      {
+        "jp": "帰る途中で雨が降った。",
+        "reading": "かえるとちゅうであめがふった。",
+        "ru": "По пути домой пошёл дождь.",
+        "en": "It rained on my way home."
+      },
+      {
+        "jp": "試合の途中で席を立った。",
+        "reading": "しあいのとちゅうでせきをたった。",
+        "ru": "Я ушёл с места во время матча.",
+        "en": "I left my seat mid-game."
+      },
+      {
+        "jp": "説明の途中で手を挙げた。",
+        "reading": "せつめいのとちゅうでてをあげた。",
+        "ru": "Он поднял руку посреди объяснения.",
+        "en": "He raised his hand mid-explanation."
+      }
+    ],
+    "category": "Aspect",
+    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_en": "Distinguish process, result and continuing state."
+  },
+  "n3_uchi_ni_change": {
+    "title_jp": "〜ているうちに",
+    "formation": "Vている ＋ うちに",
+    "summary_ru": "Незаметная перемена в процессе повторяющегося действия.",
+    "summary_en": "A change while doing.",
+    "pattern_regex": "[てで]いるうちに",
+    "examples": [
+      {
+        "jp": "歩いているうちに晴れた。",
+        "reading": "あるいているうちにはれた。",
+        "ru": "Пока шли, распогодилось.",
+        "en": "It cleared up as we walked."
+      },
+      {
+        "jp": "読んでいるうちに眠くなった。",
+        "reading": "よんでいるうちにねむくなった。",
+        "ru": "За чтением меня потянуло в сон.",
+        "en": "Reading made me sleepy."
+      },
+      {
+        "jp": "話しているうちに仲良くなった。",
+        "reading": "はなしているうちになかよくなった。",
+        "ru": "За разговором мы подружились.",
+        "en": "We became friends as we talked."
+      }
+    ],
+    "category": "Aspect",
+    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_en": "Distinguish process, result and continuing state."
+  },
+  "n3_kiru_finish": {
+    "title_jp": "〜終わる",
+    "formation": "Vます без ます ＋ 終わる",
+    "summary_ru": "Подчеркните завершение действия с естественным концом.",
+    "summary_en": "Finish doing.",
+    "pattern_regex": "終わ[るっり]",
+    "examples": [
+      {
+        "jp": "本を読み終わった。",
+        "reading": "ほんをよみおわった。",
+        "ru": "Я дочитал книгу.",
+        "en": "I finished the book."
+      },
+      {
+        "jp": "書き終わりました。",
+        "reading": "かきおわりました。",
+        "ru": "Я закончил писать.",
+        "en": "I finished writing."
+      },
+      {
+        "jp": "食べ終わるまで待つ。",
+        "reading": "たべおわるまでまつ。",
+        "ru": "Подожду, пока ты доешь.",
+        "en": "I will wait until you finish eating."
+      }
+    ],
+    "category": "Aspect",
+    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_en": "Distinguish process, result and continuing state."
+  },
+  "n3_te_tamaranai": {
+    "title_jp": "〜てたまらない",
+    "formation": "Vて・イ形くて・ナ形で ＋ たまらない",
+    "summary_ru": "Чувство настолько сильное, что трудно его терпеть.",
+    "summary_en": "Unbearably.",
+    "pattern_regex": "[てで]たまらない",
+    "examples": [
+      {
+        "jp": "眠くてたまらない。",
+        "reading": "ねむくてたまらない。",
+        "ru": "Невыносимо хочется спать.",
+        "en": "I can barely stay awake."
+      },
+      {
+        "jp": "会いたくてたまらない。",
+        "reading": "あいたくてたまらない。",
+        "ru": "Мне ужасно хочется увидеться.",
+        "en": "I am desperate to meet."
+      },
+      {
+        "jp": "心配でたまらない。",
+        "reading": "しんぱいでたまらない。",
+        "ru": "Я места себе не нахожу от тревоги.",
+        "en": "I am terribly worried."
+      }
+    ],
+    "category": "Feeling",
+    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_en": "Identify the person experiencing the feeling and its intensity."
+  },
+  "n3_te_shikata": {
+    "title_jp": "〜て仕方がない",
+    "formation": "Vて・イ形くて・ナ形で ＋ 仕方がない",
+    "summary_ru": "Чувство возникает само и не поддаётся контролю.",
+    "summary_en": "Cannot help feeling.",
+    "pattern_regex": "[てで]仕方がない",
+    "examples": [
+      {
+        "jp": "気になって仕方がない。",
+        "reading": "きになってしかたがない。",
+        "ru": "Я не могу перестать об этом думать.",
+        "en": "I cannot stop thinking about it."
+      },
+      {
+        "jp": "嬉しくて仕方がない。",
+        "reading": "うれしくてしかたがない。",
+        "ru": "Меня переполняет радость.",
+        "en": "I am overjoyed."
+      },
+      {
+        "jp": "不安で仕方がない。",
+        "reading": "ふあんでしかたがない。",
+        "ru": "Я не могу унять тревогу.",
+        "en": "I cannot help feeling anxious."
+      }
+    ],
+    "category": "Feeling",
+    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_en": "Identify the person experiencing the feeling and its intensity."
+  },
+  "n3_te_naranai": {
+    "title_jp": "〜てならない",
+    "formation": "Vて・イ形くて・ナ形で ＋ ならない",
+    "summary_ru": "Непроизвольное сильное чувство в сдержанной письменной речи.",
+    "summary_en": "Cannot help but feel.",
+    "pattern_regex": "[てで]ならない",
+    "examples": [
+      {
+        "jp": "故郷が懐かしくてならない。",
+        "reading": "こきょうがなつかしくてならない。",
+        "ru": "Очень скучаю по родным местам.",
+        "en": "I deeply miss home."
+      },
+      {
+        "jp": "残念でならない。",
+        "reading": "ざんねんでならない。",
+        "ru": "Мне бесконечно жаль.",
+        "en": "I deeply regret it."
+      },
+      {
+        "jp": "不思議に思えてならない。",
+        "reading": "ふしぎにおもえてならない。",
+        "ru": "Это кажется мне крайне странным.",
+        "en": "I find it very strange."
+      }
+    ],
+    "category": "Feeling",
+    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_en": "Identify the person experiencing the feeling and its intensity."
+  },
+  "n3_nai_de_irarenai": {
+    "title_jp": "〜ないではいられない",
+    "formation": "Vない ＋ ではいられない",
+    "summary_ru": "Эмоция вынуждает совершить действие.",
+    "summary_en": "Cannot help doing.",
+    "pattern_regex": "ないではいられない",
+    "examples": [
+      {
+        "jp": "笑わないではいられない。",
+        "reading": "わらわないではいられない。",
+        "ru": "Не могу удержаться от смеха.",
+        "en": "I cannot help laughing."
+      },
+      {
+        "jp": "泣かないではいられない。",
+        "reading": "なかないではいられない。",
+        "ru": "Невозможно сдержать слёзы.",
+        "en": "I cannot hold back tears."
+      },
+      {
+        "jp": "応援しないではいられない。",
+        "reading": "おうえんしないではいられない。",
+        "ru": "Просто невозможно не поддержать их.",
+        "en": "I cannot help cheering for them."
+      }
+    ],
+    "category": "Feeling",
+    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_en": "Identify the person experiencing the feeling and its intensity."
+  },
+  "n3_zuni_irarenai": {
+    "title_jp": "〜ずにはいられない",
+    "formation": "V未然形・せ ＋ ずにはいられない",
+    "summary_ru": "Более книжный способ выразить неудержимый порыв.",
+    "summary_en": "Cannot resist doing.",
+    "pattern_regex": "ずにはいられない",
+    "examples": [
+      {
+        "jp": "笑わずにはいられない。",
+        "reading": "わらわずにはいられない。",
+        "ru": "Смех невозможно сдержать.",
+        "en": "I cannot keep from laughing."
+      },
+      {
+        "jp": "聞かずにはいられない。",
+        "reading": "きかずにはいられない。",
+        "ru": "Так и хочется спросить.",
+        "en": "I cannot resist asking."
+      },
+      {
+        "jp": "感動せずにはいられない。",
+        "reading": "かんどうせずにはいられない。",
+        "ru": "Невозможно остаться равнодушным.",
+        "en": "I cannot help being moved."
+      }
+    ],
+    "category": "Feeling",
+    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_en": "Identify the person experiencing the feeling and its intensity."
+  },
+  "n3_tagaru": {
+    "title_jp": "〜たがる",
+    "formation": "Vます без ます ＋ たがる",
+    "summary_ru": "О желании другого человека судят по его поведению.",
+    "summary_en": "Show a desire to.",
+    "pattern_regex": "たが[るっ]",
+    "examples": [
+      {
+        "jp": "妹も行きたがっている。",
+        "reading": "いもうともいきたがっている。",
+        "ru": "Сестра тоже хочет пойти.",
+        "en": "My sister wants to go too."
+      },
+      {
+        "jp": "犬が外に出たがる。",
+        "reading": "いぬがそとにでたがる。",
+        "ru": "Собака просится наружу.",
+        "en": "The dog wants to go out."
+      },
+      {
+        "jp": "子供が触りたがった。",
+        "reading": "こどもがさわりたがった。",
+        "ru": "Ребёнку захотелось потрогать.",
+        "en": "The child wanted to touch it."
+      }
+    ],
+    "category": "Feeling",
+    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_en": "Identify the person experiencing the feeling and its intensity."
+  },
+  "n3_te_moraitai_polite": {
+    "title_jp": "〜ていただきたい",
+    "formation": "Vて ＋ いただきたい",
+    "summary_ru": "Вежливо сформулированное пожелание к собеседнику.",
+    "summary_en": "Would like you to.",
+    "pattern_regex": "[てで]いただきたい",
+    "examples": [
+      {
+        "jp": "少し待っていただきたいです。",
+        "reading": "すこしまっていただきたいです。",
+        "ru": "Я бы попросил вас немного подождать.",
+        "en": "I would like you to wait a moment."
+      },
+      {
+        "jp": "資料を読んでいただきたいです。",
+        "reading": "しりょうをよんでいただきたいです。",
+        "ru": "Хотелось бы, чтобы вы прочли материалы.",
+        "en": "I would like you to read the materials."
+      },
+      {
+        "jp": "確認していただきたい点があります。",
+        "reading": "かくにんしていただきたいてんがあります。",
+        "ru": "Я хотел бы попросить вас проверить один момент.",
+        "en": "There is a point I would like you to check."
+      }
+    ],
+    "category": "Feeling",
+    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_en": "Identify the person experiencing the feeling and its intensity."
+  },
+  "n3_to_ii_na": {
+    "title_jp": "〜たらいいな",
+    "formation": "Vたら ＋ いいな",
+    "summary_ru": "Выскажите личную надежду без требования к собеседнику.",
+    "summary_en": "I hope, I wish.",
+    "pattern_regex": "たらいいな",
+    "examples": [
+      {
+        "jp": "明日会えたらいいな。",
+        "reading": "あしたあえたらいいな。",
+        "ru": "Хорошо бы увидеться завтра.",
+        "en": "I hope we can meet tomorrow."
+      },
+      {
+        "jp": "晴れたらいいな。",
+        "reading": "はれたらいいな。",
+        "ru": "Хоть бы прояснилось.",
+        "en": "I hope it clears up."
+      },
+      {
+        "jp": "また来られたらいいな。",
+        "reading": "またきたられたらいいな。",
+        "ru": "Надеюсь, удастся приехать ещё раз.",
+        "en": "I hope I can come again."
+      }
+    ],
+    "category": "Feeling",
+    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_en": "Identify the person experiencing the feeling and its intensity."
+  },
+  "n3_ba_ii_noni": {
+    "title_jp": "〜ばいいのに",
+    "formation": "Vば ＋ いいのに",
+    "summary_ru": "Совет или пожелание с сожалением о нынешнем положении.",
+    "summary_en": "If only, why not.",
+    "pattern_regex": "ばいいのに",
+    "examples": [
+      {
+        "jp": "少し休めばいいのに。",
+        "reading": "すこしやすめばいいのに。",
+        "ru": "Отдохнул бы ты немного.",
+        "en": "Why not rest a little?"
+      },
+      {
+        "jp": "素直に言えばいいのに。",
+        "reading": "すなおにいえばいいのに。",
+        "ru": "Сказал бы прямо.",
+        "en": "I wish you would say it plainly."
+      },
+      {
+        "jp": "近くに店があればいいのに。",
+        "reading": "ちかくにみせがあればいいのに。",
+        "ru": "Вот бы рядом был магазин.",
+        "en": "If only there were a shop nearby."
+      }
+    ],
+    "category": "Feeling",
+    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_en": "Identify the person experiencing the feeling and its intensity."
+  },
+  "n3_ni_yotte_varies": {
+    "title_jp": "〜によって異なる",
+    "formation": "N ＋ によって異なる",
+    "summary_ru": "Укажите основание различий между случаями.",
+    "summary_en": "Vary according to.",
+    "pattern_regex": "によって異な",
+    "examples": [
+      {
+        "jp": "値段は店によって異なる。",
+        "reading": "ねだんはみせによってことなる。",
+        "ru": "Цены различаются от магазина к магазину.",
+        "en": "Prices vary by shop."
+      },
+      {
+        "jp": "色は季節によって異なる。",
+        "reading": "いろはきせつによってことなる。",
+        "ru": "Цвет меняется в зависимости от сезона.",
+        "en": "The color varies by season."
+      },
+      {
+        "jp": "意見は人によって異なる。",
+        "reading": "いけんはひとによってことなる。",
+        "ru": "Мнения у людей разные.",
+        "en": "Opinions vary from person to person."
+      }
+    ],
+    "category": "Perspective",
+    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_en": "Check whether a noun or a clause follows."
+  },
+  "n3_ni_kanren": {
+    "title_jp": "〜に関連して",
+    "formation": "N ＋ に関連して",
+    "summary_ru": "Ввести связанную с предыдущей темой информацию.",
+    "summary_en": "In connection with.",
+    "pattern_regex": "に関連して",
+    "examples": [
+      {
+        "jp": "祭りに関連して展示がある。",
+        "reading": "まつりにかんれんしててんじがある。",
+        "ru": "В связи с праздником проходит выставка.",
+        "en": "An exhibition accompanies the festival."
+      },
+      {
+        "jp": "計画に関連して質問がある。",
+        "reading": "けいかくにかんれんしてしつもんがある。",
+        "ru": "Есть вопрос по поводу плана.",
+        "en": "I have a question related to the plan."
+      },
+      {
+        "jp": "記事に関連して手紙が来た。",
+        "reading": "きじにかんれんしててがみがきた。",
+        "ru": "Пришло письмо по поводу статьи.",
+        "en": "A letter arrived about the article."
+      }
+    ],
+    "category": "Perspective",
+    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_en": "Check whether a noun or a clause follows."
+  },
+  "n3_ni_tsuite_no": {
+    "title_jp": "〜についての",
+    "formation": "N ＋ についての",
+    "summary_ru": "Перед существительным обозначает тему следующего предмета.",
+    "summary_en": "About, modifying a noun.",
+    "pattern_regex": "についての",
+    "examples": [
+      {
+        "jp": "海についての本を読む。",
+        "reading": "うみについてのほんをよむ。",
+        "ru": "Читаю книгу о море.",
+        "en": "I read a book about the sea."
+      },
+      {
+        "jp": "歴史についての質問です。",
+        "reading": "れきしについてのしつもんです。",
+        "ru": "Это вопрос об истории.",
+        "en": "It is a history question."
+      },
+      {
+        "jp": "仕事についての話を聞いた。",
+        "reading": "しごとについてのはなしをきいた。",
+        "ru": "Послушал рассказ о работе.",
+        "en": "I heard a talk about work."
+      }
+    ],
+    "category": "Perspective",
+    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_en": "Check whether a noun or a clause follows."
+  },
+  "n3_ni_taisuru": {
+    "title_jp": "〜に対する",
+    "formation": "N ＋ に対する",
+    "summary_ru": "Перед существительным укажите адресата чувства или реакции.",
+    "summary_en": "Toward, modifying a noun.",
+    "pattern_regex": "に対する",
+    "examples": [
+      {
+        "jp": "仕事に対する考えが変わった。",
+        "reading": "しごとにたいするかんがえがかわった。",
+        "ru": "Моё отношение к работе изменилось.",
+        "en": "My attitude toward work changed."
+      },
+      {
+        "jp": "先生に対する感謝を伝えた。",
+        "reading": "せんせいにたいするかんしゃをつたえた。",
+        "ru": "Я выразил благодарность учителю.",
+        "en": "I expressed gratitude to the teacher."
+      },
+      {
+        "jp": "質問に対する答えを探す。",
+        "reading": "しつもんにたいするこたえをさがす。",
+        "ru": "Ищу ответ на вопрос.",
+        "en": "I seek an answer to the question."
+      }
+    ],
+    "category": "Perspective",
+    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_en": "Check whether a noun or a clause follows."
+  },
+  "n3_kara_miru": {
+    "title_jp": "〜から見ると",
+    "formation": "N ＋ から見ると",
+    "summary_ru": "Вывод с определённой точки зрения или по признаку.",
+    "summary_en": "From a viewpoint.",
+    "pattern_regex": "から見ると",
+    "examples": [
+      {
+        "jp": "私から見ると簡単だ。",
+        "reading": "わたしからみるとかんたんだ。",
+        "ru": "На мой взгляд, это просто.",
+        "en": "It seems easy to me."
+      },
+      {
+        "jp": "親から見ると心配だ。",
+        "reading": "おやからみるとしんぱいだ。",
+        "ru": "С точки зрения родителей это тревожно.",
+        "en": "It worries parents."
+      },
+      {
+        "jp": "空の色から見ると雨だ。",
+        "reading": "そらのいろからみるとあめだ。",
+        "ru": "Судя по цвету неба, будет дождь.",
+        "en": "The sky suggests rain."
+      }
+    ],
+    "category": "Perspective",
+    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_en": "Check whether a noun or a clause follows."
+  },
+  "n3_kara_iu": {
+    "title_jp": "〜から言うと",
+    "formation": "N ＋ から言うと",
+    "summary_ru": "Сначала обозначьте критерий оценки.",
+    "summary_en": "In terms of.",
+    "pattern_regex": "から言うと",
+    "examples": [
+      {
+        "jp": "値段から言うと高い。",
+        "reading": "ねだんからいうとたかい。",
+        "ru": "По цене это дорого.",
+        "en": "In terms of price it is expensive."
+      },
+      {
+        "jp": "味から言うとこちらがいい。",
+        "reading": "あじからいうとこちらがいい。",
+        "ru": "По вкусу этот лучше.",
+        "en": "This one wins on taste."
+      },
+      {
+        "jp": "安全性から言うと電車がいい。",
+        "reading": "あんぜんせいからいうとでんしゃがいい。",
+        "ru": "По безопасности предпочтительнее поезд.",
+        "en": "For safety the train is better."
+      }
+    ],
+    "category": "Perspective",
+    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_en": "Check whether a noun or a clause follows."
+  },
+  "n3_to_shite_no": {
+    "title_jp": "〜としての",
+    "formation": "N ＋ としての",
+    "summary_ru": "Роль человека непосредственно уточняет существительное.",
+    "summary_en": "In the capacity of.",
+    "pattern_regex": "としての",
+    "examples": [
+      {
+        "jp": "親としての責任がある。",
+        "reading": "おやとしてのせきにんがある。",
+        "ru": "У меня есть родительская ответственность.",
+        "en": "I have duties as a parent."
+      },
+      {
+        "jp": "教師としての経験が長い。",
+        "reading": "きょうしとしてのけいけんがながい。",
+        "ru": "У него большой опыт преподавания.",
+        "en": "He has long experience as a teacher."
+      },
+      {
+        "jp": "代表としての意見です。",
+        "reading": "だいひょうとしてのいけんです。",
+        "ru": "Это моё мнение как представителя.",
+        "en": "This is my view as a representative."
+      }
+    ],
+    "category": "Perspective",
+    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_en": "Check whether a noun or a clause follows."
+  },
+  "n3_wo_tsuujite_time": {
+    "title_jp": "〜を通じて（期間）",
+    "formation": "期間 ＋ を通じて",
+    "summary_ru": "Охватывает весь названный период без перерыва.",
+    "summary_en": "Throughout a period.",
+    "pattern_regex": "を通じて",
+    "examples": [
+      {
+        "jp": "一年を通じて暖かい。",
+        "reading": "いちねんをつうじてあたたかい。",
+        "ru": "Здесь тепло круглый год.",
+        "en": "It is warm all year."
+      },
+      {
+        "jp": "冬を通じて雪が残る。",
+        "reading": "ふゆをつうじてゆきがのこる。",
+        "ru": "Снег лежит всю зиму.",
+        "en": "Snow stays all winter."
+      },
+      {
+        "jp": "生涯を通じて学んだ。",
+        "reading": "しょうがいをつうじてまなんだ。",
+        "ru": "Он учился всю жизнь.",
+        "en": "He learned throughout his life."
+      }
+    ],
+    "category": "Perspective",
+    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_en": "Check whether a noun or a clause follows."
+  },
+  "n3_ni_kakete": {
+    "title_jp": "〜から〜にかけて",
+    "formation": "Nから ＋ Nにかけて",
+    "summary_ru": "Приблизительные границы промежутка времени или пространства.",
+    "summary_en": "From around one point to another.",
+    "pattern_regex": "から[^。]{1,10}にかけて",
+    "examples": [
+      {
+        "jp": "春から夏にかけて咲く。",
+        "reading": "はるからなつにかけてさく。",
+        "ru": "Цветёт с весны до лета.",
+        "en": "It blooms from spring into summer."
+      },
+      {
+        "jp": "夜から朝にかけて雨だ。",
+        "reading": "よるからあさにかけてあめだ。",
+        "ru": "С ночи до утра ожидается дождь.",
+        "en": "Rain is due overnight into morning."
+      },
+      {
+        "jp": "東京から横浜にかけて曇る。",
+        "reading": "とうきょうからよこはまにかけてくもる。",
+        "ru": "Между Токио и Иокогамой будет облачно.",
+        "en": "It will be cloudy from Tokyo to Yokohama."
+      }
+    ],
+    "category": "Perspective",
+    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_en": "Check whether a noun or a clause follows."
+  },
+  "n3_to_iu_koto": {
+    "title_jp": "〜ということ",
+    "formation": "普通形 ＋ ということ",
+    "summary_ru": "Превратите целое сообщение в предмет мысли или знания.",
+    "summary_en": "The fact that.",
+    "pattern_regex": "ということ",
+    "examples": [
+      {
+        "jp": "店が閉まるということを知った。",
+        "reading": "みせがしまるということをしった。",
+        "ru": "Я узнал о закрытии магазина.",
+        "en": "I learned that the shop would close."
+      },
+      {
+        "jp": "来ないということですか。",
+        "reading": "こないということですか。",
+        "ru": "То есть он не придёт?",
+        "en": "Does that mean he is not coming?"
+      },
+      {
+        "jp": "無料だということを忘れた。",
+        "reading": "むりょうだということをわすれた。",
+        "ru": "Я забыл, что это бесплатно.",
+        "en": "I forgot it was free."
+      }
+    ],
+    "category": "Reporting",
+    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_en": "Separate the reported words from the speaker’s comment."
+  },
+  "n3_to_iu_koto_da": {
+    "title_jp": "〜ということだ",
+    "formation": "普通形 ＋ ということだ",
+    "summary_ru": "Передайте полученное из другого источника сообщение.",
+    "summary_en": "It is reported that.",
+    "pattern_regex": "ということだ",
+    "examples": [
+      {
+        "jp": "駅ができるということだ。",
+        "reading": "えきができるということだ。",
+        "ru": "Говорят, построят станцию.",
+        "en": "They say a station will be built."
+      },
+      {
+        "jp": "船は出ないということだ。",
+        "reading": "ふねはでないということだ。",
+        "ru": "Сообщают, что судно не выйдет.",
+        "en": "The ferry will reportedly stay in port."
+      },
+      {
+        "jp": "全員無事だということだ。",
+        "reading": "ぜんいんぶじだということだ。",
+        "ru": "По сообщениям, все целы.",
+        "en": "Everyone is reportedly safe."
+      }
+    ],
+    "category": "Reporting",
+    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_en": "Separate the reported words from the speaker’s comment."
+  },
+  "n3_to_iu_no_wa": {
+    "title_jp": "〜というのは",
+    "formation": "N ＋ というのは",
+    "summary_ru": "Введите понятие, которое собираетесь объяснить.",
+    "summary_en": "As for the term.",
+    "pattern_regex": "というのは",
+    "examples": [
+      {
+        "jp": "俳句というのは短い詩です。",
+        "reading": "はいくというのはみじかいしです。",
+        "ru": "Хайку — это короткое стихотворение.",
+        "en": "A haiku is a short poem."
+      },
+      {
+        "jp": "梅雨というのは雨の季節です。",
+        "reading": "つゆというのはあめのきせつです。",
+        "ru": "Цую — это сезон дождей.",
+        "en": "Tsuyu is the rainy season."
+      },
+      {
+        "jp": "敬語というのは何ですか。",
+        "reading": "けいごというのはなにですか。",
+        "ru": "Что такое кэйго?",
+        "en": "What is keigo?"
+      }
+    ],
+    "category": "Reporting",
+    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_en": "Separate the reported words from the speaker’s comment."
+  },
+  "n3_to_iu_to": {
+    "title_jp": "〜というと",
+    "formation": "N ＋ というと",
+    "summary_ru": "Отреагируйте ассоциацией на упоминание темы.",
+    "summary_en": "Speaking of.",
+    "pattern_regex": "というと",
+    "examples": [
+      {
+        "jp": "京都というと寺を思い出す。",
+        "reading": "きょうとというとてらをおもいだす。",
+        "ru": "Киото напоминает мне о храмах.",
+        "en": "Kyoto reminds me of temples."
+      },
+      {
+        "jp": "春というと桜ですね。",
+        "reading": "はるというとさくらですね。",
+        "ru": "Весна ассоциируется с сакурой.",
+        "en": "Spring brings cherry blossoms to mind."
+      },
+      {
+        "jp": "冬というと鍋が食べたい。",
+        "reading": "ふゆというとなべがたべたい。",
+        "ru": "При мысли о зиме хочется набэ.",
+        "en": "Winter makes me want hot pot."
+      }
+    ],
+    "category": "Reporting",
+    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_en": "Separate the reported words from the speaker’s comment."
+  },
+  "n3_tte_iu": {
+    "title_jp": "〜っていう",
+    "formation": "N・普通形 ＋ っていう",
+    "summary_ru": "Неформальное введение названия или цитаты.",
+    "summary_en": "Informal quoting or naming.",
+    "pattern_regex": "[っん]ていう",
+    "examples": [
+      {
+        "jp": "ユキっていう友達がいる。",
+        "reading": "ゆきっていうともだちがいる。",
+        "ru": "Есть у меня подруга по имени Юки.",
+        "en": "I have a friend called Yuki."
+      },
+      {
+        "jp": "これ、なんていうの？",
+        "reading": "これ、なんていうの？",
+        "ru": "Как это называется?",
+        "en": "What is this called?"
+      },
+      {
+        "jp": "行かないっていう返事が来た。",
+        "reading": "いかないっていうへんじがきた。",
+        "ru": "Мне ответили, что не пойдут.",
+        "en": "The reply said they would not go."
+      }
+    ],
+    "category": "Reporting",
+    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_en": "Separate the reported words from the speaker’s comment."
+  },
+  "n3_to_sareru": {
+    "title_jp": "〜とされている",
+    "formation": "普通形 ＋ とされている",
+    "summary_ru": "Передайте общепринятую оценку без указания автора.",
+    "summary_en": "Is considered.",
+    "pattern_regex": "とされている",
+    "examples": [
+      {
+        "jp": "ここが発祥の地とされている。",
+        "reading": "ここがはっしょうのちとされている。",
+        "ru": "Это место считают родиной традиции.",
+        "en": "This is considered its birthplace."
+      },
+      {
+        "jp": "最古の橋とされている。",
+        "reading": "さいこのはしとされている。",
+        "ru": "Мост считается древнейшим.",
+        "en": "It is considered the oldest bridge."
+      },
+      {
+        "jp": "参加は自由とされている。",
+        "reading": "さんかはじゆうとされている。",
+        "ru": "Участие считается добровольным.",
+        "en": "Participation is considered optional."
+      }
+    ],
+    "category": "Reporting",
+    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_en": "Separate the reported words from the speaker’s comment."
+  },
+  "n3_to_ittemo_ii": {
+    "title_jp": "〜と言ってもいい",
+    "formation": "普通形 ＋ と言ってもいい",
+    "summary_ru": "Предложите допустимую формулировку своей оценки.",
+    "summary_en": "One could say.",
+    "pattern_regex": "と言ってもいい",
+    "examples": [
+      {
+        "jp": "成功だと言ってもいい。",
+        "reading": "せいこうだといってもいい。",
+        "ru": "Можно сказать, это успех.",
+        "en": "One could call it a success."
+      },
+      {
+        "jp": "家族だと言ってもいい。",
+        "reading": "かぞくだといってもいい。",
+        "ru": "Мы почти как семья.",
+        "en": "We are practically family."
+      },
+      {
+        "jp": "完成したと言ってもいい。",
+        "reading": "かんせいしたといってもいい。",
+        "ru": "Можно сказать, всё готово.",
+        "en": "It is fair to say it is finished."
+      }
+    ],
+    "category": "Reporting",
+    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_en": "Separate the reported words from the speaker’s comment."
+  },
+  "n3_to_no_koto": {
+    "title_jp": "〜とのこと",
+    "formation": "普通形・N ＋ とのこと",
+    "summary_ru": "Кратко передайте чужое сообщение в переписке.",
+    "summary_en": "I am told that.",
+    "pattern_regex": "とのこと",
+    "examples": [
+      {
+        "jp": "明日は休みとのことです。",
+        "reading": "あしたはやすみとのことです。",
+        "ru": "Сообщили, что завтра выходной.",
+        "en": "I am told tomorrow is a day off."
+      },
+      {
+        "jp": "少し遅れるとのことです。",
+        "reading": "すこしおくれるとのことです。",
+        "ru": "Передали, что немного задержатся.",
+        "en": "They say they will be a little late."
+      },
+      {
+        "jp": "予約が必要とのことです。",
+        "reading": "よやくがひつようとのことです。",
+        "ru": "По полученной информации нужна бронь.",
+        "en": "I am told reservations are required."
+      }
+    ],
+    "category": "Reporting",
+    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_en": "Separate the reported words from the speaker’s comment."
+  },
+  "n3_you_ni_tanomu": {
+    "title_jp": "〜ように頼む",
+    "formation": "V辞書形・Vない ＋ ように頼む",
+    "summary_ru": "Передайте содержание просьбы косвенной речью.",
+    "summary_en": "Ask someone to.",
+    "pattern_regex": "ように頼",
+    "examples": [
+      {
+        "jp": "早く来るように頼んだ。",
+        "reading": "はやくくるようにたのんだ。",
+        "ru": "Я попросил прийти пораньше.",
+        "en": "I asked them to come early."
+      },
+      {
+        "jp": "忘れないように頼む。",
+        "reading": "わすれないようにたのむ。",
+        "ru": "Попрошу не забыть.",
+        "en": "I will ask them to remember."
+      },
+      {
+        "jp": "駅で待つように頼んだ。",
+        "reading": "えきでまつようにたのんだ。",
+        "ru": "Я попросил подождать на станции.",
+        "en": "I asked them to wait at the station."
+      }
+    ],
+    "category": "Reporting",
+    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_en": "Separate the reported words from the speaker’s comment."
+  },
+  "n3_to_wa_kagiranai": {
+    "title_jp": "〜とは限らない",
+    "formation": "普通形 ＋ とは限らない",
+    "summary_ru": "Уточните, что у общего утверждения бывают исключения.",
+    "summary_en": "Not necessarily.",
+    "pattern_regex": "とは限らない",
+    "examples": [
+      {
+        "jp": "高い物がいいとは限らない。",
+        "reading": "たかいものがいいとはかぎらない。",
+        "ru": "Дорогое не обязательно хорошее.",
+        "en": "Expensive things are not always good."
+      },
+      {
+        "jp": "彼が正しいとは限らない。",
+        "reading": "かれがただしいとはかぎらない。",
+        "ru": "Он вполне может ошибаться.",
+        "en": "He may be wrong."
+      },
+      {
+        "jp": "明日晴れるとは限らない。",
+        "reading": "あしたはれるとはかぎらない。",
+        "ru": "Завтра может и не проясниться.",
+        "en": "It may not clear up tomorrow."
+      }
+    ],
+    "category": "Judgement",
+    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_en": "Compare the degree of certainty with きっと."
+  },
+  "n3_kamoshirenai_ga": {
+    "title_jp": "〜かもしれないが",
+    "formation": "普通形 ＋ かもしれないが",
+    "summary_ru": "Признайте возможность и затем добавьте оговорку.",
+    "summary_en": "It may be so, but.",
+    "pattern_regex": "かもしれないが",
+    "examples": [
+      {
+        "jp": "高いかもしれないが、長く使える。",
+        "reading": "たかいかもしれないが、ながくつかえる。",
+        "ru": "Возможно, дорого, зато долговечно.",
+        "en": "It may be expensive but will last."
+      },
+      {
+        "jp": "遅いかもしれないが、試そう。",
+        "reading": "おそいかもしれないが、ためそう。",
+        "ru": "Может, поздно, но попробуем.",
+        "en": "It may be late but let us try."
+      },
+      {
+        "jp": "難しいかもしれないが、やりたい。",
+        "reading": "むずかしいかもしれないが、やりたい。",
+        "ru": "Возможно, трудно, но я хочу попробовать.",
+        "en": "It might be hard but I want to try."
+      }
+    ],
+    "category": "Judgement",
+    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_en": "Compare the degree of certainty with きっと."
+  },
+  "n3_osore": {
+    "title_jp": "〜おそれがある",
+    "formation": "V辞書形・Nの ＋ おそれがある",
+    "summary_ru": "Предупреждение о возможном нежелательном событии.",
+    "summary_en": "There is a risk.",
+    "pattern_regex": "おそれがある",
+    "examples": [
+      {
+        "jp": "川があふれるおそれがある。",
+        "reading": "かわがあふれるおそれがある。",
+        "ru": "Река может выйти из берегов.",
+        "en": "The river may overflow."
+      },
+      {
+        "jp": "遅れるおそれがある。",
+        "reading": "おくれるおそれがある。",
+        "ru": "Возможна задержка.",
+        "en": "There may be a delay."
+      },
+      {
+        "jp": "大雪のおそれがある。",
+        "reading": "おおゆきのおそれがある。",
+        "ru": "Возможен сильный снегопад.",
+        "en": "Heavy snow is possible."
+      }
+    ],
+    "category": "Judgement",
+    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_en": "Compare the degree of certainty with きっと."
+  },
+  "n3_kanousei": {
+    "title_jp": "〜可能性がある",
+    "formation": "普通形・Nの ＋ 可能性がある",
+    "summary_ru": "Нейтрально оцените возможность события.",
+    "summary_en": "There is a possibility.",
+    "pattern_regex": "可能性がある",
+    "examples": [
+      {
+        "jp": "予定が変わる可能性がある。",
+        "reading": "よていがかわるかのうせいがある。",
+        "ru": "Расписание может измениться.",
+        "en": "The schedule may change."
+      },
+      {
+        "jp": "彼が来る可能性がある。",
+        "reading": "かれがくるかのうせいがある。",
+        "ru": "Есть шанс, что он придёт.",
+        "en": "He may come."
+      },
+      {
+        "jp": "延長の可能性がある。",
+        "reading": "えんちょうのかのうせいがある。",
+        "ru": "Возможно продление.",
+        "en": "An extension is possible."
+      }
+    ],
+    "category": "Judgement",
+    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_en": "Compare the degree of certainty with きっと."
+  },
+  "n3_ni_kimatte": {
+    "title_jp": "〜に決まっている",
+    "formation": "普通形・N ＋ に決まっている",
+    "summary_ru": "Разговорная категоричная уверенность говорящего.",
+    "summary_en": "Surely, obviously.",
+    "pattern_regex": "に決まっている",
+    "examples": [
+      {
+        "jp": "喜ぶに決まっている。",
+        "reading": "よろこぶにきまっている。",
+        "ru": "Конечно, он обрадуется.",
+        "en": "He is sure to be pleased."
+      },
+      {
+        "jp": "無理に決まっている。",
+        "reading": "むりにきまっている。",
+        "ru": "Да это же невозможно.",
+        "en": "Of course it is impossible."
+      },
+      {
+        "jp": "本物に決まっている。",
+        "reading": "ほんものにきまっている。",
+        "ru": "Конечно, это подлинник.",
+        "en": "It is obviously genuine."
+      }
+    ],
+    "category": "Judgement",
+    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_en": "Compare the degree of certainty with きっと."
+  },
+  "n3_rashii_style": {
+    "title_jp": "〜らしい（典型）",
+    "formation": "N ＋ らしい",
+    "summary_ru": "Передайте качество, типичное для названного лица или времени.",
+    "summary_en": "Typical of.",
+    "pattern_regex": "らしい",
+    "examples": [
+      {
+        "jp": "春らしい色ですね。",
+        "reading": "はるらしいいろですね。",
+        "ru": "Какой весенний цвет.",
+        "en": "What a springlike color."
+      },
+      {
+        "jp": "彼らしい答えだ。",
+        "reading": "かれらしいこたえだ。",
+        "ru": "Ответ в его духе.",
+        "en": "That answer is typical of him."
+      },
+      {
+        "jp": "自分らしい服を選ぶ。",
+        "reading": "じぶんらしいふくをえらぶ。",
+        "ru": "Выбираю одежду в своём стиле.",
+        "en": "I choose clothes that suit my personality."
+      }
+    ],
+    "category": "Judgement",
+    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_en": "Compare the degree of certainty with きっと."
+  },
+  "n3_mitai": {
+    "title_jp": "〜みたいだ",
+    "formation": "普通形・N ＋ みたいだ",
+    "summary_ru": "Разговорное уподобление или предположение.",
+    "summary_en": "Looks like.",
+    "pattern_regex": "みたい[だなに]",
+    "examples": [
+      {
+        "jp": "夢みたいだ。",
+        "reading": "ゆめみたいだ。",
+        "ru": "Прямо как сон.",
+        "en": "It feels like a dream."
+      },
+      {
+        "jp": "雪みたいに白い。",
+        "reading": "ゆきみたいにしろい。",
+        "ru": "Белый словно снег.",
+        "en": "It is white like snow."
+      },
+      {
+        "jp": "誰もいないみたいだ。",
+        "reading": "だれもいないみたいだ。",
+        "ru": "Похоже, никого нет.",
+        "en": "It looks like nobody is there."
+      }
+    ],
+    "category": "Judgement",
+    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_en": "Compare the degree of certainty with きっと."
+  },
+  "n3_wake_niwa_inai": {
+    "title_jp": "〜ないわけにはいかない",
+    "formation": "Vない ＋ わけにはいかない",
+    "summary_ru": "Обстоятельства обязывают совершить действие.",
+    "summary_en": "Have no choice but to.",
+    "pattern_regex": "ないわけにはいかない",
+    "examples": [
+      {
+        "jp": "行かないわけにはいかない。",
+        "reading": "いかないわけにはいかない。",
+        "ru": "Придётся пойти.",
+        "en": "I have to go."
+      },
+      {
+        "jp": "返事をしないわけにはいかない。",
+        "reading": "へんじをしないわけにはいかない。",
+        "ru": "Я обязан ответить.",
+        "en": "I have to reply."
+      },
+      {
+        "jp": "本当のことを言わないわけにはいかない。",
+        "reading": "ほんとうのことをいわないわけにはいかない。",
+        "ru": "Придётся сказать правду.",
+        "en": "I must tell the truth."
+      }
+    ],
+    "category": "Judgement",
+    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_en": "Compare the degree of certainty with きっと."
+  },
+  "n3_nai_koto_wa_nai": {
+    "title_jp": "〜ないことはない",
+    "formation": "Vない・イ形くない ＋ ないことはない",
+    "summary_ru": "Осторожное согласие с подразумеваемой оговоркой.",
+    "summary_en": "Possible, with reservations.",
+    "pattern_regex": "ないことはない",
+    "examples": [
+      {
+        "jp": "食べられないことはない。",
+        "reading": "たべられないことはない。",
+        "ru": "В принципе, съесть можно.",
+        "en": "I could eat it, I suppose."
+      },
+      {
+        "jp": "行けないことはない。",
+        "reading": "いけないことはない。",
+        "ru": "В общем-то, я мог бы пойти.",
+        "en": "I could go, in principle."
+      },
+      {
+        "jp": "面白くないことはない。",
+        "reading": "おもしろくないことはない。",
+        "ru": "В этом есть что-то интересное.",
+        "en": "It has some appeal."
+      }
+    ],
+    "category": "Judgement",
+    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_en": "Compare the degree of certainty with きっと."
+  },
+  "n3_kke": {
+    "title_jp": "〜っけ",
+    "formation": "普通形・Nだ ＋ っけ",
+    "summary_ru": "Попросите напомнить забытую информацию в разговоре.",
+    "summary_en": "Remind me, was it.",
+    "pattern_regex": "っけ",
+    "examples": [
+      {
+        "jp": "会議は明日だっけ？",
+        "reading": "かいぎはあしただっけ？",
+        "ru": "Встреча ведь завтра?",
+        "en": "Was the meeting tomorrow?"
+      },
+      {
+        "jp": "名前は何だっけ？",
+        "reading": "なまえはなにだっけ？",
+        "ru": "Как же его зовут?",
+        "en": "What was his name again?"
+      },
+      {
+        "jp": "ここに来たことがあったっけ？",
+        "reading": "ここにきたことがあったっけ？",
+        "ru": "Мы здесь уже бывали?",
+        "en": "Have we been here before?"
+      }
+    ],
+    "category": "Conversation",
+    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_en": "Consider the listener and keep a consistent register."
+  },
+  "n3_no_kana": {
+    "title_jp": "〜のかな",
+    "formation": "普通形・Nな ＋ のかな",
+    "summary_ru": "Мягко задайте вопрос самому себе.",
+    "summary_en": "I wonder.",
+    "pattern_regex": "のかな",
+    "examples": [
+      {
+        "jp": "間に合うのかな。",
+        "reading": "まにあうのかな。",
+        "ru": "Интересно, успею ли.",
+        "en": "I wonder if I will make it."
+      },
+      {
+        "jp": "今日は休みなのかな。",
+        "reading": "きょうはやすみなのかな。",
+        "ru": "Может, сегодня выходной?",
+        "en": "I wonder if today is a day off."
+      },
+      {
+        "jp": "なぜ来ないのかな。",
+        "reading": "なぜこないのかな。",
+        "ru": "Интересно, почему он не идёт.",
+        "en": "I wonder why he is not coming."
+      }
+    ],
+    "category": "Conversation",
+    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_en": "Consider the listener and keep a consistent register."
+  },
+  "n3_kotoni_natteiru": {
+    "title_jp": "〜ことになっている（予定）",
+    "formation": "V辞書形 ＋ ことになっている",
+    "summary_ru": "Ранее согласованный план нескольких участников.",
+    "summary_en": "An arrangement already made.",
+    "pattern_regex": "ことになっている",
+    "examples": [
+      {
+        "jp": "駅で会うことになっている。",
+        "reading": "えきであうことになっている。",
+        "ru": "Мы договорились встретиться на станции.",
+        "en": "We are due to meet at the station."
+      },
+      {
+        "jp": "私が話すことになっている。",
+        "reading": "わたしがはなすことになっている。",
+        "ru": "По плану выступаю я.",
+        "en": "I am scheduled to speak."
+      },
+      {
+        "jp": "来週届くことになっている。",
+        "reading": "らいしゅうとどくことになっている。",
+        "ru": "Доставка запланирована на следующую неделю.",
+        "en": "It is due next week."
+      }
+    ],
+    "category": "Conversation",
+    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_en": "Consider the listener and keep a consistent register."
+  },
+  "n3_te_goran": {
+    "title_jp": "〜てごらん",
+    "formation": "Vて ＋ ごらん",
+    "summary_ru": "Мягко предложите младшему попробовать действие.",
+    "summary_en": "Give it a try.",
+    "pattern_regex": "[てで]ごらん",
+    "examples": [
+      {
+        "jp": "読んでごらん。",
+        "reading": "よんでごらん。",
+        "ru": "Попробуй прочитать.",
+        "en": "Try reading it."
+      },
+      {
+        "jp": "窓を開けてごらん。",
+        "reading": "まどをあけてごらん。",
+        "ru": "Открой-ка окно.",
+        "en": "Try opening the window."
+      },
+      {
+        "jp": "自分で作ってごらん。",
+        "reading": "じぶんでつくってごらん。",
+        "ru": "Попробуй сделать сам.",
+        "en": "Try making it yourself."
+      }
+    ],
+    "category": "Conversation",
+    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_en": "Consider the listener and keep a consistent register."
+  },
+  "n3_saserareru_short": {
+    "title_jp": "〜される（使役受身短縮）",
+    "formation": "五段動詞のア段 ＋ される（話す → 話させられる）",
+    "summary_ru": "Разговорное сокращение せられる у глаголов первой группы кроме глаголов на す.",
+    "summary_en": "Short causative passive.",
+    "pattern_regex": "[かがまたらわばな]され",
+    "examples": [
+      {
+        "jp": "長く待たされた。",
+        "reading": "ながくまたされた。",
+        "ru": "Меня заставили долго ждать.",
+        "en": "I was kept waiting."
+      },
+      {
+        "jp": "何度も書かされた。",
+        "reading": "なんどもかかされた。",
+        "ru": "Меня заставили написать это много раз.",
+        "en": "I was made to write it repeatedly."
+      },
+      {
+        "jp": "遠くまで歩かされた。",
+        "reading": "とおくまであるかされた。",
+        "ru": "Меня заставили идти далеко пешком.",
+        "en": "I was made to walk a long way."
+      }
+    ],
+    "category": "Conversation",
+    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_en": "Consider the listener and keep a consistent register."
+  },
+  "n3_te_hoshikunai": {
+    "title_jp": "〜てほしくない",
+    "formation": "Vて ＋ ほしくない",
+    "summary_ru": "Выразите нежелание, чтобы другой так поступал.",
+    "summary_en": "Do not want someone to.",
+    "pattern_regex": "[てで]ほしくない",
+    "examples": [
+      {
+        "jp": "無理をしてほしくない。",
+        "reading": "むりをしてほしくない。",
+        "ru": "Не хочу, чтобы ты перенапрягался.",
+        "en": "I do not want you to overdo it."
+      },
+      {
+        "jp": "黙ってほしくない。",
+        "reading": "だまってほしくない。",
+        "ru": "Не хочу, чтобы ты молчал.",
+        "en": "I do not want you to stay silent."
+      },
+      {
+        "jp": "一人で行ってほしくない。",
+        "reading": "ひとりでいってほしくない。",
+        "ru": "Не хочу, чтобы ты шёл один.",
+        "en": "I do not want you to go alone."
+      }
+    ],
+    "category": "Conversation",
+    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_en": "Consider the listener and keep a consistent register."
+  },
+  "n3_nakute_sumimasu": {
+    "title_jp": "〜なくて済む",
+    "formation": "Vない → Vなくて済む",
+    "summary_ru": "Благодаря обстоятельствам удалось обойтись без действия.",
+    "summary_en": "Manage without doing.",
+    "pattern_regex": "なくて済",
+    "examples": [
+      {
+        "jp": "歩かなくて済んだ。",
+        "reading": "あるかなくてすんだ。",
+        "ru": "Удалось обойтись без пешей прогулки.",
+        "en": "I did not have to walk."
+      },
+      {
+        "jp": "買わなくて済む。",
+        "reading": "かわなくてすむ。",
+        "ru": "Можно обойтись без покупки.",
+        "en": "We can do without buying it."
+      },
+      {
+        "jp": "待たなくて済みました。",
+        "reading": "またなくてすみました。",
+        "ru": "Мне не пришлось ждать.",
+        "en": "I did not have to wait."
+      }
+    ],
+    "category": "Conversation",
+    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_en": "Consider the listener and keep a consistent register."
+  },
+  "n3_temo_kamawanai": {
+    "title_jp": "〜ても構わない",
+    "formation": "Vて ＋ も構わない",
+    "summary_ru": "Говорящий разрешает действие и сообщает, что не возражает.",
+    "summary_en": "It is fine to.",
+    "pattern_regex": "[てで]も構[わい]",
+    "examples": [
+      {
+        "jp": "ここで待っても構わない。",
+        "reading": "ここでまってもかまわない。",
+        "ru": "Можно подождать здесь.",
+        "en": "It is fine to wait here."
+      },
+      {
+        "jp": "写真を撮っても構いません。",
+        "reading": "しゃしんをとってもかまいません。",
+        "ru": "Можете фотографировать.",
+        "en": "You may take pictures."
+      },
+      {
+        "jp": "明日来ても構いません。",
+        "reading": "あしたきてもかまいません。",
+        "ru": "Можете прийти завтра.",
+        "en": "You can come tomorrow."
+      }
+    ],
+    "category": "Conversation",
+    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_en": "Consider the listener and keep a consistent register."
+  },
+  "n3_te_itadakemasuka": {
+    "title_jp": "〜ていただけますか",
+    "formation": "Vて ＋ いただけますか",
+    "summary_ru": "Вежливая просьба, обращённая к собеседнику.",
+    "summary_en": "Could you please.",
+    "pattern_regex": "[てで]いただけますか",
+    "examples": [
+      {
+        "jp": "もう一度言っていただけますか。",
+        "reading": "もういちどいっていただけますか。",
+        "ru": "Не могли бы вы повторить?",
+        "en": "Could you say that again?"
+      },
+      {
+        "jp": "地図を見せていただけますか。",
+        "reading": "ちずをみせていただけますか。",
+        "ru": "Можно взглянуть на карту?",
+        "en": "Could you show me the map?"
+      },
+      {
+        "jp": "ここに書いていただけますか。",
+        "reading": "ここにかいていただけますか。",
+        "ru": "Не могли бы вы написать здесь?",
+        "en": "Could you write it here?"
+      }
+    ],
+    "category": "Conversation",
+    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_en": "Consider the listener and keep a consistent register."
+  }
+}

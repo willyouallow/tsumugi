@@ -1,0 +1,9 @@
+# `:feature:grammar`
+
+397-construction Russian-first N5–N1 Grammar Studio (`GrammarStudioScreen`, `GrammarComparisonsPanel`, `GrammarDetailAndQuiz`, `@Immutable GrammarUiState`) with Deep Articles, Constraint Tables & RU→JP Particle Government:
+
+- **Rules Guide (397 constructions, zero duplicate titles) + Instant Search + Deep Grammar Article Sheet (`Подробный разбор`):** Live search across pattern, formation, meanings, and examples; tapping any rule opens a full `ModalBottomSheet` article featuring verb-stem breakdown, **direct JSON N5/N4 Course Lesson deep-linking** via `N5CourseRepository` (falling back to legacy catalog only for N3–N1), side-by-side nuance comparisons with **`〇 / △ / ×` constraint tables**, voiced examples, FSRS mining, and lesson launch CTA.
+- **Contextual Fill-in-the-Blank (`Ввод` — all 397 records + JLPT N5–N1 filter):** Combines curated trap-aware drills with Kuromoji/reading-hint `patternRegex`-auto-generated cloze drills across all 397 records (`GrammarComparisonCatalog.buildFullFillBlankBank`), live Romaji→Hiragana IME with accurate contextual kana answers, Knowledge Graph linking, and canonical-title `👻 Ghost Review` spawning on misses.
+- **37 Nuance Comparisons (`Сравнения`):** Searchable side-by-side breakdown of high-confusion patterns (`は vs が`, `ために vs ように`, `たら/ば/と/なら`, `はず/べき/わけ`, `らしい/みたい/よう/そう`, `ておく/てある/てしまう`, etc.), each equipped with a color-coded **`〇 / △ / ×` grammatical constraint table**.
+- **Управление RU→JP:** Dedicated Russian→Japanese interference tab featuring an interactive **Quick Particle Quiz**, collapsible **5 Russian Aspect vs `〜ている` contrasts**, and 16 searchable high-frequency verb particle government cards (`会うに`, `乗るに`, `降りるを`, `分かるが`, `卒業するを`, `渡るを`, etc.).
+- **Contextual Quiz:** Cloze-masked (`＿＿＿`) multiple-choice sentence identification with **same-JLPT level distractors** and Knowledge Graph streak updates.
