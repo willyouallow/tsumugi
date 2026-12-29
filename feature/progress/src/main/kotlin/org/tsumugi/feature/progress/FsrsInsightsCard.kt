@@ -74,9 +74,9 @@ internal fun FsrsInsightsCard(
             ) {
                 InsightMiniTile(
                     label = if (isRu) {
-                        if (insights.streakFreezeUsed) "🔥 Стрик 🛡️" else "🔥 Стрик"
+                        if (insights.streakFreezeUsed) "Стрик (щит)" else "Стрик"
                     } else {
-                        if (insights.streakFreezeUsed) "🔥 Streak 🛡️" else "🔥 Streak"
+                        if (insights.streakFreezeUsed) "Streak (shield)" else "Streak"
                     },
                     value = if (isRu) "${insights.currentStreakDays} дн" else "${insights.currentStreakDays}d",
                     sub = if (isRu) "Рекорд: ${insights.bestStreakDays}" else "Best: ${insights.bestStreakDays}",
@@ -91,14 +91,14 @@ internal fun FsrsInsightsCard(
                     else -> MaterialTheme.colorScheme.error
                 }
                 InsightMiniTile(
-                    label = if (isRu) "🎯 Память 30д" else "🎯 30d Ret.",
+                    label = if (isRu) "Память 30д" else "30d Ret.",
                     value = retentionPct?.let { "$it%" } ?: "—",
                     sub = if (isRu) "${insights.reviews30dCount} повт." else "${insights.reviews30dCount} revs",
                     accentColor = retentionColor,
                     modifier = Modifier.weight(1f),
                 )
                 InsightMiniTile(
-                    label = if (isRu) "📅 Прогноз" else "📅 14d Load",
+                    label = if (isRu) "Прогноз" else "14d Load",
                     value = if (isRu) "~${insights.avgDailyForecast}/д" else "~${insights.avgDailyForecast}/d",
                     sub = if (isRu) "14д: ${insights.totalForecast14Days}" else "14d: ${insights.totalForecast14Days}",
                     accentColor = MaterialTheme.colorScheme.onSurface,
@@ -128,10 +128,10 @@ internal fun FsrsInsightsCard(
                     ) {
                         Text(
                             text = if (isRu) {
-                                "🔍 Слабое место: ${spot.labelRu} (${spot.accuracyPercent}% точности" +
+                                "Слабое место: ${spot.labelRu} (${spot.accuracyPercent}% точности" +
                                     (if (spot.leechCount > 0) " · ${spot.leechCount} пиявок)" else ")")
                             } else {
-                                "🔍 Focus area: ${spot.labelEn} (${spot.accuracyPercent}% accuracy" +
+                                "Focus area: ${spot.labelEn} (${spot.accuracyPercent}% accuracy" +
                                     (if (spot.leechCount > 0) " · ${spot.leechCount} leeches)" else ")")
                             },
                             style = MaterialTheme.typography.labelMedium,
@@ -176,7 +176,7 @@ internal fun FsrsInsightsCard(
                     onClick = { onOpenBrowserFilter(KnowledgeBrowserStatusFilter.GHOSTS) },
                     label = {
                         Text(
-                            if (isRu) "👻 Призраки (${insights.ghostCount})" else "👻 Ghosts (${insights.ghostCount})",
+                            if (isRu) "Призраки (${insights.ghostCount})" else "Ghosts (${insights.ghostCount})",
                             style = MaterialTheme.typography.labelSmall,
                         )
                     },
@@ -185,7 +185,7 @@ internal fun FsrsInsightsCard(
                     onClick = { onOpenBrowserFilter(KnowledgeBrowserStatusFilter.LEECHES) },
                     label = {
                         Text(
-                            if (isRu) "🩸 Личи (${insights.leechCount})" else "🩸 Leeches (${insights.leechCount})",
+                            if (isRu) "Трудные (${insights.leechCount})" else "Leeches (${insights.leechCount})",
                             style = MaterialTheme.typography.labelSmall,
                         )
                     },
@@ -194,7 +194,7 @@ internal fun FsrsInsightsCard(
                     onClick = { onOpenBrowserFilter(KnowledgeBrowserStatusFilter.SUSPENDED) },
                     label = {
                         Text(
-                            if (isRu) "🚫 Исключ. (${insights.suspendedCount})" else "🚫 Blocked (${insights.suspendedCount})",
+                            if (isRu) "Исключ. (${insights.suspendedCount})" else "Blocked (${insights.suspendedCount})",
                             style = MaterialTheme.typography.labelSmall,
                         )
                     },

@@ -99,7 +99,7 @@ fun DrillsStudioPanel(
                 FilterChip(selected = subTab == 0, onClick = { subTab = 0 }, label = { Text("Спряжения") })
                 FilterChip(selected = subTab == 1, onClick = { subTab = 1 }, label = { Text("Числа и счёт") })
                 FilterChip(selected = subTab == 2, onClick = { subTab = 2 }, label = { Text("Питч и Shadowing") })
-                FilterChip(selected = subTab == 3, onClick = { subTab = 3 }, label = { Text("Сиритори 🐱") })
+                FilterChip(selected = subTab == 3, onClick = { subTab = 3 }, label = { Text("Сиритори") })
                 FilterChip(selected = subTab == 4, onClick = { subTab = 4 }, label = { Text("Кроссворд") })
                 FilterChip(selected = subTab == 5, onClick = { subTab = 5 }, label = { Text("JLPT Экзамен") })
             }
@@ -537,7 +537,7 @@ private fun CountersDrillContent(state: DrillsUiState, viewModel: DrillsViewMode
             FilterChip(
                 selected = state.audioBlitzModeEnabled,
                 onClick = { viewModel.setAudioBlitzModeEnabled(true) },
-                label = { Text("🎧 Аудиоблиц (60с)", style = MaterialTheme.typography.labelMedium) },
+                label = { Text("Аудиоблиц (60с)", style = MaterialTheme.typography.labelMedium) },
             )
         }
 
@@ -703,7 +703,7 @@ private fun AudioNumbersBlitzBody(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("🎧 Слепой аудиоблиц · 60 сек", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("Слепой аудиоблиц · 60 сек", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
                     text = "Слушайте японские цены (¥), время, даты и большие числа с группировкой 万 (10 000) и набирайте ответ на цифровой клавиатуре без подсказок на экране.",
                     style = MaterialTheme.typography.bodyMedium,
@@ -1015,7 +1015,7 @@ private fun PitchAndShadowingContent(state: DrillsUiState, viewModel: DrillsView
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Shadowing Студия (эталон F0 + анализ голоса)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text("Shadowing Студия (эталон интонации + запись)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Row(
                     modifier = Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1136,7 +1136,7 @@ private fun PitchAndShadowingContent(state: DrillsUiState, viewModel: DrillsView
                         ) {
                             val legendText = when {
                                 state.referencePitchContour.isEmpty() -> "Ваш голос · у этой фразы нет записи для сравнения"
-                                state.lastTake == null -> "Высота голоса диктора (F0)"
+                                state.lastTake == null -> "Интонация диктора"
                                 state.lastPitchSimilarity == null -> "Недостаточно звучащей речи для сравнения"
                                 else -> "Диктор и ваша запись · интонация"
                             }

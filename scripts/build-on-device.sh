@@ -72,6 +72,9 @@ if [[ "$fast_mode" -eq 0 ]]; then
     :feature:library:testDebugUnitTest
     :feature:reader:testDebugUnitTest
     :feature:drills:testDebugUnitTest
+    :feature:video:testDebugUnitTest
+    :feature:srs:testDebugUnitTest
+    :feature:progress:testDebugUnitTest
   )
 fi
 if [[ "$release_mode" -eq 1 ]]; then

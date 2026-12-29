@@ -102,6 +102,7 @@ data class LoadedCourseAssets(
     val n4Checkpoints: Map<String, N5CheckpointAsset> = emptyMap(),
 )
 
+@androidx.compose.runtime.Stable
 data class CourseHomeUiState(
     val completedLessons: Map<String, LessonCompletion> = emptyMap(),
     val knownLexemeKeys: Set<String> = emptySet(),
@@ -234,7 +235,7 @@ class CourseHomeViewModel @Inject constructor(
         viewModelScope.launch {
             val res = dripCoordinator.dripTodayBatchToFsrs()
             dripBannerFlow.value = if (res.total > 0) {
-                "Введено в FSRS-5: ${res.wordsIntroduced} слов · ${res.kanjiIntroduced} кандзи · ${res.grammarIntroduced} правил ✓"
+                "Введено в повторения: ${res.wordsIntroduced} слов · ${res.kanjiIntroduced} кандзи · ${res.grammarIntroduced} правил ✓"
             } else {
                 "Все доступные на сегодня элементы курса уже введены ✓"
             }
@@ -385,7 +386,7 @@ fun CourseHomePanel(
 
                     DailyRoutineStepRow(
                         stepNumber = 1,
-                        title = "Повторы FSRS-5",
+                        title = "Повторения карточек",
                         subtitle = when {
                             dueFsrsCount > 0 -> "В очереди: $dueFsrsCount · сегодня: $todayReviews"
                             todayReviews > 0 -> "Выполнено · $todayReviews повторов сегодня"
@@ -498,7 +499,7 @@ fun CourseHomePanel(
                         Spacer(Modifier.width(6.dp))
                         Text(
                             text = when {
-                                dueFsrsCount > 0 -> "Повторить FSRS-5 ($dueFsrsCount)"
+                                dueFsrsCount > 0 -> "Повторить карточки ($dueFsrsCount)"
                                 !home.isKanaGatePassed -> "Открыть Ворота Каны (${home.kanaCompletedSteps}/${home.kanaTotalSteps})"
                                 nextActiveLesson != null -> "Продолжить: N${nextActiveLesson.jlpt} Урок ${nextActiveLesson.number}"
                                 nextLegacyLesson != null -> "Продолжить · ${nextLegacyLesson.stage} · Урок ${nextLegacyLesson.number}"

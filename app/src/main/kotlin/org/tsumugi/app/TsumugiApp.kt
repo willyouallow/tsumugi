@@ -229,7 +229,7 @@ class TsumugiAppViewModel @Inject constructor(
                     onSuccess = { res ->
                         val count = knowledgeRepo.importMinedCardsBatch(res.cards, markDueNow = true)
                         prefsRepo.setOnboardingCompleted(true)
-                        "Импортировано $count карточек Anki (.apkg) в FSRS-5!"
+                        "Импортировано $count карточек Anki (.apkg) в повторения!"
                     },
                     onFailure = { err ->
                         "Ошибка импорта .apkg: ${err.localizedMessage ?: "неизвестный формат"}"

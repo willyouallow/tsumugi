@@ -224,7 +224,7 @@ fun SrsScreen(
                     SrsQueueFilter.LEXEME to (if (isRu) "Слова" else "Words"),
                     SrsQueueFilter.GRAMMAR to (if (isRu) "Грамматика" else "Grammar"),
                     SrsQueueFilter.KANJI to (if (isRu) "Кандзи" else "Kanji"),
-                    SrsQueueFilter.GHOSTS to (if (isRu) "👻 Призраки" else "👻 Ghosts"),
+                    SrsQueueFilter.GHOSTS to (if (isRu) "Призраки" else "Ghosts"),
                 )
                 filterOptions.forEach { (filter, baseLabel) ->
                     val count = state.filterCounts[filter] ?: 0
@@ -301,9 +301,9 @@ fun SrsScreen(
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = if (isRu) {
-                                    "В общей очереди FSRS-5 ещё ${state.totalDueCount} карточек других типов."
+                                    "В общей очереди повторений ещё ${state.totalDueCount} карточек других типов."
                                 } else {
-                                    "${state.totalDueCount} cards of other types remain in your FSRS-5 queue."
+                                    "${state.totalDueCount} cards of other types remain in your review queue."
                                 },
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -367,7 +367,7 @@ fun SrsScreen(
                                 text = if (state.hiddenNewCardsCount > 0 || state.todayReviews > 0) {
                                     if (isRu) "На сегодня всё! Повторы закрыты" else "All Done for Today!"
                                 } else {
-                                    if (isRu) "Очередь FSRS-5 пуста" else "FSRS-5 Queue Clear"
+                                    if (isRu) "Очередь повторений пуста" else "Review Queue Clear"
                                 },
                                 style = MaterialTheme.typography.titleLarge,
                                 textAlign = TextAlign.Center,
@@ -484,7 +484,7 @@ fun SrsScreen(
             }
             if (current.knowledge.ghostLevel > 0) {
                 HankoBadge(
-                    text = "👻 ×${current.knowledge.ghostLevel}",
+                    text = "Призрак ×${current.knowledge.ghostLevel}",
                     containerColor = MaterialTheme.colorScheme.errorContainer,
                     contentColor = MaterialTheme.colorScheme.onErrorContainer,
                 )
@@ -496,7 +496,7 @@ fun SrsScreen(
                     color = MaterialTheme.colorScheme.errorContainer,
                 ) {
                     Text(
-                        text = if (isRu) "🩸 Пиявка (${current.knowledge.fsrs.lapses}) · Разобрать" else "🩸 Leech (${current.knowledge.fsrs.lapses})",
+                        text = if (isRu) "Трудное слово (${current.knowledge.fsrs.lapses}) · Разобрать" else "Leech (${current.knowledge.fsrs.lapses})",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onErrorContainer,
@@ -507,7 +507,7 @@ fun SrsScreen(
             FilterChip(
                 selected = state.autoModeEnabled,
                 onClick = viewModel::enableAutoMode,
-                label = { Text(if (isRu) "✨ Авто" else "✨ Auto", style = MaterialTheme.typography.labelSmall) },
+                label = { Text(if (isRu) "Авто" else "Auto", style = MaterialTheme.typography.labelSmall) },
             )
             listOf(
                 FsrsReviewMode.READING to (if (isRu) "Чтение" else "Read"),
@@ -670,7 +670,7 @@ fun SrsScreen(
                                 shape = MaterialTheme.shapes.small,
                             ) {
                                 Text(
-                                    text = "💡 ${cloze.hintRu}",
+                                    text = "Подсказка: ${cloze.hintRu}",
                                     style = MaterialTheme.typography.labelSmall,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                                 )
@@ -892,7 +892,7 @@ fun SrsScreen(
                 } else if (state.isAnswerVisible && verdict != null) {
                     Spacer(Modifier.height(8.dp))
                     HankoBadge(
-                        text = if (verdict) "✓ Верно! Выберите «Хорошо»" else "✕ Ошибка — выберите «Снова» (👻 Призрак)",
+                        text = if (verdict) "✓ Верно! Выберите «Хорошо»" else "✕ Ошибка — выберите «Снова» (Призрак)",
                         containerColor = if (verdict) semantics.knownMoss.copy(alpha = 0.2f) else MaterialTheme.colorScheme.errorContainer,
                         contentColor = if (verdict) semantics.knownMoss else MaterialTheme.colorScheme.onErrorContainer,
                     )
@@ -937,7 +937,7 @@ fun SrsScreen(
                         ) {
                             if (hasStudioAudio) {
                                 HankoBadge(
-                                    text = if (isRu) "🎧 Студийное аудио" else "🎧 Studio Audio",
+                                    text = if (isRu) "Студийное аудио" else "Studio Audio",
                                     containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f),
                                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                                 )
@@ -1138,7 +1138,7 @@ fun SrsScreen(
             onDismissRequest = { showLeechDialog = false },
             title = {
                 Text(
-                    text = if (isRu) "🩸 Разбор «пиявки»: ${target.card.expression}" else "🩸 Leech Rescue: ${target.card.expression}",
+                    text = if (isRu) "Разбор трудного слова: ${target.card.expression}" else "Leech Rescue: ${target.card.expression}",
                     fontWeight = FontWeight.Bold,
                 )
             },
@@ -1166,7 +1166,7 @@ fun SrsScreen(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Text(
-                                text = "💡 $mnemonic",
+                                text = "Мнемоника: $mnemonic",
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.padding(10.dp),
                             )
@@ -1183,7 +1183,7 @@ fun SrsScreen(
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 Text(
-                                    text = if (isRu) "👀 Похожие кандзи (частая причина промахов):" else "👀 Look-Alike Kanji Twins:",
+                                    text = if (isRu) "Похожие кандзи (частая причина промахов):" else "Look-Alike Kanji Twins:",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.error,
                                 )
@@ -1224,7 +1224,7 @@ fun SrsScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Column(modifier = Modifier.padding(8.dp)) {
-                                    Text("🔊 ${ex.jp}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                                    Text("${ex.jp}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
                                     val tr = if (isRu) ex.ru.ifBlank { ex.en } else ex.en
                                     if (tr.isNotBlank()) {
                                         Text(tr, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1241,7 +1241,7 @@ fun SrsScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text(if (isRu) "✏️ Написать свою ассоциацию" else "✏️ Edit Personal Mnemonic")
+                        Text(if (isRu) "Написать свою ассоциацию" else "Edit Personal Mnemonic")
                     }
                 }
             },
@@ -1271,9 +1271,9 @@ fun SrsScreen(
             text = {
                 Text(
                     if (isRu) {
-                        "Карточка «${target.card.expression}» будет исключена из очереди повторений FSRS-5. Вы сможете отменить это действие кнопкой отмены."
+                        "Карточка «${target.card.expression}» будет исключена из очереди повторений. Вы сможете отменить это действие кнопкой отмены."
                     } else {
-                        "\"${target.card.expression}\" will be suspended from FSRS-5 reviews. You can still undo immediately after."
+                        "\"${target.card.expression}\" will be suspended from reviews. You can still undo immediately after."
                     }
                 )
             },

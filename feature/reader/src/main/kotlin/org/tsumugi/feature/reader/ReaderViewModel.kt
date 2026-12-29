@@ -623,8 +623,14 @@ class ReaderViewModel @Inject constructor(
             .coerceIn(30, maxRealisticChars)
         if (remainingElapsedMs >= 15_000L && chars > 0) {
             appScope.launch {
-                knowledgeRepository.recordReadingSession(mediaId, estimatedCharsRead, remainingElapsedMs)
+                try {
+                    knowledgeRepository.recordReadingSession(mediaId, estimatedCharsRead, remainingElapsedMs)
+                } finally {
+                    kotlinx.coroutines.CancellationException().let { appScope.coroutineContext[kotlinx.coroutines.Job]?.cancel() }
+                }
             }
+        } else {
+            appScope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
         }
         super.onCleared()
     }

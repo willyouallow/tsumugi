@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.4.0
+- **Core Database v8_6 & FTS5 Sync Gate:** Fixed unconditional `lexemes_fts` rebuild + optimize after Warodai cross-reference and curated gloss updates (fixing 3,798 drifted FTS5 rows) and added automated `integrity-check`, probe-query, and drift gates to `build_release.py --mode verify`.
+- **Grammar & Lexeme Quality:** Replaced all 81 template N3 grammar nuances in `grammar_n3_bridge.json` with unique hand-crafted Russian linguistic explanations; restored `n2_koto_kara_n2` to genuine JLPT N2 `〜ことから`; stripped bare `(связ.:)` stubs and filled N5/N4/high-frequency gloss gaps.
+- **Security, Bounded I/O & Lifecycle Hardening:** Bounded subtitle reads (1.5 MB), clipboard imports (4M chars, chunked into `book_chapters` > 250k chars), Yomitan total uncompressed size (256 MB) + JSON recursion depth (`MAX_JSON_DEPTH = 32`), WebDAV downloads (50 MB), and AI API responses (2 MB); guarded `fetchAozoraBook` with `downloadMutex`; masked `aiApiKey` and `webDavPass` in `UserPreferences.toString()`; cancelled all custom ViewModel `CoroutineScope`s in `onCleared()`; cancelled stale subtitle tokenization jobs; reused `ZipFile`/`PdfRenderer` handles across manga page turns with LRU pruning of `manga_cache` (512 MB / 5 archives).
+- **UX & Beginner Ergonomics:** Fixed Japanese mid-word line splits in Reader (`overflow-wrap: break-word; line-break: strict` + kinsoku-safe `<wbr>`); deduplicated Library `Continue` hero vs `Sweet Spot` shelf vs main list and hid `0% · i+1: 0` clutter for new users; added Kuromoji inline furigana to theory slide prose and formula boxes when `Фуригана` is enabled; read app version dynamically from `PackageManager`; tuned daily new-card pace presets (`8 / 12 / 20`); removed scattered emojis and internal tech jargon across UI labels; removed ~150 dead imports and annotated remaining `UiState` classes with `@Stable`.
+- **Expanded Unit Tests:** Increased tested modules from 12 to 15 (`feature/video`, `feature/srs`, `feature/progress`) and added mock OkHttp / bounded-read / secret-masking / Yomitan depth-guard / Anki field-parser / SubtitleParser tests.
+
 ## v6.3.1
 - **Sync & Network Hardening:** Added `If-None-Match: *` on initial WebDAV uploads + in-flight sync lock (`AtomicBoolean`) to eliminate concurrent first-sync and double-tap races.
 - **OCR & Downloads:** Pinned immutable HuggingFace commit SHAs for Manga-OCR INT8 artifacts, added `Mutex` download guard, streaming max-byte limits, and bounded 8 MB Aozora fetch.

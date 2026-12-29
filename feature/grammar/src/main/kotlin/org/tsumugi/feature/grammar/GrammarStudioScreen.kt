@@ -324,7 +324,7 @@ private fun BunproFillBlankView(
                     shape = MaterialTheme.shapes.small,
                 ) {
                     Text(
-                        text = "💡 ${q.hintRu}",
+                        text = "Подсказка: ${q.hintRu}",
                         style = MaterialTheme.typography.labelMedium,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                     )
@@ -357,7 +357,7 @@ private fun BunproFillBlankView(
                             TextButton(
                                 onClick = { onSpeak("${q.beforeBlank}${q.acceptedAnswers.first()}${q.afterBlank}") },
                             ) {
-                                Text("🔊 Прослушать правильное предложение")
+                                Text("Прослушать правильное предложение")
                             }
                         }
                     }

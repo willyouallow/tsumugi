@@ -40,14 +40,16 @@ class YomitanImporter @Inject constructor(
     private val knowledgeDao: KnowledgeDao,
 ) {
     companion object {
-        private const val MAX_ZIP_BYTES = 128L * 1024L * 1024L      // 128 MB
-        private const val MAX_BANK_BYTES = 24L * 1024L * 1024L      // 24 MB per term_bank
-        private const val MAX_INDEX_BYTES = 2L * 1024L * 1024L      // 2 MB
+        internal const val MAX_ZIP_BYTES = 128L * 1024L * 1024L              // 128 MB compressed
+        internal const val MAX_BANK_BYTES = 24L * 1024L * 1024L              // 24 MB per term_bank
+        internal const val MAX_TOTAL_UNCOMPRESSED_BYTES = 256L * 1024L * 1024L // 256 MB total uncompressed
+        internal const val MAX_INDEX_BYTES = 2L * 1024L * 1024L              // 2 MB
+        internal const val MAX_JSON_DEPTH = 32
     }
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
-    private fun readBoundedUtf8(input: InputStream, maxBytes: Long): String {
+    internal fun readBoundedUtf8(input: InputStream, maxBytes: Long): Pair<String, Long> {
         val baos = ByteArrayOutputStream()
         val buf = ByteArray(16 * 1024)
         var total = 0L
@@ -60,7 +62,7 @@ class YomitanImporter @Inject constructor(
             }
             baos.write(buf, 0, read)
         }
-        return baos.toString(Charsets.UTF_8.name())
+        return baos.toString(Charsets.UTF_8.name()) to total
     }
 
     suspend fun importZip(inputStream: InputStream): YomitanImportResult = withContext(Dispatchers.IO) {
@@ -82,12 +84,14 @@ class YomitanImporter @Inject constructor(
 
             var dictName = "Yomitan Dictionary"
             var totalImported = 0
+            var totalUncompressed = 0L
 
             ZipFile(tempFile).use { zip ->
                 val entries = zip.entries().toList().filter { !it.isDirectory }
                 val indexEntry = entries.firstOrNull { it.name.endsWith("index.json") }
                 if (indexEntry != null) {
-                    val text = zip.getInputStream(indexEntry).use { readBoundedUtf8(it, MAX_INDEX_BYTES) }
+                    val (text, readBytes) = zip.getInputStream(indexEntry).use { readBoundedUtf8(it, MAX_INDEX_BYTES) }
+                    totalUncompressed += readBytes
                     val obj = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull()
                     obj?.get("title")?.jsonPrimitive?.content?.takeIf { it.isNotBlank() }?.let {
                         dictName = it
@@ -107,7 +111,14 @@ class YomitanImporter @Inject constructor(
                     val batch = ArrayList<YomitanTermEntity>(1500)
 
                     for (bankEntry in bankEntries) {
-                        val bankText = zip.getInputStream(bankEntry).use { readBoundedUtf8(it, MAX_BANK_BYTES) }
+                        val remaining = MAX_TOTAL_UNCOMPRESSED_BYTES - totalUncompressed
+                        if (remaining <= 0L) {
+                            error("Распакованный словарь Yomitan превышает лимит ${MAX_TOTAL_UNCOMPRESSED_BYTES / (1024 * 1024)} МБ")
+                        }
+                        val (bankText, readBytes) = zip.getInputStream(bankEntry).use {
+                            readBoundedUtf8(it, minOf(MAX_BANK_BYTES, remaining))
+                        }
+                        totalUncompressed += readBytes
                         val arr = runCatching { json.parseToJsonElement(bankText).jsonArray }.getOrNull() ?: continue
                         for (rowEl in arr) {
                             val row = runCatching { rowEl.jsonArray }.getOrNull() ?: continue
@@ -161,19 +172,22 @@ class YomitanImporter @Inject constructor(
         }
     }
 
-    private fun extractGlossaryText(element: JsonElement): String = when (element) {
-        is JsonPrimitive -> element.content
-        is JsonArray -> element.mapNotNull {
-            val t = extractGlossaryText(it).trim()
-            t.ifBlank { null }
-        }.joinToString("; ")
-        is JsonObject -> {
-            val content = element["content"]
-            val text = element["text"]
-            when {
-                text != null -> extractGlossaryText(text)
-                content != null -> extractGlossaryText(content)
-                else -> ""
+    internal fun extractGlossaryText(element: JsonElement, depth: Int = 0): String {
+        if (depth > MAX_JSON_DEPTH) return ""
+        return when (element) {
+            is JsonPrimitive -> element.content
+            is JsonArray -> element.mapNotNull {
+                val t = extractGlossaryText(it, depth + 1).trim()
+                t.ifBlank { null }
+            }.joinToString("; ")
+            is JsonObject -> {
+                val content = element["content"]
+                val text = element["text"]
+                when {
+                    text != null -> extractGlossaryText(text, depth + 1)
+                    content != null -> extractGlossaryText(content, depth + 1)
+                    else -> ""
+                }
             }
         }
     }

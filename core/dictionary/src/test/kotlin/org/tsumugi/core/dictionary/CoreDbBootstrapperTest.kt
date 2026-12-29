@@ -22,11 +22,11 @@ class CoreDbBootstrapperTest {
     }
 
     @Test
-    fun `cleanupLegacyDatabases removes v1 through v8_4 while preserving active v8_5 DB`() {
+    fun `cleanupLegacyDatabases removes v1 through v8_5 while preserving active v8_6 DB`() {
         val dir = File(System.getProperty("java.io.tmpdir"), "tsumugi_db_test_${System.nanoTime()}").apply { mkdirs() }
         try {
-            val old1 = File(dir, "tsumugi_core_v8_3.db").apply { writeText("old") }
-            val old2 = File(dir, "tsumugi_core_v8_4.db").apply { writeText("old") }
+            val old1 = File(dir, "tsumugi_core_v8_4.db").apply { writeText("old") }
+            val old2 = File(dir, "tsumugi_core_v8_5.db").apply { writeText("old") }
             val current = File(dir, CoreDbBootstrapper.DB_FILE_NAME).apply { writeText("active") }
 
             val removed = CoreDbBootstrapper.cleanupLegacyDatabases(dir)

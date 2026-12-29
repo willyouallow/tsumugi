@@ -203,10 +203,23 @@ class LibraryViewModel @Inject constructor(
         val continueItem = prefs.lastOpenedMediaId?.let { lastId ->
             sortedEnriched.firstOrNull { it.item.id == lastId }
         }
-        val sweetSpot = LibraryIPlusOneRanker.pickSweetSpot(sortedEnriched, maxItems = 5)
+        val sweetSpotCandidates = sortedEnriched.filter { it.item.id != continueItem?.item?.id }
+        val hasRealCoverage = sweetSpotCandidates.any {
+            it.coverage.knownUniqueLexemes > 0
+        }
+        val sweetSpot = if (hasRealCoverage) {
+            LibraryIPlusOneRanker.pickSweetSpot(sweetSpotCandidates, maxItems = 5)
+        } else {
+            emptyList()
+        }
+        val displayCards = if (filter == LibraryFilter.ALL && continueItem != null) {
+            filtered.filter { it.item.id != continueItem.item.id }
+        } else {
+            filtered
+        }
 
         LibraryUiState(
-            cards = filtered,
+            cards = displayCards,
             sweetSpotPicks = sweetSpot,
             continueCard = continueItem,
             selectedFilter = filter,
@@ -399,23 +412,38 @@ class LibraryViewModel @Inject constructor(
     }
 
     fun importClipboardText(title: String, content: String, onImported: (MediaItem) -> Unit) {
-        val cleanText = content.trim()
-        if (cleanText.isEmpty()) return
+        val trimmed = content.trim()
+        if (trimmed.isEmpty()) return
+        val cleanText = if (trimmed.length > MAX_CLIPBOARD_CHARS) trimmed.take(MAX_CLIPBOARD_CHARS) else trimmed
         viewModelScope.launch(Dispatchers.IO) {
             val id = "clip_${UUID.randomUUID().toString().take(8)}"
             val resolvedTitle = title.trim().ifBlank { cleanText.lineSequence().first().take(24) }
+            val (storedContent, chapterCount) = if (cleanText.length > 250_000) {
+                val chunks = cleanText.chunked(30_000).mapIndexed { idx, part ->
+                    org.tsumugi.core.model.BookChapter(id, idx, "Часть ${idx + 1}", part, part.length)
+                }
+                knowledgeRepository.saveBookChapters(id, chunks)
+                cleanText.take(16_000) to chunks.size
+            } else {
+                cleanText to 1
+            }
             val item = MediaItem(
                 id = id,
                 kind = MediaKind.CLIPBOARD,
                 titleJp = resolvedTitle,
                 titleEn = resolvedTitle,
                 titleRu = resolvedTitle,
-                content = cleanText,
+                content = storedContent,
+                chapterCount = chapterCount,
                 createdAtMs = System.currentTimeMillis(),
             )
             knowledgeRepository.upsertMediaItem(item)
             withContext(Dispatchers.Main) { onImported(item) }
         }
+    }
+
+    companion object {
+        private const val MAX_CLIPBOARD_CHARS = 4_000_000
     }
 
     fun importFileUri(uri: Uri, onImported: (MediaItem) -> Unit) {

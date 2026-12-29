@@ -78,44 +78,16 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
-import org.json.JSONTokener
-import org.tsumugi.core.audio.TsumugiAudioEngine
 import org.tsumugi.core.designsystem.HankoBadge
 import org.tsumugi.core.designsystem.LocalTsumugiColors
 import org.tsumugi.core.designsystem.PitchAccentDiagram
-import org.tsumugi.core.dictionary.CoreDictionaryRepository
-import org.tsumugi.core.dictionary.DictionaryHit
-import org.tsumugi.core.knowledge.KnowledgeGraphRepository
-import org.tsumugi.core.knowledge.UserPreferencesRepository
 import org.tsumugi.core.model.KnowledgeStatus
 import org.tsumugi.core.model.Lexeme
 import org.tsumugi.core.model.MediaItem
-import org.tsumugi.core.model.MediaKind
 import org.tsumugi.core.model.TextToken
 import org.tsumugi.core.nlp.KanaUtils
-import org.tsumugi.core.nlp.KuromojiMorphologicalEngine
-import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
-import java.util.Locale
-import java.util.UUID
-import javax.inject.Inject
 
 /**
  * Migaku / jidoujisho inspired built-in Japanese Web & YouTube Immersion Browser.

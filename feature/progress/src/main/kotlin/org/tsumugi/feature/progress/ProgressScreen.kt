@@ -169,9 +169,9 @@ fun ProgressScreen(
                         ) {
                             Text(
                                 text = if (isRu) {
-                                    "⚠ Японский голос не установлен. Озвучка слов и уроков не будет работать: Настройки Android → Синтез речи → Google TTS → установить «Японский»."
+                                    "Японский голос не установлен. Озвучка слов и уроков не будет работать: Настройки Android → Синтез речи → Google TTS → установить «Японский»."
                                 } else {
-                                    "⚠ No Japanese TTS voice installed. Open Android Settings → Text-to-speech → Google TTS → install Japanese."
+                                    "No Japanese TTS voice installed. Open Android Settings → Text-to-speech → Google TTS → install Japanese."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer,
@@ -343,9 +343,9 @@ fun ProgressScreen(
                         ) {
                             Text(
                                 text = if (isRu) {
-                                    "⚠ Японский голос не установлен. Озвучка слов и уроков не будет работать: Настройки Android → Синтез речи → Google TTS → установить «Японский»."
+                                    "Японский голос не установлен. Озвучка слов и уроков не будет работать: Настройки Android → Синтез речи → Google TTS → установить «Японский»."
                                 } else {
-                                    "⚠ No Japanese TTS voice installed. Open Android Settings → Text-to-speech → Google TTS → install Japanese."
+                                    "No Japanese TTS voice installed. Open Android Settings → Text-to-speech → Google TTS → install Japanese."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer,
@@ -443,12 +443,12 @@ fun ProgressScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(if (isRu) "🏖 Режим отпуска (Vacation Freeze)" else "🏖 Vacation Freeze", style = MaterialTheme.typography.bodyMedium)
+                                    Text(if (isRu) "Режим отпуска (пауза повторений)" else "Vacation Freeze", style = MaterialTheme.typography.bodyMedium)
                                     Text(
                                         text = if (state.prefs.vacationModeEnabled) {
                                             if (isRu) "Активен — выключите при возвращении, чтобы сдвинуть график" else "Active — disable on return to shift schedule"
                                         } else {
-                                            if (isRu) "Ставит FSRS-5 на паузу и сдвигает даты без завала" else "Pauses FSRS-5 and shifts due dates cleanly on return"
+                                            if (isRu) "Ставит повторения на паузу и сдвигает даты без завала" else "Pauses FSRS-5 and shifts due dates cleanly on return"
                                         },
                                         style = MaterialTheme.typography.labelSmall,
                                         color = if (state.prefs.vacationModeEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -506,9 +506,9 @@ fun ProgressScreen(
                             if (state.bundledCourseAudioCount > 0) {
                                 Text(
                                     text = if (isRu) {
-                                        "🎙️ Вшитые голоса курса (Kokoro-82M Opus): ${state.bundledCourseAudioCount} дорожек"
+                                        "Вшитые голоса курса: ${state.bundledCourseAudioCount} дорожек"
                                     } else {
-                                        "🎙️ Bundled Course Voices (Kokoro-82M Opus): ${state.bundledCourseAudioCount} tracks"
+                                        "Bundled Course Voices: ${state.bundledCourseAudioCount} tracks"
                                     },
                                     style = MaterialTheme.typography.labelMedium,
                                     color = semantics.knownMoss,
@@ -529,7 +529,7 @@ fun ProgressScreen(
                                 onClick = onLaunchPlacementTest,
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Text(if (isRu) "🧭 Пройти тест уровня (3 мин · Кана / N5 / N4 / N3)" else "🧭 Take 3-Min Placement Test")
+                                Text(if (isRu) "Пройти тест уровня (3 мин · Кана / N5 / N4 / N3)" else "Take 3-Min Placement Test")
                             }
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedButton(
@@ -1171,6 +1171,11 @@ fun ProgressScreen(
 
     if (showLicensesDialog) {
         val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+        val appVersionName = remember(context) {
+            runCatching {
+                context.packageManager.getPackageInfo(context.packageName, 0).versionName
+            }.getOrNull().orEmpty().ifBlank { "6.4.0" }
+        }
         val licenseEntries = listOf(
             Triple("Исходный код Tsumugi", "GNU GPL-3.0-or-later · © Tsumugi Contributors. Предоставляется БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ (WITHOUT ANY WARRANTY).", "https://www.gnu.org/licenses/gpl-3.0.html"),
             Triple("JMdict и KANJIDIC2 (EDRDG)", "CC BY-SA 4.0 · Electronic Dictionary Research and Development Group.", "https://www.edrdg.org/edrdg/licence.html"),
@@ -1185,7 +1190,7 @@ fun ProgressScreen(
         )
         AlertDialog(
             onDismissRequest = { showLicensesDialog = false },
-            title = { Text("Tsumugi (紡ぎ) v6.3.1 · Лицензии") },
+            title = { Text("Tsumugi (紡ぎ) v$appVersionName · Лицензии") },
             text = {
                 Column(
                     modifier = Modifier.verticalScroll(rememberScrollState()),

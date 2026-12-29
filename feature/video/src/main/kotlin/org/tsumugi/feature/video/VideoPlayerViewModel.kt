@@ -8,6 +8,7 @@ import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
 import android.media.MediaMuxer
 import android.net.Uri
+import androidx.compose.runtime.Stable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -15,7 +16,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,10 +38,12 @@ import org.tsumugi.core.model.TextToken
 import org.tsumugi.core.nlp.GrammarDetector
 import org.tsumugi.core.nlp.KuromojiMorphologicalEngine
 import org.tsumugi.core.nlp.SubtitleParser
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.ByteBuffer
 import javax.inject.Inject
 
+@Stable
 data class VideoPopupState(
     val surface: String,
     val sentence: String,
@@ -50,6 +55,7 @@ data class VideoPopupState(
     val minedKeys: Set<String> = emptySet(),
 )
 
+@Stable
 data class VideoPlayerUiState(
     val title: String = "",
     val videoUri: String? = null,
@@ -78,6 +84,7 @@ class VideoPlayerViewModel @Inject constructor(
     private val mediaId: String = checkNotNull(savedStateHandle["mediaId"])
     private val tokenizer = KuromojiMorphologicalEngine.shared
     private val sessionScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var cueTokenizeJob: Job? = null
     private val seenCueIndices = HashSet<Int>()
     private var seenCueChars = 0
     private var activeWatchMs = 0L
@@ -125,8 +132,21 @@ class VideoPlayerViewModel @Inject constructor(
     fun attachSubtitleUri(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             runCatching {
-                val raw = context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.readText()
-                    ?: return@runCatching
+                val raw = context.contentResolver.openInputStream(uri)?.use { input ->
+                    val out = ByteArrayOutputStream()
+                    val buf = ByteArray(16 * 1024)
+                    var total = 0
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n <= 0) break
+                        total += n
+                        require(total <= MAX_SUBTITLE_BYTES) {
+                            "Файл субтитров превышает лимит 1.5 МБ"
+                        }
+                        out.write(buf, 0, n)
+                    }
+                    out.toString(Charsets.UTF_8.name())
+                } ?: error("Не удалось открыть файл субтитров")
                 val cues = SubtitleParser.parse(raw, uri.lastPathSegment.orEmpty())
                 val item = knowledgeRepository.getMediaItem(mediaId)
                 if (item != null) {
@@ -137,6 +157,10 @@ class VideoPlayerViewModel @Inject constructor(
                         cues = cues,
                         snackbar = "Загружено ${cues.size} строк субтитров",
                     )
+                }
+            }.onFailure { err ->
+                _uiState.update {
+                    it.copy(snackbar = err.message ?: "Ошибка загрузки субтитров")
                 }
             }
         }
@@ -157,7 +181,8 @@ class VideoPlayerViewModel @Inject constructor(
             seenCueChars += active.text.length
         }
 
-        viewModelScope.launch(Dispatchers.Default) {
+        cueTokenizeJob?.cancel()
+        cueTokenizeJob = viewModelScope.launch(Dispatchers.Default) {
             val statusSnapshot = _uiState.value.statusMap
             val tokens = if (active != null) {
                 tokenizer.tokenize(
@@ -425,13 +450,24 @@ class VideoPlayerViewModel @Inject constructor(
 
     override fun onCleared() {
         audioEngine.stop()
+        cueTokenizeJob?.cancel()
         val elapsedMs = activeWatchMs
         if (elapsedMs >= 10_000L) {
             val chars = seenCueChars.coerceAtLeast(0)
             sessionScope.launch {
-                knowledgeRepository.recordReadingSession(mediaId, chars, elapsedMs)
+                try {
+                    knowledgeRepository.recordReadingSession(mediaId, chars, elapsedMs)
+                } finally {
+                    sessionScope.cancel()
+                }
             }
+        } else {
+            sessionScope.cancel()
         }
         super.onCleared()
+    }
+
+    companion object {
+        private const val MAX_SUBTITLE_BYTES = 1_500_000
     }
 }

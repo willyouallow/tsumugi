@@ -17,6 +17,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -99,9 +100,13 @@ class MangaViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(MangaUiState(isOcrModelInstalled = mangaOcrEngine.isModelInstalled()))
     val uiState: StateFlow<MangaUiState> = _uiState.asStateFlow()
 
+    private val archiveLock = Any()
     private var isPdfMode = false
     private var cachedZipFile: File? = null
     private var cachedPdfFile: File? = null
+    private var openZip: ZipFile? = null
+    private var openPdfPfd: ParcelFileDescriptor? = null
+    private var openPdfRenderer: PdfRenderer? = null
     private var pageEntryNames: List<String> = emptyList()
     private var pdfPageCount = 0
     private var mokuroPages: Map<Int, MokuroPage> = emptyMap()
@@ -133,6 +138,34 @@ class MangaViewModel @Inject constructor(
         }
     }
 
+    private fun closeArchiveHandles() {
+        synchronized(archiveLock) {
+            runCatching { openZip?.close() }
+            openZip = null
+            runCatching { openPdfRenderer?.close() }
+            openPdfRenderer = null
+            runCatching { openPdfPfd?.close() }
+            openPdfPfd = null
+        }
+    }
+
+    private fun pruneMangaCache(cacheDir: File, activeFileName: String) {
+        val files = cacheDir.listFiles()
+            ?.filter { it.isFile && it.name != activeFileName && !it.name.endsWith(".part") }
+            ?.sortedBy { it.lastModified() }
+            ?: return
+        var totalBytes = cacheDir.listFiles()?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
+        var remainingCount = files.size + 1
+        for (old in files) {
+            if (totalBytes <= MAX_MANGA_CACHE_BYTES && remainingCount <= MAX_MANGA_CACHE_FILES) break
+            val sz = old.length()
+            if (old.delete()) {
+                totalBytes -= sz
+                remainingCount -= 1
+            }
+        }
+    }
+
     private fun loadManga() {
         viewModelScope.launch(Dispatchers.IO) {
             runCatching {
@@ -141,6 +174,7 @@ class MangaViewModel @Inject constructor(
                 val uriStr = item.fileUri ?: error("Отсутствует путь к архиву манги")
                 val cacheDir = File(context.cacheDir, "manga_cache").apply { mkdirs() }
 
+                closeArchiveHandles()
                 isPdfMode = item.kind == MediaKind.MANGA_PDF || uriStr.lowercase().endsWith(".pdf")
 
                 if (isPdfMode) {
@@ -160,11 +194,15 @@ class MangaViewModel @Inject constructor(
                             throw e
                         }
                     }
+                    localPdf.setLastModified(System.currentTimeMillis())
+                    pruneMangaCache(cacheDir, localPdf.name)
                     cachedPdfFile = localPdf
-                    ParcelFileDescriptor.open(localPdf, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
-                        PdfRenderer(pfd).use { renderer ->
-                            pdfPageCount = renderer.pageCount
-                        }
+                    synchronized(archiveLock) {
+                        val pfd = ParcelFileDescriptor.open(localPdf, ParcelFileDescriptor.MODE_READ_ONLY)
+                        val renderer = PdfRenderer(pfd)
+                        openPdfPfd = pfd
+                        openPdfRenderer = renderer
+                        pdfPageCount = renderer.pageCount
                     }
                     val startPage = item.progressPosition.coerceIn(0, (pdfPageCount - 1).coerceAtLeast(0))
                     _uiState.update {
@@ -193,9 +231,13 @@ class MangaViewModel @Inject constructor(
                             throw e
                         }
                     }
+                    localZip.setLastModified(System.currentTimeMillis())
+                    pruneMangaCache(cacheDir, localZip.name)
                     cachedZipFile = localZip
 
-                    ZipFile(localZip).use { zip ->
+                    synchronized(archiveLock) {
+                        val zip = ZipFile(localZip)
+                        openZip = zip
                         val entries = zip.entries().toList()
                         pageEntryNames = entries
                             .filter { !it.isDirectory && isImageName(it.name) }
@@ -557,43 +599,49 @@ class MangaViewModel @Inject constructor(
         val bmp = if (isPdfMode) {
             val pdfFile = cachedPdfFile ?: return
             runCatching {
-                ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
-                    PdfRenderer(pfd).use { renderer ->
-                        if (index !in 0 until renderer.pageCount) return@runCatching null
-                        renderer.openPage(index).use { page ->
-                            val rawW = page.width.coerceAtLeast(1)
-                            val rawH = page.height.coerceAtLeast(1)
-                            val scaleW = 1440f / rawW
-                            val scaleH = 2600f / rawH
-                            val scale = minOf(scaleW, scaleH).coerceIn(0.4f, 2.2f)
-                            val targetW = (rawW * scale).toInt().coerceAtLeast(1)
-                            val targetH = (rawH * scale).toInt().coerceAtLeast(1)
-                            val outBmp = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
-                            outBmp.eraseColor(Color.WHITE)
-                            page.render(outBmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                            outBmp
-                        }
+                synchronized(archiveLock) {
+                    val renderer = openPdfRenderer ?: run {
+                        val pfd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY)
+                        openPdfPfd = pfd
+                        PdfRenderer(pfd).also { openPdfRenderer = it }
+                    }
+                    if (index !in 0 until renderer.pageCount) return@synchronized null
+                    renderer.openPage(index).use { page ->
+                        val rawW = page.width.coerceAtLeast(1)
+                        val rawH = page.height.coerceAtLeast(1)
+                        val scaleW = 1440f / rawW
+                        val scaleH = 2600f / rawH
+                        val scale = minOf(scaleW, scaleH).coerceIn(0.4f, 2.2f)
+                        val targetW = (rawW * scale).toInt().coerceAtLeast(1)
+                        val targetH = (rawH * scale).toInt().coerceAtLeast(1)
+                        val outBmp = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
+                        outBmp.eraseColor(Color.WHITE)
+                        page.render(outBmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                        outBmp
                     }
                 }
             }.getOrNull()
         } else {
             val zipFile = cachedZipFile ?: return
             val entryName = pageEntryNames.getOrNull(index) ?: return
-            ZipFile(zipFile).use { zip ->
-                val entry = zip.getEntry(entryName) ?: return@use null
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                zip.getInputStream(entry).use { BitmapFactory.decodeStream(it, null, bounds) }
-                var sample = 1
-                val maxDim = 1600
-                while (bounds.outWidth / sample > maxDim || bounds.outHeight / sample > maxDim) {
-                    sample *= 2
+            runCatching {
+                synchronized(archiveLock) {
+                    val zip = openZip ?: ZipFile(zipFile).also { openZip = it }
+                    val entry = zip.getEntry(entryName) ?: return@synchronized null
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    zip.getInputStream(entry).use { BitmapFactory.decodeStream(it, null, bounds) }
+                    var sample = 1
+                    val maxDim = 1600
+                    while (bounds.outWidth / sample > maxDim || bounds.outHeight / sample > maxDim) {
+                        sample *= 2
+                    }
+                    val decodeOpts = BitmapFactory.Options().apply {
+                        inSampleSize = sample
+                        inPreferredConfig = Bitmap.Config.RGB_565
+                    }
+                    zip.getInputStream(entry).use { BitmapFactory.decodeStream(it, null, decodeOpts) }
                 }
-                val decodeOpts = BitmapFactory.Options().apply {
-                    inSampleSize = sample
-                    inPreferredConfig = Bitmap.Config.RGB_565
-                }
-                zip.getInputStream(entry).use { BitmapFactory.decodeStream(it, null, decodeOpts) }
-            }
+            }.getOrNull()
         }
         visitedPages.add(index)
         mokuroPages[index]?.let { mk ->
@@ -613,12 +661,19 @@ class MangaViewModel @Inject constructor(
 
     override fun onCleared() {
         audioEngine.stop()
+        closeArchiveHandles()
         val elapsedMs = System.currentTimeMillis() - sessionStartedAtMs
         if (elapsedMs >= 10_000L && visitedPages.isNotEmpty()) {
             val estimatedChars = maxOf(recognizedCharsCount, visitedPages.size * 45)
             sessionScope.launch {
-                knowledgeRepository.recordReadingSession(mediaId, estimatedChars, elapsedMs)
+                try {
+                    knowledgeRepository.recordReadingSession(mediaId, estimatedChars, elapsedMs)
+                } finally {
+                    sessionScope.cancel()
+                }
             }
+        } else {
+            sessionScope.cancel()
         }
         super.onCleared()
     }
@@ -666,6 +721,8 @@ class MangaViewModel @Inject constructor(
 
     companion object {
         private const val MAX_MANGA_ARCHIVE_BYTES = 512L * 1024 * 1024
+        private const val MAX_MANGA_CACHE_BYTES = 512L * 1024 * 1024
+        private const val MAX_MANGA_CACHE_FILES = 5
         private const val MAX_MOKURO_BYTES = 16L * 1024 * 1024
     }
 }

@@ -428,7 +428,7 @@ class ProgressViewModel @Inject constructor(
             val now = System.currentTimeMillis()
             if (enable) {
                 prefsRepository.setVacationMode(enabled = true, startedAtMs = now)
-                bannerFlow.value = "Режим отпуска включён 🏖 Расписание FSRS-5 заморожено."
+                bannerFlow.value = "Режим отпуска включён. Расписание повторений заморожено."
             } else {
                 val delta = if (prefs.vacationStartedEpochMs > 0L) {
                     (now - prefs.vacationStartedEpochMs).coerceAtLeast(0L)

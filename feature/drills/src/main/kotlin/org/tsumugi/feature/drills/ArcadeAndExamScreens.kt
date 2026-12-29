@@ -113,7 +113,7 @@ fun ShiritoriGamePanel(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "🐱 Сиритори-кот · しりとり",
+                        "Сиритори · しりとり",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                     )
@@ -141,7 +141,7 @@ fun ShiritoriGamePanel(
                         ) {
                             Column(modifier = Modifier.padding(10.dp)) {
                                 Text(
-                                    text = (if (turn.isBot) "🐱 " else "🧑 ") + "${turn.expression}（${turn.reading}）",
+                                    text = (if (turn.isBot) "Бот: " else "Вы: ") + "${turn.expression}（${turn.reading}）",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                 )
@@ -172,7 +172,7 @@ fun ShiritoriGamePanel(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
-                            text = "💡 $hint",
+                            text = "Подсказка: $hint",
                             style = MaterialTheme.typography.labelMedium,
                             modifier = Modifier.padding(10.dp),
                         )
@@ -479,7 +479,7 @@ fun JlptMockExamPanel(
                 Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("Пробный экзамен JLPT N5 / N4 · 日本語能力試験", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
-                        "Честный экзаменационный формат с таймером (18 мин), 4 секциями (Лексика/Кандзи · Грамматика · Чтение 読解 · Студийное аудирование 聴解 Opus) и шкалой 0–180 баллов.",
+                        "Честный экзаменационный формат с таймером (18 мин), 4 секциями (Лексика/Кандзи · Грамматика · Чтение 読解 · Студийное аудирование 聴解) и шкалой 0–180 баллов.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

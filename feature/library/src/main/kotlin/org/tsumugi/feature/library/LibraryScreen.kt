@@ -249,11 +249,18 @@ fun LibraryScreen(
                                 " · Гл. ${hero.item.currentChapterIndex + 1}/${hero.item.chapterCount}"
                             } else ""
                             if (hero.coverage.uniqueLexemes > 0) {
+                                val heroReadMins = (hero.item.content.length / 220).coerceAtLeast(1)
+                                val hasHeroProgress = hero.coverage.knownUniqueLexemes > 0 || hero.coverage.iPlusOneSentenceCount > 0
                                 Text(
-                                    text = if (isRu) {
-                                        "Понятно ${hero.coverage.coveragePercent.roundToInt()}% · i+1: ${hero.coverage.iPlusOneSentenceCount}$chNote"
-                                    } else {
-                                        "${hero.coverage.coveragePercent.roundToInt()}% known · i+1: ${hero.coverage.iPlusOneSentenceCount}$chNote"
+                                    text = when {
+                                        hasHeroProgress && isRu ->
+                                            "Понятно ${hero.coverage.coveragePercent.roundToInt()}% · i+1: ${hero.coverage.iPlusOneSentenceCount}$chNote"
+                                        hasHeroProgress ->
+                                            "${hero.coverage.coveragePercent.roundToInt()}% known · i+1: ${hero.coverage.iPlusOneSentenceCount}$chNote"
+                                        isRu ->
+                                            "${hero.coverage.uniqueLexemes} уник. слов · ~$heroReadMins мин$chNote"
+                                        else ->
+                                            "${hero.coverage.uniqueLexemes} unique words · ~$heroReadMins min$chNote"
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
@@ -271,9 +278,9 @@ fun LibraryScreen(
                     val semantics = LocalTsumugiColors.current
                     val topTier = state.sweetSpotPicks.first().tier
                     val shelfHeader = when (topTier) {
-                        SweetSpotTier.OPTIMAL_93_98 -> if (isRu) "✨ Идеально для твоего уровня (i+1 · 93–98%)" else "✨ Sweet Spot for Your Level (i+1 · 93–98%)"
-                        SweetSpotTier.COMFORTABLE_80_93 -> if (isRu) "✨ Подходит для твоего уровня (80–93%)" else "✨ Recommended for Your Level (80–93%)"
-                        SweetSpotTier.STARTER_BRIDGE -> if (isRu) "✨ Лучшее для старта чтения" else "✨ Best Texts to Start Reading"
+                        SweetSpotTier.OPTIMAL_93_98 -> if (isRu) "Идеально для твоего уровня (i+1 · 93–98%)" else "Sweet Spot for Your Level (i+1 · 93–98%)"
+                        SweetSpotTier.COMFORTABLE_80_93 -> if (isRu) "Подходит для твоего уровня (80–93%)" else "Recommended for Your Level (80–93%)"
+                        SweetSpotTier.STARTER_BRIDGE -> if (isRu) "Лучшее для старта чтения" else "Best Texts to Start Reading"
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
@@ -711,13 +718,17 @@ private fun LibraryItemCard(
             }
 
             if (cov.uniqueLexemes > 0) {
-                Spacer(modifier = Modifier.height(10.dp))
-                LinearProgressIndicator(
-                    progress = { (cov.coveragePercent / 100f).coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth().height(5.dp),
-                    color = semantics.knownMoss,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                )
+                val hasProgress = cov.knownUniqueLexemes > 0 || cov.iPlusOneSentenceCount > 0
+                val estMins = (item.content.length / 220).coerceAtLeast(1)
+                if (hasProgress) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    LinearProgressIndicator(
+                        progress = { (cov.coveragePercent / 100f).coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth().height(5.dp),
+                        color = semantics.knownMoss,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                    )
+                }
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -725,10 +736,15 @@ private fun LibraryItemCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = if (isRu) {
-                            "Понятно: ${cov.coveragePercent.roundToInt()}% · i+1: ${cov.iPlusOneSentenceCount}"
-                        } else {
-                            "Known: ${cov.coveragePercent.roundToInt()}% · i+1: ${cov.iPlusOneSentenceCount}"
+                        text = when {
+                            hasProgress && isRu ->
+                                "Понятно: ${cov.coveragePercent.roundToInt()}% · i+1: ${cov.iPlusOneSentenceCount}"
+                            hasProgress ->
+                                "Known: ${cov.coveragePercent.roundToInt()}% · i+1: ${cov.iPlusOneSentenceCount}"
+                            isRu ->
+                                "${cov.uniqueLexemes} уник. слов · ~$estMins мин"
+                            else ->
+                                "${cov.uniqueLexemes} unique words · ~$estMins min"
                         },
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

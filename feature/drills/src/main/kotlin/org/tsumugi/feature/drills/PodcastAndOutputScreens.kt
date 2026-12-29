@@ -135,7 +135,7 @@ private fun PodcastPlaylistTab(
                 }
                 if (state.bundledAudioCount > 0) {
                     HankoBadge(
-                        text = "Opus · ${state.bundledAudioCount}",
+                        text = "Аудио · ${state.bundledAudioCount}",
                         containerColor = semantics.knownMoss.copy(alpha = 0.16f),
                         contentColor = semantics.knownMoss,
                     )
@@ -189,7 +189,7 @@ private fun PodcastPlaylistTab(
                 FilterChip(
                     selected = state.repeatLineMode,
                     onClick = viewModel::toggleRepeatLine,
-                    label = { Text("Повтор 🔁") },
+                    label = { Text("Повтор строки") },
                 )
             }
         }
@@ -300,7 +300,7 @@ private fun PodcastPlaylistTab(
                     ) {
                         Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = "🎧 ${if (commuteState.isPaused) "На паузе" else "Играет в фоне"} · ${commuteState.trackTitle}",
+                                text = "${if (commuteState.isPaused) "На паузе" else "Играет в фоне"} · ${commuteState.trackTitle}",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -381,7 +381,7 @@ private fun PodcastPlaylistTab(
                             )
                         } else {
                             Text(
-                                text = "🎧 Текст скрыт — прослушайте и нажмите, чтобы открыть расшифровку",
+                                text = "Текст скрыт — прослушайте и нажмите, чтобы открыть расшифровку",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -598,7 +598,7 @@ private fun ExamChokaiTab(
                             color = if (won) semantics.knownMoss else MaterialTheme.colorScheme.error,
                         )
                         Text(
-                            text = "⚠️ Ловушка JLPT: ${dlg.trapRu}",
+                            text = "Ловушка JLPT: ${dlg.trapRu}",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -1106,7 +1106,7 @@ private fun AiRoleplayTab(
                 if (!turn.isUser) {
                     IconButton(
                         onClick = {
-                            val firstJp = turn.text.lines().firstOrNull { !it.trim().startsWith("✏️") }.orEmpty()
+                            val firstJp = turn.text.lines().firstOrNull { !it.trim().startsWith("Разбор:") && !it.trim().startsWith("✏️") }.orEmpty()
                             viewModel.speakJapanese(firstJp)
                         }
                     ) {
@@ -1119,7 +1119,7 @@ private fun AiRoleplayTab(
 
     state.roleplayError?.let { err ->
         Text(
-            text = "⚠ $err",
+            text = "$err",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
         )

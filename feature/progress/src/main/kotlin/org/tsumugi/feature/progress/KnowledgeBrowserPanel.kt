@@ -117,9 +117,9 @@ internal fun KnowledgeBrowserPanel(
                 KnowledgeBrowserStatusFilter.LEARNING to (if (isRu) "Учатся" else "Learning"),
                 KnowledgeBrowserStatusFilter.KNOWN to (if (isRu) "Известные" else "Known"),
                 KnowledgeBrowserStatusFilter.MATURE to (if (isRu) "Зрелые" else "Mature"),
-                KnowledgeBrowserStatusFilter.GHOSTS to (if (isRu) "👻 Призраки" else "👻 Ghosts"),
-                KnowledgeBrowserStatusFilter.LEECHES to (if (isRu) "🩸 Личи" else "🩸 Leeches"),
-                KnowledgeBrowserStatusFilter.SUSPENDED to (if (isRu) "🚫 Чёрный список" else "🚫 Blacklist"),
+                KnowledgeBrowserStatusFilter.GHOSTS to (if (isRu) "Призраки" else "Ghosts"),
+                KnowledgeBrowserStatusFilter.LEECHES to (if (isRu) "Трудные" else "Leeches"),
+                KnowledgeBrowserStatusFilter.SUSPENDED to (if (isRu) "Чёрный список" else "Blacklist"),
             )
             statusChips.forEach { (filter, label) ->
                 val count = state.statusCounts[filter] ?: 0
@@ -339,10 +339,10 @@ internal fun KnowledgeBrowserPanel(
                         Text(
                             text = if (isRu) {
                                 "Стабильность: $stabilityText · Сложность: $diffText · Повторов: ${k.fsrs.reps} · Срывов: ${k.fsrs.lapses}" +
-                                    if (k.ghostLevel > 0) " · 👻 ×${k.ghostLevel}" else ""
+                                    if (k.ghostLevel > 0) " · Призрак ×${k.ghostLevel}" else ""
                             } else {
                                 "Stability: $stabilityText · Difficulty: $diffText · Reps: ${k.fsrs.reps} · Lapses: ${k.fsrs.lapses}" +
-                                    if (k.ghostLevel > 0) " · 👻 ×${k.ghostLevel}" else ""
+                                    if (k.ghostLevel > 0) " · Призрак ×${k.ghostLevel}" else ""
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -389,7 +389,7 @@ internal fun KnowledgeBrowserPanel(
                             onClick = { onUpdateStatus(selectedItem, KnowledgeStatus.SUSPENDED) },
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text(if (isRu) "🚫 Исключить" else "🚫 Blacklist", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(if (isRu) "Исключить" else "Blacklist", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -524,7 +524,7 @@ private fun BrowserKnowledgeRow(
 
                 val (statusText, statusBg, statusFg) = when {
                     k.status == KnowledgeStatus.SUSPENDED -> Triple(
-                        if (isRu) "🚫 Исключено" else "🚫 Blocked",
+                        if (isRu) "Исключено" else "Blocked",
                         MaterialTheme.colorScheme.errorContainer,
                         MaterialTheme.colorScheme.onErrorContainer,
                     )
@@ -548,14 +548,14 @@ private fun BrowserKnowledgeRow(
 
                 if (k.ghostLevel > 0 && k.status != KnowledgeStatus.SUSPENDED) {
                     HankoBadge(
-                        text = "👻 ×${k.ghostLevel}",
+                        text = "Призрак ×${k.ghostLevel}",
                         containerColor = MaterialTheme.colorScheme.errorContainer,
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     )
                 }
                 if (isLeech) {
                     HankoBadge(
-                        text = if (isRu) "🩸 Лич (${k.fsrs.lapses})" else "🩸 Leech (${k.fsrs.lapses})",
+                        text = if (isRu) "Трудное (${k.fsrs.lapses})" else "Leech (${k.fsrs.lapses})",
                         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                         contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                     )
@@ -579,7 +579,7 @@ private fun BrowserKnowledgeRow(
             val mnemonicText = item.note?.customMnemonic.orEmpty()
             if (mnemonicText.isNotBlank()) {
                 Text(
-                    text = "💡 $mnemonicText",
+                    text = "Мнемоника: $mnemonicText",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,

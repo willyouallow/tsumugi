@@ -105,9 +105,28 @@ def apply_revision(cur):
         ("パトカー", "パトカー"): "патрульная (полицейская) машина",
         ("ビニール", "ビニール"): "винил; полиэтилен; плёнка",
         ("主", "おも"): "главный; основной; преимущественно",
+        ("ええ", "ええ"): "да, ага (вежливо-разговорное согласие)",
+        ("お握り", "おにぎり"): "онигири (рисовый колобок/треугольник)",
+        ("お帰りなさい", "おかえりなさい"): "с возвращением!",
+        ("お客様", "おきゃくさま"): "гость; клиент; покупатель (уваж.)",
+        ("畏まりました", "かしこまりました"): "слушаюсь; будет исполнено (вежл.)",
+        ("けど", "けど"): "но; однако (разг. от けれども)",
+        ("ちらっと", "ちらっと"): "мельком; украдкой; краем глаза",
+        ("ビンタ", "ビンタ"): "пощёчина",
+        ("一挙手一投足", "いっきょしゅいっとうそく"): "каждое движение, каждый жест",
+        ("ふらふら", "ふらふら"): "шатаясь; бесцельно бродя; кружась (о голове)",
+        ("つべこべ", "つべこべ"): "болтая попусту; ворча и препираясь",
     }
     for (expr, read), ru_gloss in curated_jlpt_ru.items():
         cur.execute("UPDATE lexemes SET gloss_ru=? WHERE expression=? AND reading=?", (ru_gloss, expr, read))
+
+    # Strip bare Warodai "(связ.:)" markers that leave dangling punctuation or empty entries
+    sv_updates = []
+    for lid, gloss in cur.execute("SELECT id, gloss_ru FROM lexemes WHERE gloss_ru LIKE '%(связ.:)%'"):
+        cleaned = re.sub(r"\(связ\.:\)\s*;?\s*", "", gloss).strip(" ;,")
+        sv_updates.append((cleaned, lid))
+    if sv_updates:
+        cur.executemany("UPDATE lexemes SET gloss_ru=? WHERE id=?", sv_updates)
 
     by_expr_read, by_read, by_expr = {}, {}, {}
     for expr, read, gloss in cur.execute(
@@ -194,14 +213,45 @@ def apply_revision(cur):
                 hint = f"Ориентиры в знаке {k}: {anchors_short or anchors or k}."
         cur.execute("UPDATE kanji SET mnemonic_ru=? WHERE literal=?", (hint, k))
     for key, title in SCOPES.items():
+        if key == "n2_koto_kara_n2":
+            continue
         prefix = title.split(" · ")[1].capitalize()
         old = cur.execute("SELECT nuance_ru FROM grammar_points WHERE id=?", (key,)).fetchone()[0]
-        if key == "n2_koto_kara_n2":
-            old = old.removeprefix("Вежливое заключение. ")
         if key == "n2_uchi_ni":
             old = old.removeprefix("Изменение состояния. ")
         if not old.startswith(prefix + ". "):
             cur.execute("UPDATE grammar_points SET nuance_ru=? WHERE id=?", (prefix + ". " + old, key))
+    cur.execute(
+        """UPDATE grammar_points
+           SET title_jp=?, formation=?, summary_en=?, summary_ru=?, nuance_en=?, nuance_ru=?, pattern_regex=?, examples_json=?
+           WHERE id='n2_koto_kara_n2'""",
+        (
+            "〜ことから",
+            "普通形・ナ形な・Nである ＋ ことから",
+            "From the fact that; because (basis for naming or deduction).",
+            "Из-за того факта, что… / на основании того, что…",
+            "Used to state the observable reason for a judgment, origin of a name, or conclusion.",
+            "Указывает на очевидный факт как основание для вывода или происхождения названия («из-за того, что гора напоминает фуджи, её прозвали…»); звучит книжно-нейтрально.",
+            "ことから",
+            json.dumps(
+                [
+                    {
+                        "jp": "形が星に似ていることから、この花は「スターフラワー」と呼ばれている。",
+                        "reading": "かたちがほしににていることから、このはなはすたーふらわーとよばれている。",
+                        "ru": "Из-за того что форма напоминает звезду, этот цветок называют «звёздным».",
+                        "en": "Because its shape resembles a star, this flower is called 'starflower'.",
+                    },
+                    {
+                        "jp": "道が濡れていることから、夜中に雨が降ったことが分かる。",
+                        "reading": "みちがぬれていることから、よなかにあめがふったことがわかる。",
+                        "ru": "По тому, что дорога мокрая, понятно, что ночью шёл дождь.",
+                        "en": "From the fact that the road is wet, we can tell it rained during the night.",
+                    },
+                ],
+                ensure_ascii=False,
+            ),
+        ),
+    )
     cur.execute("UPDATE grammar_points SET title_jp=? WHERE id='n1_koto_to_te'", ("〜ぬ (книжное отрицание)",))
     cur.execute("UPDATE grammar_points SET pattern_regex=? WHERE id='n3_you_to_shinai'",
                 ("(?:よう|[こごそとのぼもろお]う)としな(?:い|かった)",))

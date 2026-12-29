@@ -42,4 +42,48 @@ class ApkgImporterTest {
             )
         }
     }
+
+    @Test
+    fun `parseNoteFieldsPure extracts expression, reading, sentence, RU gloss, and media paths`() {
+        val card = parseNoteFieldsPure(
+            rawFields = listOf(
+                "<b>食べる[たべる]</b>[sound:taberu.mp3]",
+                "タベル",
+                "<div>毎日りんごを食べます。</div><img src=\"apple.jpg\">",
+                "есть; кушать",
+            ),
+            mediaPathsByName = mapOf("taberu.mp3" to "/tmp/taberu.mp3", "apple.jpg" to "/tmp/apple.jpg"),
+            deckLabel = "Core2k",
+            timestamp = 1_700_000_000_000L,
+        )
+        requireNotNull(card)
+        assertEquals("食べる", card.expression)
+        assertEquals("たべる", card.reading)
+        assertEquals("毎日りんごを食べます。", card.sentenceJp)
+        assertEquals("есть; кушать", card.glossRu)
+        assertEquals("", card.glossEn)
+        assertEquals("/tmp/taberu.mp3", card.audioPath)
+        assertEquals("/tmp/apple.jpg", card.imagePath)
+    }
+
+    @Test
+    fun `parseNoteFieldsPure routes English glosses and rejects non-Japanese notes`() {
+        val enCard = parseNoteFieldsPure(
+            rawFields = listOf("猫", "ねこ", "cat &amp; kitten"),
+            mediaPathsByName = emptyMap(),
+            deckLabel = "Kaishi",
+            timestamp = 1234L,
+        )
+        requireNotNull(enCard)
+        assertEquals("cat & kitten", enCard.glossEn)
+        assertEquals("", enCard.glossRu)
+
+        val nonJp = parseNoteFieldsPure(
+            rawFields = listOf("hello", "world"),
+            mediaPathsByName = emptyMap(),
+            deckLabel = "English",
+            timestamp = 1234L,
+        )
+        assertEquals(null, nonJp)
+    }
 }

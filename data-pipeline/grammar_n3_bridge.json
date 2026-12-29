@@ -26,7 +26,7 @@
       }
     ],
     "category": "Time",
-    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_ru": "Пик процесса: вмешательство в самую середину действия обычно воспринимается как досадная помеха или неожиданность.",
     "nuance_en": "Identify the earlier event and the action in progress."
   },
   "n3_tokoro_ni": {
@@ -56,7 +56,7 @@
       }
     ],
     "category": "Time",
-    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_ru": "Совпадение моментов: второе событие вторгается точно в ту фазу первого (перед началом, в разгар или сразу после).",
     "nuance_en": "Identify the earlier event and the action in progress."
   },
   "n3_tokoro_datta": {
@@ -86,7 +86,7 @@
       }
     ],
     "category": "Time",
-    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_ru": "Счастливое избежание беды в последний миг («чуть было не опоздал / едва не уронил»); часто усиливается наречием 危うく или もう少しで.",
     "nuance_en": "Identify the earlier event and the action in progress."
   },
   "n3_te_irai": {
@@ -116,7 +116,7 @@
       }
     ],
     "category": "Time",
-    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_ru": "Точка отсчёта в прошлом, после которой новое состояние не прерывается вплоть до сегодняшнего дня (с недавними минутами не употребляется).",
     "nuance_en": "Identify the earlier event and the action in progress."
   },
   "n3_te_kara_denai": {
@@ -146,7 +146,7 @@
       }
     ],
     "category": "Time",
-    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_ru": "Жёсткое предварительное условие: пока не завершено А, шаг Б невозможен; во второй части всегда стоит отрицание.",
     "nuance_en": "Identify the earlier event and the action in progress."
   },
   "n3_aida_while": {
@@ -176,7 +176,7 @@
       }
     ],
     "category": "Time",
-    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_ru": "Сплошной интервал: действие во второй части длится всё время, пока открыт фон (в отличие от 間(あいだ)に — однократного события внутри отрезка).",
     "nuance_en": "Identify the earlier event and the action in progress."
   },
   "n3_made_ni_deadline": {
@@ -206,7 +206,7 @@
       }
     ],
     "category": "Time",
-    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_ru": "Дедлайн для однократного действия («успеть до 17:00»); не путать с まで, которое задаёт границу непрерывного процесса.",
     "nuance_en": "Identify the earlier event and the action in progress."
   },
   "n3_to_douji": {
@@ -236,7 +236,7 @@
       }
     ],
     "category": "Time",
-    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_ru": "Два события совпадают по времени или одно качество существует параллельно с другим («как только прозвенел звонок…», «одновременно и радостно, и грустно»).",
     "nuance_en": "Identify the earlier event and the action in progress."
   },
   "n3_ka_to_omottara": {
@@ -266,7 +266,7 @@
       }
     ],
     "category": "Time",
-    "nuance_ru": "Сопоставьте, что случилось раньше и что ещё продолжалось в этот момент.",
+    "nuance_ru": "Молниеносная смена ситуации («не успело А, как сразу Б»); описывает внешнее наблюдение со стороны, не волевое решение говорящего.",
     "nuance_en": "Identify the earlier event and the action in progress."
   },
   "n3_amari_ni": {
@@ -296,7 +296,7 @@
       }
     ],
     "category": "Cause",
-    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_ru": "Эмоциональное усиление чрезмерности; обычно ведёт к неожиданному или нежелательному следствию («настолько, что…»).",
     "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
   },
   "n3_sei_ka": {
@@ -326,7 +326,7 @@
       }
     ],
     "category": "Cause",
-    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_ru": "Мягкая догадка о причине неприятности («наверное, из-за усталости…»); か смягчает прямолинейное обвинение せいで.",
     "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
   },
   "n3_mono_dakara": {
@@ -356,7 +356,7 @@
       }
     ],
     "category": "Cause",
-    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_ru": "Мягкое личное оправдание неконтролируемой причиной («просто так вышло, что…»); в официальных письмах заменяется на ため.",
     "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
   },
   "n3_bakari_ni": {
@@ -386,7 +386,7 @@
       }
     ],
     "category": "Cause",
-    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_ru": "Единственная причина, о которой говорящий горько жалеет — «всего лишь из-за того, что…»; итог всегда негативный.",
     "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
   },
   "n3_kara_koso": {
@@ -416,7 +416,7 @@
       }
     ],
     "category": "Cause",
-    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_ru": "Выделяет единственную, самую вескую причину («именно потому что…»), часто для выражения благодарности или сильной мотивации.",
     "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
   },
   "n3_ni_yori_cause": {
@@ -446,7 +446,7 @@
       }
     ],
     "category": "Cause",
-    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_ru": "Книжно-официальное указание причины (объявления на станциях, новости, приказы); в быту вместо него используют で или ため.",
     "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
   },
   "n3_tame_da": {
@@ -476,7 +476,7 @@
       }
     ],
     "category": "Cause",
-    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_ru": "Выносит причину в конец предложения как главный фокус ответа на вопрос «почему так произошло?».",
     "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
   },
   "n3_kekka": {
@@ -506,7 +506,7 @@
       }
     ],
     "category": "Cause",
-    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_ru": "Нейтральный итог длительного исследования, опроса или серии действий (в отличие от あげく, результат может быть и положительным).",
     "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
   },
   "n3_ageku": {
@@ -536,7 +536,7 @@
       }
     ],
     "category": "Cause",
-    "nuance_ru": "Отметьте, выражает ли говорящий сожаление или только сообщает причину.",
+    "nuance_ru": "Финал долгого процесса — почти всегда разочарование, усталость или нежелательный итог; для радостных побед не используется.",
     "nuance_en": "Notice whether the speaker regrets the outcome or simply states a reason."
   },
   "n3_kurai_nara": {
@@ -566,7 +566,7 @@
       }
     ],
     "category": "Contrast",
-    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_ru": "Резкий эмоциональный выбор меньшего из двух зол («уж лучше Б, чем терпеть А»); во второй части часто звучит преувеличение.",
     "nuance_en": "Identify the two alternatives and the emphasis."
   },
   "n3_nanka": {
@@ -596,7 +596,7 @@
       }
     ],
     "category": "Contrast",
-    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_ru": "Разговорное принижение значимости, скромность о себе («такой как я») или лёгкое пренебрежение к теме.",
     "nuance_en": "Identify the two alternatives and the emphasis."
   },
   "n3_koso": {
@@ -626,7 +626,7 @@
       }
     ],
     "category": "Contrast",
-    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_ru": "Сильное смысловое выделение («именно сейчас / именно ты»); вытесняет частицы は и が, часто стоит в клише こちらこそ.",
     "nuance_en": "Identify the two alternatives and the emphasis."
   },
   "n3_bakari_ka": {
@@ -656,7 +656,7 @@
       }
     ],
     "category": "Contrast",
-    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_ru": "Эскалация фактов: не только А (уже заметно), но ещё и более сильное Б; часто парно с 〜も или 〜まで.",
     "nuance_en": "Identify the two alternatives and the emphasis."
   },
   "n3_mo_ba_mo": {
@@ -686,7 +686,7 @@
       }
     ],
     "category": "Contrast",
-    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_ru": "Параллельно нанизывает два качества одного знака (оба плюса или оба минуса), подчёркивая полноту картины.",
     "nuance_en": "Identify the two alternatives and the emphasis."
   },
   "n3_hanmen": {
@@ -716,7 +716,7 @@
       }
     ],
     "category": "Contrast",
-    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_ru": "Две противоположные стороны одного и того же объекта (плюс и минус в одном явлении), а не сравнение двух разных предметов.",
     "nuance_en": "Identify the two alternatives and the emphasis."
   },
   "n3_wa_mochiron": {
@@ -746,7 +746,7 @@
       }
     ],
     "category": "Contrast",
-    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_ru": "Первый пункт подаётся как само собой разумеющийся, чтобы сделать акцент на втором, более широком факте.",
     "nuance_en": "Identify the two alternatives and the emphasis."
   },
   "n3_to_iu_yori": {
@@ -776,7 +776,7 @@
       }
     ],
     "category": "Contrast",
-    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_ru": "Уточнение формулировки: А не совсем неверно, но Б передаёт суть гораздо точнее («скорее Б, чем А»).",
     "nuance_en": "Identify the two alternatives and the emphasis."
   },
   "n3_ni_kawatte": {
@@ -806,7 +806,7 @@
       }
     ],
     "category": "Contrast",
-    "nuance_ru": "Найдите две части сравнения и решите, какую говорящий выделяет.",
+    "nuance_ru": "Замена старого средства или представителя новым («вместо писем пришли мессенджеры», «от лица директора»).",
     "nuance_en": "Identify the two alternatives and the emphasis."
   },
   "n3_te_hajimete": {
@@ -836,7 +836,7 @@
       }
     ],
     "category": "Aspect",
-    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_ru": "Поворотный опыт: только пройдя через А, говорящий впервые осознал или прочувствовал Б.",
     "nuance_en": "Distinguish process, result and continuing state."
   },
   "n3_ta_mama": {
@@ -866,7 +866,7 @@
       }
     ],
     "category": "Aspect",
-    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_ru": "Противоестественно или заметно сохранившееся состояние («уснул в очках», «ушёл, оставив свет включённым»).",
     "nuance_en": "Distinguish process, result and continuing state."
   },
   "n3_tsuideni": {
@@ -896,7 +896,7 @@
       }
     ],
     "category": "Aspect",
-    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_ru": "Попутное второстепенное дело («заодно, пока иду в банк, куплю хлеб»); главное действие стоит до ついでに.",
     "nuance_en": "Distinguish process, result and continuing state."
   },
   "n3_te_kuru_change": {
@@ -926,7 +926,7 @@
       }
     ],
     "category": "Aspect",
-    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_ru": "Вектор развития направлен к настоящему моменту («начало теплеть», «стало понятно»); в отличие от 〜ていく (уход в будущее).",
     "nuance_en": "Distinguish process, result and continuing state."
   },
   "n3_ta_tokoro": {
@@ -956,7 +956,7 @@
       }
     ],
     "category": "Aspect",
-    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_ru": "Пробное действие немедленно принесло обнаружение или ответ («позвонил узнать — оказалось, что…»); вторая часть в прошедшем времени.",
     "nuance_en": "Distinguish process, result and continuing state."
   },
   "n3_te_bakari": {
@@ -986,7 +986,7 @@
       }
     ],
     "category": "Aspect",
-    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_ru": "Критическая оценка однообразия («только и делает, что играет»); подчёркивает, что нужные дела при этом заброшены.",
     "nuance_en": "Distinguish process, result and continuing state."
   },
   "n3_tochuu": {
@@ -1016,7 +1016,7 @@
       }
     ],
     "category": "Aspect",
-    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_ru": "Точка на пути или в середине процесса («по дороге на работу», «на полпути чтения»), где происходит перерыв или неожиданность.",
     "nuance_en": "Distinguish process, result and continuing state."
   },
   "n3_uchi_ni_change": {
@@ -1046,7 +1046,7 @@
       }
     ],
     "category": "Aspect",
-    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_ru": "Плавное, незаметное изменение, которое происходит само собой в ходе длительного или повторяющегося действия А.",
     "nuance_en": "Distinguish process, result and continuing state."
   },
   "n3_kiru_finish": {
@@ -1076,7 +1076,7 @@
       }
     ],
     "category": "Aspect",
-    "nuance_ru": "Проверьте, о процессе, результате или оставшемся состоянии идёт речь.",
+    "nuance_ru": "Указывает, что действие дошло до естественного конца (прочитал книгу, поел); без оттенка преодоления огромного труда, который есть у 〜切る.",
     "nuance_en": "Distinguish process, result and continuing state."
   },
   "n3_te_tamaranai": {
@@ -1106,7 +1106,7 @@
       }
     ],
     "category": "Feeling",
-    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_ru": "Максимальная степень телесного или эмоционального ощущения («невыносимо жарко / безумно рад»); о чужих чувствах требует 〜ようだ.",
     "nuance_en": "Identify the person experiencing the feeling and its intensity."
   },
   "n3_te_shikata": {
@@ -1136,7 +1136,7 @@
       }
     ],
     "category": "Feeling",
-    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_ru": "Непреодолимое чувство или физическое ощущение («ужасно хочется спать / скучно до невозможности»), возникающее само по себе.",
     "nuance_en": "Identify the person experiencing the feeling and its intensity."
   },
   "n3_te_naranai": {
@@ -1166,7 +1166,7 @@
       }
     ],
     "category": "Feeling",
-    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_ru": "Сдержанно-книжный вариант «не могу не чувствовать»: описывает нахлынувшее волнение, благодарность или тревогу.",
     "nuance_en": "Identify the person experiencing the feeling and its intensity."
   },
   "n3_nai_de_irarenai": {
@@ -1196,7 +1196,7 @@
       }
     ],
     "category": "Feeling",
-    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_ru": "Спонтанный порыв — эмоция или рефлекс берут верх, так что удержаться невозможно (смех, слёзы, тревога).",
     "nuance_en": "Identify the person experiencing the feeling and its intensity."
   },
   "n3_zuni_irarenai": {
@@ -1226,7 +1226,7 @@
       }
     ],
     "category": "Feeling",
-    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_ru": "Книжный синоним ないではいられない: сильное внутреннее чувство или совесть не дают остаться в стороне (с する -> せずにはいられない).",
     "nuance_en": "Identify the person experiencing the feeling and its intensity."
   },
   "n3_tagaru": {
@@ -1256,7 +1256,7 @@
       }
     ],
     "category": "Feeling",
-    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_ru": "Переводит внутреннее желание たい в наблюдаемое поведение третьего лица («он явно хочет…»); о себе в настоящем времени не говорят.",
     "nuance_en": "Identify the person experiencing the feeling and its intensity."
   },
   "n3_te_moraitai_polite": {
@@ -1286,7 +1286,7 @@
       }
     ],
     "category": "Feeling",
-    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_ru": "Вежливое выражение пожелания к действиям партнёра или слушателей («хотелось бы попросить вас…»); мягче прямого повеления.",
     "nuance_en": "Identify the person experiencing the feeling and its intensity."
   },
   "n3_to_ii_na": {
@@ -1316,7 +1316,7 @@
       }
     ],
     "category": "Feeling",
-    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_ru": "Тихая личная мечта вслух («вот бы поехать в Японию»); частица な превращает пожелание в монолог без давления на собеседника.",
     "nuance_en": "Identify the person experiencing the feeling and its intensity."
   },
   "n3_ba_ii_noni": {
@@ -1346,7 +1346,7 @@
       }
     ],
     "category": "Feeling",
-    "nuance_ru": "Обратите внимание, чьё чувство описано и насколько оно сильно.",
+    "nuance_ru": "Упрёк или сожаление о реальности, которая не совпадает с желанием («вот бы… / лучше бы ты…»); для вежливого совета начальнику не подходит.",
     "nuance_en": "Identify the person experiencing the feeling and its intensity."
   },
   "n3_ni_yotte_varies": {
@@ -1376,7 +1376,7 @@
       }
     ],
     "category": "Perspective",
-    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_ru": "Подчёркивает вариативность: результат меняется от случая к случаю в зависимости от человека, региона или сезона.",
     "nuance_en": "Check whether a noun or a clause follows."
   },
   "n3_ni_kanren": {
@@ -1406,7 +1406,7 @@
       }
     ],
     "category": "Perspective",
-    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_ru": "Деловая связка для перехода к смежному вопросу («в связи с предыдущей темой / отчётом…»).",
     "nuance_en": "Check whether a noun or a clause follows."
   },
   "n3_ni_tsuite_no": {
@@ -1436,7 +1436,7 @@
       }
     ],
     "category": "Perspective",
-    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_ru": "Определительная форма について перед существительным («вопрос о… / книга о…»); без の ставить прямо перед существительным нельзя.",
     "nuance_en": "Check whether a noun or a clause follows."
   },
   "n3_ni_taisuru": {
@@ -1466,7 +1466,7 @@
       }
     ],
     "category": "Perspective",
-    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_ru": "Определительная форма に対して перед существительным: задаёт объект отношения, критики, уважения или ответной меры.",
     "nuance_en": "Check whether a noun or a clause follows."
   },
   "n3_kara_miru": {
@@ -1496,7 +1496,7 @@
       }
     ],
     "category": "Perspective",
-    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_ru": "Субъективный вывод с позиции конкретного наблюдателя или по внешним признакам («с точки зрения иностранца / судя по результатам…»).",
     "nuance_en": "Check whether a noun or a clause follows."
   },
   "n3_kara_iu": {
@@ -1526,7 +1526,7 @@
       }
     ],
     "category": "Perspective",
-    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_ru": "Оценка строится строго от названного критерия («если судить по цене / уровню / опыту…»); часто в аналитике и советах.",
     "nuance_en": "Check whether a noun or a clause follows."
   },
   "n3_to_shite_no": {
@@ -1556,7 +1556,7 @@
       }
     ],
     "category": "Perspective",
-    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_ru": "Определительная форма として перед существительным: задаёт статус или роль («ответственность как врача», «опыт как туриста»).",
     "nuance_en": "Check whether a noun or a clause follows."
   },
   "n3_wo_tsuujite_time": {
@@ -1586,7 +1586,7 @@
       }
     ],
     "category": "Perspective",
-    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_ru": "Охватывает весь временной отрезок целиком без сезонных перерывов («круглый год», «на протяжении всей жизни»).",
     "nuance_en": "Check whether a noun or a clause follows."
   },
   "n3_ni_kakete": {
@@ -1616,7 +1616,7 @@
       }
     ],
     "category": "Perspective",
-    "nuance_ru": "Посмотрите, идёт ли после конструкции существительное или законченное предложение.",
+    "nuance_ru": "Размытые, неточные рамки отрезка (прогноз погоды, сезоны, географическая полоса — «с вечера до ночи»).",
     "nuance_en": "Check whether a noun or a clause follows."
   },
   "n3_to_iu_koto": {
@@ -1646,7 +1646,7 @@
       }
     ],
     "category": "Reporting",
-    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_ru": "Превращает целую фразу в именную группу, чтобы сделать её подлежащим или объектом глаголов «знать / понять / означает».",
     "nuance_en": "Separate the reported words from the speaker’s comment."
   },
   "n3_to_iu_koto_da": {
@@ -1676,7 +1676,7 @@
       }
     ],
     "category": "Reporting",
-    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_ru": "Имеет два оттенка: передача чужого сообщения («говорят, что…») и подведение итога сказанному («значит, получается…»).",
     "nuance_en": "Separate the reported words from the speaker’s comment."
   },
   "n3_to_iu_no_wa": {
@@ -1706,7 +1706,7 @@
       }
     ],
     "category": "Reporting",
-    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_ru": "Ставит термин или слово в позицию темы, чтобы дать ему определение или разъяснение («то, что называют X, — это…»).",
     "nuance_en": "Separate the reported words from the speaker’s comment."
   },
   "n3_to_iu_to": {
@@ -1736,7 +1736,7 @@
       }
     ],
     "category": "Reporting",
-    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_ru": "Подхватывает упомянутое слово первой яркой ассоциацией («раз уж речь о Киото — сразу вспоминаются храмы»).",
     "nuance_en": "Separate the reported words from the speaker’s comment."
   },
   "n3_tte_iu": {
@@ -1766,7 +1766,7 @@
       }
     ],
     "category": "Reporting",
-    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_ru": "Живое разговорное сокращение от という для ввода незнакомого названия, имени или пересказа.",
     "nuance_en": "Separate the reported words from the speaker’s comment."
   },
   "n3_to_sareru": {
@@ -1796,7 +1796,7 @@
       }
     ],
     "category": "Reporting",
-    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_ru": "Обезличенная научная или энциклопедическая ссылка («считается, что… / принято полагать…»), когда конкретный источник не называется.",
     "nuance_en": "Separate the reported words from the speaker’s comment."
   },
   "n3_to_ittemo_ii": {
@@ -1826,7 +1826,7 @@
       }
     ],
     "category": "Reporting",
-    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_ru": "Взвешенная авторская оценка («можно смело сказать, что это…»); смягчает категоричность утверждения.",
     "nuance_en": "Separate the reported words from the speaker’s comment."
   },
   "n3_to_no_koto": {
@@ -1856,7 +1856,7 @@
       }
     ],
     "category": "Reporting",
-    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_ru": "Сжатая деловая передача чужих слов (в почте, секретарских записках, новостях); строже разговорного 〜って.",
     "nuance_en": "Separate the reported words from the speaker’s comment."
   },
   "n3_you_ni_tanomu": {
@@ -1886,7 +1886,7 @@
       }
     ],
     "category": "Reporting",
-    "nuance_ru": "Отделите слова источника от комментария говорящего.",
+    "nuance_ru": "Косвенная передача чужой просьбы или распоряжения: глагол перед ように всегда в словарной форме или форме ない.",
     "nuance_en": "Separate the reported words from the speaker’s comment."
   },
   "n3_to_wa_kagiranai": {
@@ -1916,7 +1916,7 @@
       }
     ],
     "category": "Judgement",
-    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_ru": "Опровержение стереотипа («совсем не обязательно, что дорогое — всегда качественное»); часто с 必ずしも.",
     "nuance_en": "Compare the degree of certainty with きっと."
   },
   "n3_kamoshirenai_ga": {
@@ -1946,7 +1946,7 @@
       }
     ],
     "category": "Judgement",
-    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_ru": "Дипломатичная уступка: говорящий сначала признаёт чужой аргумент или риск, а после が вводит свою главную мысль.",
     "nuance_en": "Compare the degree of certainty with きっと."
   },
   "n3_osore": {
@@ -1976,7 +1976,7 @@
       }
     ],
     "category": "Judgement",
-    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_ru": "Официальное предупреждение о риске (прогноз тайфуна, медсправка, новости); к бытовым мелочам применяется редко.",
     "nuance_en": "Compare the degree of certainty with きっと."
   },
   "n3_kanousei": {
@@ -2006,7 +2006,7 @@
       }
     ],
     "category": "Judgement",
-    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_ru": "Объективная, отстранённая оценка вероятности (как в новостях и отчётах), без личного «мне кажется».",
     "nuance_en": "Compare the degree of certainty with きっと."
   },
   "n3_ni_kimatte": {
@@ -2036,7 +2036,7 @@
       }
     ],
     "category": "Judgement",
-    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_ru": "Разговорная категоричность на основе житейской логики говорящего («конечно же / сто процентов»), без опоры на формальные доказательства.",
     "nuance_en": "Compare the degree of certainty with きっと."
   },
   "n3_rashii_style": {
@@ -2066,7 +2066,7 @@
       }
     ],
     "category": "Judgement",
-    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_ru": "Не догадка, а эталонное соответствие образу («по-настоящему осенний день», «в его духе»); допускает конструкцию XらしいX.",
     "nuance_en": "Compare the degree of certainty with きっと."
   },
   "n3_mitai": {
@@ -2096,7 +2096,7 @@
       }
     ],
     "category": "Judgement",
-    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_ru": "Разговорный эквивалент ようだ: присоединяется к существительным и на-прилагательным напрямую без の/な.",
     "nuance_en": "Compare the degree of certainty with きっと."
   },
   "n3_wake_niwa_inai": {
@@ -2126,7 +2126,7 @@
       }
     ],
     "category": "Judgement",
-    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_ru": "Социальный долг, обещание или здравый смысл не позволяют поступить иначе («не могу не пойти / нельзя просто бросить»).",
     "nuance_en": "Compare the degree of certainty with きっと."
   },
   "n3_nai_koto_wa_nai": {
@@ -2156,7 +2156,7 @@
       }
     ],
     "category": "Judgement",
-    "nuance_ru": "Сравните степень уверенности с категоричным きっと.",
+    "nuance_ru": "Двойное отрицание для уклончивого согласия («не то чтобы нельзя, но…»); почти всегда подразумевает скрытое «но».",
     "nuance_en": "Compare the degree of certainty with きっと."
   },
   "n3_kke": {
@@ -2186,7 +2186,7 @@
       }
     ],
     "category": "Conversation",
-    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_ru": "Чисто разговорное припоминание: говорящий знал факт раньше, но подзабыл и переспрашивает себя или близкого собеседника.",
     "nuance_en": "Consider the listener and keep a consistent register."
   },
   "n3_no_kana": {
@@ -2216,7 +2216,7 @@
       }
     ],
     "category": "Conversation",
-    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_ru": "Мягкий вопрос вслух без давления на собеседника («интересно, пойдёт ли дождь?»); чаще звучит в непринуждённой речи.",
     "nuance_en": "Consider the listener and keep a consistent register."
   },
   "n3_kotoni_natteiru": {
@@ -2246,7 +2246,7 @@
       }
     ],
     "category": "Conversation",
-    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_ru": "Фиксирует уже утверждённое правило, расписание или коллективное решение (в отличие от ことにしている — личной привычки).",
     "nuance_en": "Consider the listener and keep a consistent register."
   },
   "n3_te_goran": {
@@ -2276,7 +2276,7 @@
       }
     ],
     "category": "Conversation",
-    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_ru": "Тёплое побуждение попробовать («ну-ка посмотри / попробуй»); допустимо только к детям, младшим или очень близким.",
     "nuance_en": "Consider the listener and keep a consistent register."
   },
   "n3_saserareru_short": {
@@ -2306,7 +2306,7 @@
       }
     ],
     "category": "Conversation",
-    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_ru": "У глаголов 1-й группы (кроме оканчивающихся на す) форма せられる в живой речи сокращается до される: 待つ→待たされる, 読む→読まされる.",
     "nuance_en": "Consider the listener and keep a consistent register."
   },
   "n3_te_hoshikunai": {
@@ -2336,7 +2336,7 @@
       }
     ],
     "category": "Conversation",
-    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_ru": "Прямое нежелание по поводу действий другого человека («не хочу, чтобы ты рисковал»); звучит откровенно, мягче с あまり.",
     "nuance_en": "Consider the listener and keep a consistent register."
   },
   "n3_nakute_sumimasu": {
@@ -2366,7 +2366,7 @@
       }
     ],
     "category": "Conversation",
-    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_ru": "Облегчение от того, что неприятного или затратного действия удалось избежать («обошлось без операции / штрафа»).",
     "nuance_en": "Consider the listener and keep a consistent register."
   },
   "n3_temo_kamawanai": {
@@ -2396,7 +2396,7 @@
       }
     ],
     "category": "Conversation",
-    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_ru": "Спокойное разрешение («можешь… я не против»); уместно от равного или старшего, к начальству звучит снисходительно.",
     "nuance_en": "Consider the listener and keep a consistent register."
   },
   "n3_te_itadakemasuka": {
@@ -2426,7 +2426,7 @@
       }
     ],
     "category": "Conversation",
-    "nuance_ru": "Учитывайте, кому адресована реплика, и сохраняйте единый уровень вежливости.",
+    "nuance_ru": "Деловая вежливая просьба к старшим, клиентам или незнакомцам — заметно уважительнее, чем 〜てもらえますか.",
     "nuance_en": "Consider the listener and keep a consistent register."
   }
 }

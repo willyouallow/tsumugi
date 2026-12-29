@@ -157,23 +157,30 @@ class ModelCatalogManager @Inject constructor(
 
     /** Downloads and cleans a Public Domain Aozora Bunko Shift-JIS HTML classic into clean UTF-8 text (capped at 8 MB). */
     suspend fun fetchAozoraBook(entry: AozoraCatalogEntry): Result<String> = withContext(Dispatchers.IO) {
-        runCatching {
-            _progress.value = DownloadProgress(active = true, label = entry.titleJp, progress = 0.2f)
-            val req = Request.Builder().url(entry.url).header("User-Agent", "Tsumugi/6.3").build()
-            val bytes = client.newCall(req).execute().use { resp ->
-                if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                val body = resp.body
-                val contentLen = body.contentLength()
-                if (contentLen > MAX_AOZORA_BYTES) error("Файл Aozora превышает лимит 8 МБ")
-                readStreamBounded(body.byteStream(), MAX_AOZORA_BYTES, "Файл Aozora превышает лимит 8 МБ")
+        if (!downloadMutex.tryLock()) {
+            return@withContext Result.failure(IllegalStateException("Загрузка уже выполняется"))
+        }
+        try {
+            runCatching {
+                _progress.value = DownloadProgress(active = true, label = entry.titleJp, progress = 0.2f)
+                val req = Request.Builder().url(entry.url).header("User-Agent", "Tsumugi/6.4").build()
+                val bytes = client.newCall(req).execute().use { resp ->
+                    if (!resp.isSuccessful) error("HTTP ${resp.code}")
+                    val body = resp.body
+                    val contentLen = body.contentLength()
+                    if (contentLen > MAX_AOZORA_BYTES) error("Файл Aozora превышает лимит 8 МБ")
+                    readStreamBounded(body.byteStream(), MAX_AOZORA_BYTES, "Файл Aozora превышает лимит 8 МБ")
+                }
+                val html = String(bytes, Charset.forName("Shift_JIS"))
+                val clean = cleanAozoraHtml(html)
+                _progress.value = DownloadProgress(active = false, progress = 1f)
+                if (clean.length < 100) error("Пустой текст Aozora")
+                clean
+            }.onFailure { err ->
+                _progress.value = DownloadProgress(active = false, error = err.message)
             }
-            val html = String(bytes, Charset.forName("Shift_JIS"))
-            val clean = cleanAozoraHtml(html)
-            _progress.value = DownloadProgress(active = false, progress = 1f)
-            if (clean.length < 100) error("Пустой текст Aozora")
-            clean
-        }.onFailure { err ->
-            _progress.value = DownloadProgress(active = false, error = err.message)
+        } finally {
+            downloadMutex.unlock()
         }
     }
 

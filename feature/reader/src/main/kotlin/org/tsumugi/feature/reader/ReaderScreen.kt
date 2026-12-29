@@ -1218,7 +1218,7 @@ fun ReaderScreen(
                             if (popup.sentenceXRay != null) {
                                 if (isRu) "Скрыть офлайн-разбор (X-Ray)" else "Hide Offline Sentence X-Ray"
                             } else {
-                                if (isRu) "🔬 Офлайн-разбор фразы (частицы и формы)" else "🔬 Offline Sentence X-Ray"
+                                if (isRu) "Офлайн-разбор фразы (частицы и формы)" else "Offline Sentence X-Ray"
                             }
                         )
                     }

@@ -217,7 +217,15 @@ data class UserPreferences(
     val courseDailyKanji: Int = 3,
     val courseDailyGrammar: Int = 2,
     val pitchColorEnabled: Boolean = false,
-)
+) {
+    override fun toString(): String =
+        "UserPreferences(themeMode=$themeMode, readerOrientation=$readerOrientation, furiganaMode=$furiganaMode, " +
+            "readerFontSizeSp=$readerFontSizeSp, highlightIPlusOne=$highlightIPlusOne, aiEnabled=$aiEnabled, " +
+            "aiEndpointUrl=$aiEndpointUrl, aiApiKey=${if (aiApiKey.isBlank()) "" else "***"}, aiModelName=$aiModelName, " +
+            "webDavUrl=$webDavUrl, webDavUser=$webDavUser, webDavPass=${if (webDavPass.isBlank()) "" else "***"}, " +
+            "dailyNewCardLimit=$dailyNewCardLimit, dailyReviewCap=$dailyReviewCap, studyGoal=$studyGoal, " +
+            "dailyMinutesBudget=$dailyMinutesBudget, desiredRetention=$desiredRetention)"
+}
 
 @Singleton
 class UserPreferencesRepository @Inject constructor(
@@ -368,12 +376,12 @@ class UserPreferencesRepository @Inject constructor(
         }
     }
 
-    /** Configures study goal and daily time budget (10/20/40 min), auto-tuning Course Drip & FSRS caps. */
+    /** Configures study goal and daily time budget (10/20/40 min), auto-tuning Course Drip & SRS caps. */
     suspend fun setStudyProfile(goal: String, dailyMinutes: Int) {
         val (words, kanji, grammar, newLim, revCap) = when {
-            dailyMinutes <= 12 -> PacePreset(5, 2, 1, 10, 60)
-            dailyMinutes >= 35 -> PacePreset(15, 5, 3, 30, 160)
-            else -> PacePreset(10, 3, 2, 20, 100)
+            dailyMinutes <= 12 -> PacePreset(5, 2, 1, 8, 50)
+            dailyMinutes >= 35 -> PacePreset(15, 5, 3, 20, 140)
+            else -> PacePreset(10, 3, 2, 12, 90)
         }
         context.tsumugiPrefs.edit {
             it[Keys.STUDY_GOAL] = goal

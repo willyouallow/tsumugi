@@ -41,6 +41,13 @@ def verify_db(db, test_fixture=False):
             "Incomplete dictionary")
     stroke_total = query("SELECT COUNT(*) FROM kanji_strokes").fetchone()[0]
     require(stroke_total >= 6000, f"Incomplete KanjiVG stroke vectors ({stroke_total} < 6000)")
+    query("INSERT INTO lexemes_fts(lexemes_fts) VALUES('integrity-check')")
+    for probe in ('"эндоскоп"', '"патрульная"', '"пестициды"'):
+        hits = query("SELECT COUNT(*) FROM lexemes_fts WHERE lexemes_fts MATCH ?", (probe,)).fetchone()[0]
+        require(hits >= 1, f"FTS5 index out of sync: 0 hits for {probe}")
+    fts_sm = query("SELECT COUNT(*) FROM lexemes_fts WHERE lexemes_fts MATCH '\"см\"'").fetchone()[0]
+    raw_sm = query("SELECT COUNT(*) FROM lexemes WHERE gloss_ru LIKE '%см.%'").fetchone()[0]
+    require(abs(fts_sm - raw_sm) <= 150, f"FTS5 index drifted from lexemes (fts_sm={fts_sm}, raw_sm={raw_sm})")
     n3 = set()
     for key, level, raw in query("SELECT id,jlpt,examples_json FROM grammar_points"):
         examples = json.loads(raw)

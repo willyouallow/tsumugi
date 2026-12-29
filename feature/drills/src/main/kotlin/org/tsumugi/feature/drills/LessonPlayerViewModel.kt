@@ -127,6 +127,8 @@ data class LessonPlayerUiState(
     val activeDialogueLineIndex: Int = -1,
     val dialogueTokensByLine: Map<Int, List<DialogueTokenChip>> = emptyMap(),
     val exampleTokensByKey: Map<String, List<DialogueTokenChip>> = emptyMap(),
+    val theoryBodyAnnotated: Map<Int, String> = emptyMap(),
+    val theoryFormulaAnnotated: Map<Int, String> = emptyMap(),
     val inspectedWord: InspectedDialogueWord? = null,
     val inspectedKanji: InspectedLessonKanji? = null,
     val sentenceXRay: org.tsumugi.core.nlp.SentenceXRayResult? = null,
@@ -338,11 +340,22 @@ class LessonPlayerViewModel @Inject constructor(
             val kanaGatePassed = prefs.kanaGateSkipped || KanaCurriculum.isGatePassed(completedMap.keys)
             val showPhonetics = if (active.stage == "KANA") true else prefs.romajiMode.shouldShow(kanaGatePassed)
 
+            val knownKanjiSet = buildSet {
+                kanjiReadMap.forEach { (k, st) ->
+                    if (st == KnowledgeStatus.KNOWN || st == KnowledgeStatus.SUSPENDED) add(k)
+                }
+                kanjiWriteMap.forEach { (k, st) ->
+                    if (st == KnowledgeStatus.KNOWN || st == KnowledgeStatus.SUSPENDED) add(k)
+                }
+            }
+
             data class LoadedLessonTokens(
                 val vocab: List<Lexeme>,
                 val kanji: List<KanjiEntry>,
                 val dialogueTokens: Map<Int, List<DialogueTokenChip>>,
                 val exampleTokens: Map<String, List<DialogueTokenChip>>,
+                val theoryBodyAnnotated: Map<Int, String>,
+                val theoryFormulaAnnotated: Map<Int, String>,
             )
 
             val loaded = withContext(Dispatchers.IO) {
@@ -375,6 +388,36 @@ class LessonPlayerViewModel @Inject constructor(
                     }
                 }
 
+                val jpRunRegex = Regex("[\u4E00-\u9FFF\u3400-\u4DBF\u3040-\u309F\u30A0-\u30FF々ヶ]+")
+                fun annotateInlineKanji(raw: String): String {
+                    if (!KanaUtils.containsKanji(raw)) return raw
+                    val sb = StringBuilder(raw.length + 32)
+                    var lastEnd = 0
+                    for (match in jpRunRegex.findAll(raw)) {
+                        val run = match.value
+                        sb.append(raw, lastEnd, match.range.first)
+                        val afterIdx = match.range.last + 1
+                        val alreadyAnnotated = afterIdx < raw.length && (raw[afterIdx] == '(' || raw[afterIdx] == '（')
+                        if (!KanaUtils.containsKanji(run) || alreadyAnnotated) {
+                            sb.append(run)
+                        } else {
+                            val chips = tokenizeToChips(run)
+                            for (chip in chips) {
+                                val hasUnknown = KanaUtils.containsKanji(chip.surface) &&
+                                    KanaUtils.extractUniqueKanji(chip.surface).any { it !in knownKanjiSet }
+                                if (hasUnknown && chip.reading.isNotBlank() && chip.reading != chip.surface) {
+                                    sb.append(chip.surface).append('（').append(chip.reading).append('）')
+                                } else {
+                                    sb.append(chip.surface)
+                                }
+                            }
+                        }
+                        lastEnd = afterIdx
+                    }
+                    sb.append(raw, lastEnd, raw.length)
+                    return sb.toString()
+                }
+
                 val tokenizedDialogue = if (active.dialogue.isNotEmpty()) {
                     active.dialogue.mapIndexed { idx, line -> idx to tokenizeToChips(line.jp) }.toMap()
                 } else emptyMap()
@@ -388,8 +431,22 @@ class LessonPlayerViewModel @Inject constructor(
                         }
                     }
                 }
+                val bodyAnnotated = buildMap {
+                    active.theorySlides.forEachIndexed { sIdx, slide ->
+                        if (KanaUtils.containsKanji(slide.bodyRu)) {
+                            put(sIdx + 1, annotateInlineKanji(slide.bodyRu))
+                        }
+                    }
+                }
+                val formulaAnnotated = buildMap {
+                    active.theorySlides.forEachIndexed { sIdx, slide ->
+                        if (KanaUtils.containsKanji(slide.formulaBox)) {
+                            put(sIdx + 1, annotateInlineKanji(slide.formulaBox))
+                        }
+                    }
+                }
 
-                LoadedLessonTokens(lexemes, kanjiList, tokenizedDialogue, tokenizedExamples)
+                LoadedLessonTokens(lexemes, kanjiList, tokenizedDialogue, tokenizedExamples, bodyAnnotated, formulaAnnotated)
             }
 
             val steps = buildSteps(active, builtExercises)
@@ -398,14 +455,6 @@ class LessonPlayerViewModel @Inject constructor(
             val knownKeys = lexStatusMap.filterValues {
                 it == KnowledgeStatus.KNOWN || it == KnowledgeStatus.SUSPENDED
             }.keys
-            val knownKanjiSet = buildSet {
-                kanjiReadMap.forEach { (k, st) ->
-                    if (st == KnowledgeStatus.KNOWN || st == KnowledgeStatus.SUSPENDED) add(k)
-                }
-                kanjiWriteMap.forEach { (k, st) ->
-                    if (st == KnowledgeStatus.KNOWN || st == KnowledgeStatus.SUSPENDED) add(k)
-                }
-            }
 
             _uiState.value = LessonPlayerUiState(
                 isLoading = false,
@@ -417,6 +466,8 @@ class LessonPlayerViewModel @Inject constructor(
                 showUnknownKanjiRuby = true,
                 dialogueTokensByLine = loaded.dialogueTokens,
                 exampleTokensByKey = loaded.exampleTokens,
+                theoryBodyAnnotated = loaded.theoryBodyAnnotated,
+                theoryFormulaAnnotated = loaded.theoryFormulaAnnotated,
                 resolvedVocab = loaded.vocab,
                 resolvedKanji = loaded.kanji,
                 resolvedGrammar = linkedGrammar,

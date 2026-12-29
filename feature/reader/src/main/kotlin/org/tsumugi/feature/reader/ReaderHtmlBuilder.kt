@@ -304,12 +304,16 @@ object ReaderHtmlBuilder {
                 line-height: 2.15;
                 letter-spacing: 0.04em;
                 word-break: normal;
-                overflow-wrap: anywhere;
+                overflow-wrap: break-word;
+                line-break: strict;
               }
               body.none-ruby, body.fluency-mode {
                 line-height: 1.85;
               }
               $layoutCss
+              ruby {
+                white-space: nowrap;
+              }
               ruby rt {
                 font-size: 0.46em;
                 color: $muted;
@@ -330,6 +334,9 @@ object ReaderHtmlBuilder {
               body.fluency-mode {
                 -webkit-user-select: none;
                 user-select: none;
+              }
+              .tok, .fn {
+                white-space: nowrap;
               }
               .tok {
                 cursor: pointer;
@@ -403,10 +410,20 @@ object ReaderHtmlBuilder {
 
                 val sentClass = if (isIPlusOne) " class=\"sent-i1\"" else ""
                 sb.append("<span$sentClass data-sentence=\"${escapeAttr(sentenceText)}\">")
-                for (tok in sent) {
+                val closingPunct = "。、．，！？!?,.:;）」』】〉》〕］）…・ー〜"
+                val openingPunct = "「『（【《〈〔［("
+                for (tokIdx in sent.indices) {
+                    val tok = sent[tokIdx]
+                    val nextTok = sent.getOrNull(tokIdx + 1)
+                    val nextSurface = nextTok?.surface.orEmpty()
+                    val endsWithOpening = tok.surface.isNotEmpty() && tok.surface.last() in openingPunct
+                    val nextIsClosing = nextSurface.isNotEmpty() && nextSurface[0] in closingPunct
+                    val nextIsBoundSuffix = nextTok != null && !nextTok.isContentWord && nextSurface.length <= 4 && !nextSurface.startsWith("「") && !nextSurface.startsWith("『") && !nextSurface.startsWith("（")
+                    val canBreakAfter = nextTok != null && !endsWithOpening && !nextIsClosing && !nextIsBoundSuffix
                     val escapedSurface = escapeHtml(tok.surface)
                     if (!tok.isContentWord) {
-                        sb.append("<span data-offset=\"${tok.startIndex}\">$escapedSurface</span>")
+                        sb.append("<span class=\"fn\" data-offset=\"${tok.startIndex}\">$escapedSurface</span>")
+                        if (canBreakAfter) sb.append("<wbr>")
                         continue
                     }
 
@@ -453,6 +470,7 @@ object ReaderHtmlBuilder {
                         }
                     }
                     sb.append("</span>")
+                    if (canBreakAfter) sb.append("<wbr>")
                 }
                 sb.append("</span>")
             }

@@ -189,9 +189,9 @@ private fun InitSplashScreen(
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
                     text = if (isRu) {
-                        "Распаковка офлайн-базы (255k JMdict · 13k кандзи · KanjiVG)..."
+                        "Распаковка офлайн-базы (255k слов · 13k кандзи · прописи)..."
                     } else {
-                        "Preparing offline database (255k JMdict · 13k kanji · KanjiVG)..."
+                        "Preparing offline database (255k words · 13k kanji · strokes)..."
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

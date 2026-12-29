@@ -474,7 +474,7 @@ internal fun LessonSummaryContent(
         ) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Конвейер курса (FSRS-5 без перегрузки)",
+                    text = "Конвейер курса (повторения без перегрузки)",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                 )
@@ -482,7 +482,7 @@ internal fun LessonSummaryContent(
                 Text(
                     text = when {
                         unlocked == null -> "Открываем пакет урока в очередь курса..."
-                        unlocked > 0 -> "В очередь курса добавлено $unlocked новых элементов (слова, кандзи и грамматика). Они будут вводиться в FSRS-5 порциями по дневному лимиту."
+                        unlocked > 0 -> "В очередь курса добавлено $unlocked новых элементов (слова, кандзи и грамматика). Они будут вводиться в повторения порциями по дневному лимиту."
                         else -> "Пакет этого урока уже открыт в очереди курса или отмечен как изученный."
                     },
                     style = MaterialTheme.typography.bodySmall,
@@ -501,7 +501,7 @@ internal fun LessonSummaryContent(
                     ) {
                         Icon(Icons.Outlined.PlaylistAdd, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text(if (isUnlocking) "Подготавливаем пакет..." else "Ввести сегодняшнюю порцию в FSRS-5")
+                        Text(if (isUnlocking) "Подготавливаем пакет..." else "Ввести сегодняшнюю порцию в повторения")
                     }
                 } else {
                     Surface(
@@ -511,7 +511,7 @@ internal fun LessonSummaryContent(
                     ) {
                         Text(
                             text = if (drip.total > 0) {
-                                "Введено в FSRS-5: ${drip.wordsIntroduced} слов · ${drip.kanjiIntroduced} кандзи · ${drip.grammarIntroduced} правил ✓"
+                                "Введено в повторения: ${drip.wordsIntroduced} слов · ${drip.kanjiIntroduced} кандзи · ${drip.grammarIntroduced} правил ✓"
                             } else {
                                 "Дневная порция курса уже введена на сегодня ✓"
                             },
@@ -536,7 +536,7 @@ internal fun LessonSummaryContent(
             ) {
                 Icon(Icons.Outlined.PlaylistAdd, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Добавить ${state.resolvedVocab.size} слов урока в FSRS-5")
+                Text("Добавить ${state.resolvedVocab.size} слов урока в повторения")
             }
         } else {
             Surface(
@@ -551,7 +551,7 @@ internal fun LessonSummaryContent(
                 ) {
                     Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = semantics.knownMoss)
                     Text(
-                        text = if (queued > 0) "Добавлено $queued слов урока в очередь FSRS-5!" else "Все слова урока уже есть в вашей базе знаний!",
+                        text = if (queued > 0) "Добавлено $queued слов урока в очередь повторений!" else "Все слова урока уже есть в вашей базе знаний!",
                         style = MaterialTheme.typography.bodyMedium,
                         color = semantics.knownMoss,
                         fontWeight = FontWeight.SemiBold,
@@ -735,7 +735,7 @@ internal fun InLessonKanjiBottomSheet(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            text = "💡 МНЕМОНИКА",
+                            text = "МНЕМОНИКА",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = semantics.knownMoss,
@@ -898,7 +898,7 @@ internal fun InLessonKanjiBottomSheet(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "⚠️ НЕ ПУТАЙ С ДВОЙНИКАМИ",
+                            text = "НЕ ПУТАЙ С ДВОЙНИКАМИ",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.tertiary,

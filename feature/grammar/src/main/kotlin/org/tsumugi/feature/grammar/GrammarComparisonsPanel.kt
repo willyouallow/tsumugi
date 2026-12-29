@@ -124,7 +124,7 @@ internal fun GrammarComparisonsList(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Column(modifier = Modifier.padding(8.dp)) {
-                                    Text(text = "🔊 ${item.exampleJp}", style = MaterialTheme.typography.bodyMedium)
+                                    Text(text = "${item.exampleJp}", style = MaterialTheme.typography.bodyMedium)
                                     Text(
                                         text = item.exampleRu,
                                         style = MaterialTheme.typography.bodySmall,
@@ -355,7 +355,7 @@ internal fun RussianGovernmentView(
                                     onClick = { onSpeak(currentQuiz.exampleJp) },
                                     contentPadding = PaddingValues(0.dp),
                                 ) {
-                                    Text("🔊 ${currentQuiz.exampleJp}", style = MaterialTheme.typography.bodySmall)
+                                    Text("${currentQuiz.exampleJp}", style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                         }
@@ -436,7 +436,7 @@ internal fun RussianGovernmentView(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Text(
-                                text = "🔊 ${contrast.exampleJp} — ${contrast.exampleRu}",
+                                text = "${contrast.exampleJp} — ${contrast.exampleRu}",
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.padding(8.dp),
                             )
@@ -479,7 +479,7 @@ internal fun RussianGovernmentView(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
-                            text = "⚠️ ${entry.russianTrap}",
+                            text = "Ловушка: ${entry.russianTrap}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.tertiary,
                             fontWeight = FontWeight.SemiBold,
@@ -497,7 +497,7 @@ internal fun RussianGovernmentView(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(modifier = Modifier.padding(8.dp)) {
-                            Text(text = "🔊 ${entry.exampleJp}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                            Text(text = "${entry.exampleJp}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                             Text(
                                 text = entry.exampleRu,
                                 style = MaterialTheme.typography.bodySmall,

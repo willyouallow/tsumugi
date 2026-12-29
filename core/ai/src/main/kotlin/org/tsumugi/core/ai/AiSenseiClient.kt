@@ -39,13 +39,38 @@ private data class ChatCompletionRequest(
  * [AiEndpointConfig.enabled] is true and a valid URL is configured by the user.
  */
 @Singleton
-class AiSenseiClient @Inject constructor() {
+class AiSenseiClient internal constructor(
+    private val httpClient: OkHttpClient,
+) {
+    @Inject
+    constructor() : this(
+        OkHttpClient.Builder()
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .build()
+    )
+
+    companion object {
+        internal const val MAX_AI_RESPONSE_BYTES = 2L * 1024L * 1024L
+    }
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
-    private val httpClient = OkHttpClient.Builder()
-        .connectTimeout(20, TimeUnit.SECONDS)
-        .readTimeout(60, TimeUnit.SECONDS)
-        .build()
+
+    private fun readBoundedUtf8(input: java.io.InputStream, maxBytes: Long): String {
+        val out = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(16 * 1024)
+        var total = 0L
+        while (true) {
+            val read = input.read(buf)
+            if (read <= 0) break
+            total += read
+            if (total > maxBytes) {
+                error("Ответ AI API превышает безопасный лимит (${maxBytes / (1024 * 1024)} МБ)")
+            }
+            out.write(buf, 0, read)
+        }
+        return out.toString(Charsets.UTF_8.name())
+    }
 
     suspend fun explainSentence(
         config: AiEndpointConfig,
@@ -115,7 +140,7 @@ class AiSenseiClient @Inject constructor() {
             }
             appendLine("Format your response strictly in 2 short parts:")
             appendLine("1) Natural Japanese reply (1–2 simple sentences at learner's level, ending with an engaging question).")
-            appendLine("2) Line starting with '✏️ Разбор:' — brief friendly Russian note praising what worked and gently correcting any particle/conjugation mistake in the learner's last message (or confirming it was natural).")
+            appendLine("2) Line starting with 'Разбор:' — brief friendly Russian note praising what worked and gently correcting any particle/conjugation mistake in the learner's last message (or confirming it was natural).")
         }
         val convoText = buildString {
             history.takeLast(6).forEach { turn ->
@@ -170,7 +195,11 @@ class AiSenseiClient @Inject constructor() {
             }
 
             httpClient.newCall(reqBuilder.build()).execute().use { resp ->
-                val rawBody = resp.body.string()
+                val contentLen = resp.body.contentLength()
+                if (contentLen > MAX_AI_RESPONSE_BYTES) {
+                    error("Ответ AI API превышает безопасный лимит (${MAX_AI_RESPONSE_BYTES / (1024 * 1024)} МБ)")
+                }
+                val rawBody = resp.body.byteStream().use { readBoundedUtf8(it, MAX_AI_RESPONSE_BYTES) }
                 if (!resp.isSuccessful) {
                     error("HTTP ${resp.code}: ${rawBody.take(180)}")
                 }

@@ -274,11 +274,14 @@ fun LessonPlayerScreen(
                 }
             } else when (step) {
                 is LessonStep.Theory -> {
+                    val slideNo = step.slideIndex + 1
                     TheoryStepContent(
                         slide = step.slide,
-                        slideNumber = step.slideIndex + 1,
+                        slideNumber = slideNo,
                         totalSlides = state.lesson.theorySlides.size,
                         canDoRu = if (step.slideIndex == 0) state.lesson.canDoRu else "",
+                        annotatedBodyRu = state.theoryBodyAnnotated[slideNo],
+                        annotatedFormulaBox = state.theoryFormulaAnnotated[slideNo],
                         showPhoneticHints = state.showPhoneticHints,
                         showUnknownKanjiRuby = state.showUnknownKanjiRuby,
                         knownKanji = state.knownKanji,
@@ -386,7 +389,7 @@ fun LessonPlayerScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "🔬 Офлайн-разбор фразы",
+                        text = "Офлайн-разбор фразы",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                     )

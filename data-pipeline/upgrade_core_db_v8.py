@@ -410,10 +410,10 @@ def main() -> None:
             count = cur.execute("SELECT COUNT(*) FROM " + table).fetchone()[0]
             cur.execute("INSERT OR REPLACE INTO metadata(key,value) VALUES (?,?)", (key + "_count", str(count)))
 
-        # 5. Rebuild FTS5 if lexemes changed + update metadata
-        if lexemes_added > 0:
-            cur.execute("INSERT INTO lexemes_fts(lexemes_fts) VALUES('rebuild')")
-            print("[v8] Rebuilt lexemes_fts index")
+        # 5. Always rebuild & optimize FTS5 after lexeme inserts/updates/revisions so FTS5 never drifts
+        cur.execute("INSERT INTO lexemes_fts(lexemes_fts) VALUES('rebuild')")
+        cur.execute("INSERT INTO lexemes_fts(lexemes_fts) VALUES('optimize')")
+        print("[v8] Rebuilt and optimized lexemes_fts index")
 
         cur.execute("CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT)")
         cur.execute("INSERT OR REPLACE INTO metadata (key, value) VALUES ('schema_version', '8')")

@@ -198,71 +198,83 @@ class ApkgImporter @Inject constructor(
             }
         }
 
-    private fun parseNoteFields(
+    internal fun parseNoteFields(
         rawFields: List<String>,
         mediaPathsByName: Map<String, String>,
         deckLabel: String,
         timestamp: Long,
-    ): MinedCard? {
-        if (rawFields.isEmpty()) return null
+    ): MinedCard? = parseNoteFieldsPure(rawFields, mediaPathsByName, deckLabel, timestamp)
+}
 
-        var audioPath: String? = null
-        var imagePath: String? = null
-        val cleanedFields = rawFields.map { field ->
-            if (audioPath == null) {
-                soundTagRe.find(field)?.groupValues?.getOrNull(1)?.let { fname ->
-                    audioPath = mediaPathsByName[fname]
-                }
+internal fun parseNoteFieldsPure(
+    rawFields: List<String>,
+    mediaPathsByName: Map<String, String>,
+    deckLabel: String,
+    timestamp: Long,
+): MinedCard? {
+    if (rawFields.isEmpty()) return null
+
+    val htmlTagRe = Regex("<[^>]+>")
+    val soundTagRe = Regex("\\[sound:([^\\]]+)\\]")
+    val imgSrcRe = Regex("""<img[^>]+src=["']([^"']+)["']""", RegexOption.IGNORE_CASE)
+    val furiganaBracketRe = Regex("\\[[^\\]]+\\]")
+
+    var audioPath: String? = null
+    var imagePath: String? = null
+    val cleanedFields = rawFields.map { field ->
+        if (audioPath == null) {
+            soundTagRe.find(field)?.groupValues?.getOrNull(1)?.let { fname ->
+                audioPath = mediaPathsByName[fname]
             }
-            if (imagePath == null) {
-                imgSrcRe.find(field)?.groupValues?.getOrNull(1)?.let { fname ->
-                    imagePath = mediaPathsByName[fname]
-                }
-            }
-            field
-                .replace(soundTagRe, "")
-                .replace(htmlTagRe, " ")
-                .replace("&nbsp;", " ")
-                .replace("&amp;", "&")
-                .replace(Regex("\\s+"), " ")
-                .trim()
-        }.filter { it.isNotBlank() }
-
-        if (cleanedFields.isEmpty()) return null
-
-        // Heuristic field matching for Core 2k/6k, Kaishi 1.5k, Tango, Yomitan, and custom Japanese decks
-        val jpFields = cleanedFields.filter { KanaUtils.containsJapanese(it) }
-        if (jpFields.isEmpty()) return null
-
-        val exprRaw = jpFields.firstOrNull { it.length <= 16 } ?: jpFields.first()
-        val expression = exprRaw.replace(furiganaBracketRe, "").trim().take(24)
-        if (expression.isBlank()) return null
-
-        val readingField = jpFields.firstOrNull { f ->
-            f != exprRaw && f.length <= 24 && f.all { KanaUtils.isHiragana(it) || KanaUtils.isKatakana(it) || it == '・' || it == ' ' }
         }
-        val reading = readingField?.let { KanaUtils.katakanaToHiragana(it.replace(" ", "")) }
-            ?: KanaUtils.katakanaToHiragana(expression)
+        if (imagePath == null) {
+            imgSrcRe.find(field)?.groupValues?.getOrNull(1)?.let { fname ->
+                imagePath = mediaPathsByName[fname]
+            }
+        }
+        field
+            .replace(soundTagRe, "")
+            .replace(htmlTagRe, " ")
+            .replace("&nbsp;", " ")
+            .replace("&amp;", "&")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+    }.filter { it.isNotBlank() }
 
-        val sentenceJp = jpFields.firstOrNull { f ->
-            f != exprRaw && f != readingField && f.length >= 6 && (f.contains('。') || f.length > expression.length + 4)
-        }?.replace(furiganaBracketRe, "")?.trim().orEmpty()
+    if (cleanedFields.isEmpty()) return null
 
-        val meaningFields = cleanedFields.filter { !KanaUtils.containsJapanese(it) && it.length >= 2 }
-        val meaning = meaningFields.take(2).joinToString("; ").ifBlank { "Imported from $deckLabel" }
-        val isCyrillic = meaning.any { it in '\u0400'..'\u04FF' }
+    // Heuristic field matching for Core 2k/6k, Kaishi 1.5k, Tango, Yomitan, and custom Japanese decks
+    val jpFields = cleanedFields.filter { KanaUtils.containsJapanese(it) }
+    if (jpFields.isEmpty()) return null
 
-        return MinedCard(
-            entityId = "$expression::$reading",
-            expression = expression,
-            reading = reading,
-            glossEn = if (isCyrillic) "" else meaning,
-            glossRu = if (isCyrillic) meaning else "",
-            sentenceJp = sentenceJp,
-            mediaId = "apkg:$deckLabel",
-            imagePath = imagePath,
-            audioPath = audioPath,
-            createdAtMs = timestamp,
-        )
+    val exprRaw = jpFields.firstOrNull { it.length <= 16 } ?: jpFields.first()
+    val expression = exprRaw.replace(furiganaBracketRe, "").trim().take(24)
+    if (expression.isBlank()) return null
+
+    val readingField = jpFields.firstOrNull { f ->
+        f != exprRaw && f.length <= 24 && f.all { KanaUtils.isHiragana(it) || KanaUtils.isKatakana(it) || it == '・' || it == ' ' }
     }
+    val reading = readingField?.let { KanaUtils.katakanaToHiragana(it.replace(" ", "")) }
+        ?: KanaUtils.katakanaToHiragana(expression)
+
+    val sentenceJp = jpFields.firstOrNull { f ->
+        f != exprRaw && f != readingField && f.length >= 6 && (f.contains('。') || f.length > expression.length + 4)
+    }?.replace(furiganaBracketRe, "")?.trim().orEmpty()
+
+    val meaningFields = cleanedFields.filter { !KanaUtils.containsJapanese(it) && it.length >= 2 }
+    val meaning = meaningFields.take(2).joinToString("; ").ifBlank { "Imported from $deckLabel" }
+    val isCyrillic = meaning.any { it in '\u0400'..'\u04FF' }
+
+    return MinedCard(
+        entityId = "$expression::$reading",
+        expression = expression,
+        reading = reading,
+        glossEn = if (isCyrillic) "" else meaning,
+        glossRu = if (isCyrillic) meaning else "",
+        sentenceJp = sentenceJp,
+        mediaId = "apkg:$deckLabel",
+        imagePath = imagePath,
+        audioPath = audioPath,
+        createdAtMs = timestamp,
+    )
 }

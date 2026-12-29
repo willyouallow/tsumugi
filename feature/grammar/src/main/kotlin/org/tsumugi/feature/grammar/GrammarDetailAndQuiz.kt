@@ -365,7 +365,7 @@ internal fun GrammarArticleSheetContent(
                                     modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
                                 ) {
                                     Text(
-                                        text = "🔊 ${item.exampleJp} — ${item.exampleRu}",
+                                        text = "${item.exampleJp} — ${item.exampleRu}",
                                         style = MaterialTheme.typography.bodySmall,
                                         modifier = Modifier.padding(8.dp),
                                     )
@@ -396,7 +396,7 @@ internal fun GrammarArticleSheetContent(
                     if (minedToast || status == KnowledgeStatus.LEARNING) {
                         if (isRu) "✓ Добавлено в FSRS" else "✓ Added to FSRS"
                     } else {
-                        if (isRu) "+ В FSRS-5" else "+ Mine FSRS"
+                        if (isRu) "+ В повторения" else "+ Mine FSRS"
                     }
                 )
             }

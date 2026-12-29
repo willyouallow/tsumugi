@@ -53,6 +53,26 @@ class WebDavSyncClient internal constructor(
         return if (clean.endsWith(".json", ignoreCase = true)) clean else "$clean/tsumugi_sync_v2.json"
     }
 
+    companion object {
+        internal const val MAX_SNAPSHOT_BYTES = 50L * 1024L * 1024L
+    }
+
+    private fun readBodyBounded(input: java.io.InputStream, maxBytes: Long): String {
+        val out = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(16 * 1024)
+        var total = 0L
+        while (true) {
+            val read = input.read(buf)
+            if (read <= 0) break
+            total += read
+            if (total > maxBytes) {
+                error("Снимок WebDAV превышает безопасный лимит ${maxBytes / (1024 * 1024)} МБ")
+            }
+            out.write(buf, 0, read)
+        }
+        return out.toString(Charsets.UTF_8.name())
+    }
+
     /** Downloads remote snapshot JSON + ETag if it exists (returns json=null on 404). */
     suspend fun downloadRemoteSnapshotWithEtag(config: WebDavConfig): Result<RemoteSnapshot> = withContext(Dispatchers.IO) {
         if (!config.isConfigured) return@withContext Result.failure(IllegalStateException("WebDAV не настроен"))
@@ -64,10 +84,17 @@ class WebDavSyncClient internal constructor(
                 .build()
             client.newCall(req).execute().use { resp ->
                 when (resp.code) {
-                    200 -> RemoteSnapshot(
-                        json = resp.body.string(),
-                        etag = resp.header("ETag")?.trim()?.takeIf { it.isNotEmpty() },
-                    )
+                    200 -> {
+                        val contentLen = resp.body.contentLength()
+                        if (contentLen > MAX_SNAPSHOT_BYTES) {
+                            error("Снимок WebDAV превышает безопасный лимит ${MAX_SNAPSHOT_BYTES / (1024 * 1024)} МБ")
+                        }
+                        val bodyText = resp.body.byteStream().use { readBodyBounded(it, MAX_SNAPSHOT_BYTES) }
+                        RemoteSnapshot(
+                            json = bodyText,
+                            etag = resp.header("ETag")?.trim()?.takeIf { it.isNotEmpty() },
+                        )
+                    }
                     404 -> RemoteSnapshot(json = null, etag = null)
                     401, 403 -> error("Ошибка авторизации WebDAV (HTTP ${resp.code})")
                     else -> error("WebDAV GET ошибка: HTTP ${resp.code}")

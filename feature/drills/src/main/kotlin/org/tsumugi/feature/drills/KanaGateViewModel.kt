@@ -47,6 +47,7 @@ enum class KanaQuizKind {
     EXPRESS_TEST,
 }
 
+@androidx.compose.runtime.Stable
 data class KanaGateUiState(
     val phase: KanaGatePhase = KanaGatePhase.HUB,
     val selectedScript: Script = Script.HIRAGANA,

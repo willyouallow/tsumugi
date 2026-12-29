@@ -32,8 +32,8 @@ android {
         applicationId = "org.tsumugi.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 27
-        versionName = "6.3.1"
+        versionCode = 28
+        versionName = "6.4.0"
 
         ndk {
             abiFilters += "arm64-v8a"

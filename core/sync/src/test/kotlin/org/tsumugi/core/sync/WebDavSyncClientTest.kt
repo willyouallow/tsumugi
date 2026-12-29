@@ -94,4 +94,24 @@ class WebDavSyncClientTest {
         assertEquals(6, articles.map { it.id }.toSet().size)
         assertTrue(articles.all { it.titleJp.isNotBlank() && it.content.length >= 120 })
     }
+
+    @Test
+    fun `downloadRemoteSnapshotWithEtag rejects payloads exceeding MAX_SNAPSHOT_BYTES`() = runTest {
+        val hugeBody = object : okhttp3.ResponseBody() {
+            override fun contentType() = "application/json".toMediaType()
+            override fun contentLength() = WebDavSyncClient.MAX_SNAPSHOT_BYTES + 1L
+            override fun source() = okio.Buffer()
+        }
+        val client = clientWith { req ->
+            Response.Builder()
+                .request(req)
+                .protocol(Protocol.HTTP_1_1)
+                .code(200)
+                .message("OK")
+                .body(hugeBody)
+                .build()
+        }
+        val res = client.downloadRemoteSnapshotWithEtag(cfg)
+        assertTrue(res.isFailure)
+    }
 }

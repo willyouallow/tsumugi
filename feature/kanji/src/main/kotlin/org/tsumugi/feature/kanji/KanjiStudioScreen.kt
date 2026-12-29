@@ -152,8 +152,8 @@ fun KanjiStudioScreen(
                     } else {
                         "Radicals (${state.selectedRadicals.joinToString(" + ")}): ${state.items.size} found"
                     }
-                    isRu -> "KanjiVG · 214 ключей · Освоено: $masteredInView / ${state.items.size}"
-                    else -> "KanjiVG · 214 radicals · Mastered: $masteredInView / ${state.items.size}"
+                    isRu -> "Пропись · 214 ключей · Освоено: $masteredInView / ${state.items.size}"
+                    else -> "Strokes · 214 radicals · Mastered: $masteredInView / ${state.items.size}"
                 },
                 modifier = Modifier.weight(1f),
             )
@@ -549,7 +549,7 @@ fun KanjiStudioScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = if (isRu) "FSRS-5 Кандзи (Чтение + Пропись)" else "FSRS-5 Kanji (Read + Write)",
+                                text = if (isRu) "Повторение кандзи (Чтение + Пропись)" else "Kanji Review (Read + Write)",
                                 style = MaterialTheme.typography.titleSmall,
                             )
                         }
@@ -792,7 +792,7 @@ fun KanjiStudioScreen(
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
-                                text = if (isRu) "👀 Похожие кандзи (не путать!)" else "👀 Look-Alike Twins",
+                                text = if (isRu) "Похожие кандзи (не путать!)" else "Look-Alike Twins",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.error,
                             )

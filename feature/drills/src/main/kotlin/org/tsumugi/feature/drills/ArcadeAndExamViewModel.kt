@@ -39,6 +39,7 @@ data class ShiritoriTurn(
     val nextRequiredChar: Char?,
 )
 
+@androidx.compose.runtime.Stable
 data class ShiritoriUiState(
     val minJlpt: Int = 4, // 4 = N5-N4, 3 = N5-N3, 0 = All 255k
     val turns: List<ShiritoriTurn> = emptyList(),
@@ -52,6 +53,7 @@ data class ShiritoriUiState(
 
 // ---------- 2. J-Crosswords State ----------
 
+@androidx.compose.runtime.Stable
 data class CrosswordUiState(
     val levelFilter: Int = 5, // 0 = My FSRS words, 5 = N5, 4 = N4, 3 = N3
     val puzzle: CrosswordGenerator.CrosswordPuzzle? = null,
@@ -80,6 +82,7 @@ data class JlptExamQuestion(
     val listeningTask: ChokaiAndOutputCatalog.ChokaiDialogue? = null,
 )
 
+@androidx.compose.runtime.Stable
 data class JlptExamUiState(
     val selectedLevel: Int = 5,
     val isActive: Boolean = false,
@@ -111,6 +114,7 @@ data class JlptExamUiState(
     }
 }
 
+@androidx.compose.runtime.Stable
 data class ArcadeUiState(
     val shiritori: ShiritoriUiState = ShiritoriUiState(),
     val crossword: CrosswordUiState = CrosswordUiState(),
@@ -549,7 +553,7 @@ class ArcadeAndExamViewModel @Inject constructor(
                 questions.add(
                     JlptExamQuestion(
                         index = qIdx++, section = JlptSection.LISTENING,
-                        promptJp = "🎧 Аудирование N$level",
+                        promptJp = "Аудирование N$level",
                         subPromptRu = task.questionRu,
                         audioText = task.lines.first().jp,
                         options = order.map { task.options[it] },
@@ -573,7 +577,7 @@ class ArcadeAndExamViewModel @Inject constructor(
                         JlptExamQuestion(
                             index = qIdx++,
                             section = JlptSection.LISTENING,
-                            promptJp = "🎧 Аудирование N$level",
+                            promptJp = "Аудирование N$level",
                             subPromptRu = "Прослушайте фразу и выберите верный перевод:",
                             audioText = sent.jp,
                             options = opts,

@@ -38,6 +38,7 @@ data class PodcastTrack(
     val lines: List<PodcastLine>,
 )
 
+@androidx.compose.runtime.Stable
 data class PodcastChokaiUiState(
     val activeTab: Int = 0, // 0 = Подкаст / Слепое слушание, 1 = Экзамен 聴解
     val bundledAudioCount: Int = 0,
@@ -300,8 +301,8 @@ class PodcastChokaiViewModel @Inject constructor(
             it.copy(
                 statusNotice = when {
                     !started -> "Не удалось запустить фоновый сервис — попробуйте прослушать дорожку на экране."
-                    notificationsDenied -> "🎧 Фон запущен. Разрешите уведомления в настройках Android, чтобы видеть пульт на экране блокировки."
-                    else -> "🎧 Фоновое аудирование запущено — можно выключить экран и управлять с экрана блокировки."
+                    notificationsDenied -> "Фон запущен. Разрешите уведомления в настройках Android, чтобы видеть пульт на экране блокировки."
+                    else -> "Фоновое аудирование запущено — можно выключить экран и управлять с экрана блокировки."
                 }
             )
         }
@@ -815,7 +816,7 @@ class ActiveOutputViewModel @Inject constructor(
                             isRoleplaySending = false,
                         )
                     }
-                    val firstJpLine = reply.lines().firstOrNull { !it.trim().startsWith("✏️") }.orEmpty()
+                    val firstJpLine = reply.lines().firstOrNull { !it.trim().startsWith("Разбор:") && !it.trim().startsWith("✏️") }.orEmpty()
                     if (firstJpLine.isNotBlank()) {
                         audioEngine.speak(firstJpLine)
                     }
