@@ -338,17 +338,21 @@ class VideoPlayerViewModel @Inject constructor(
             retriever.setDataSource(context, uri)
             val frame = retriever.getFrameAtTime(timeMs * 1000L, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
                 ?: return@runCatching null
-            val targetW = frame.width.coerceAtMost(720)
-            val targetH = ((frame.height.toFloat() / frame.width.coerceAtLeast(1)) * targetW).toInt().coerceAtLeast(1)
-            val scaled = if (frame.width > 720) Bitmap.createScaledBitmap(frame, targetW, targetH, true) else frame
-            val dir = File(context.filesDir, "mined_frames").apply { mkdirs() }
-            val outFile = File(dir, "frame_${System.currentTimeMillis()}.jpg")
-            outFile.outputStream().use { out ->
-                scaled.compress(Bitmap.CompressFormat.JPEG, 82, out)
+            var scaled: Bitmap? = null
+            try {
+                val targetW = frame.width.coerceAtMost(720)
+                val targetH = ((frame.height.toFloat() / frame.width.coerceAtLeast(1)) * targetW).toInt().coerceAtLeast(1)
+                scaled = if (frame.width > 720) Bitmap.createScaledBitmap(frame, targetW, targetH, true) else frame
+                val dir = File(context.filesDir, "mined_frames").apply { mkdirs() }
+                val outFile = File(dir, "frame_${System.currentTimeMillis()}.jpg")
+                outFile.outputStream().use { out ->
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 82, out)
+                }
+                outFile.absolutePath
+            } finally {
+                if (scaled != null && scaled !== frame) scaled.recycle()
+                frame.recycle()
             }
-            if (scaled !== frame) scaled.recycle()
-            frame.recycle()
-            outFile.absolutePath
         } finally {
             runCatching { retriever.release() }
         }

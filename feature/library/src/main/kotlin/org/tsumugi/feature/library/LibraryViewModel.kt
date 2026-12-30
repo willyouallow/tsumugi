@@ -207,21 +207,22 @@ class LibraryViewModel @Inject constructor(
         val hasRealCoverage = sweetSpotCandidates.any {
             it.coverage.knownUniqueLexemes > 0
         }
-        val sweetSpot = if (hasRealCoverage) {
+        val showSweetSpot = filter == LibraryFilter.ALL || filter == LibraryFilter.COURSE
+        val sweetSpot = if (hasRealCoverage && showSweetSpot) {
             LibraryIPlusOneRanker.pickSweetSpot(sweetSpotCandidates, maxItems = 5)
         } else {
             emptyList()
         }
-        val displayCards = if (filter == LibraryFilter.ALL && continueItem != null) {
-            filtered.filter { it.item.id != continueItem.item.id }
-        } else {
-            filtered
+        val hiddenIds = buildSet {
+            if (filter == LibraryFilter.ALL && continueItem != null) add(continueItem.item.id)
+            sweetSpot.forEach { add(it.card.item.id) }
         }
+        val displayCards = if (hiddenIds.isEmpty()) filtered else filtered.filter { it.item.id !in hiddenIds }
 
         LibraryUiState(
             cards = displayCards,
             sweetSpotPicks = sweetSpot,
-            continueCard = continueItem,
+            continueCard = if (filter == LibraryFilter.ALL) continueItem else null,
             selectedFilter = filter,
             aiEnabled = prefs.aiEnabled && prefs.aiEndpointUrl.isNotBlank(),
             isGeneratingStory = generating,
@@ -571,6 +572,13 @@ class LibraryViewModel @Inject constructor(
     fun deleteItem(id: String) {
         viewModelScope.launch(Dispatchers.IO) {
             knowledgeRepository.deleteMediaItem(id)
+            runCatching {
+                val mangaDir = java.io.File(context.cacheDir, "manga_cache")
+                java.io.File(mangaDir, "$id.cbz").delete()
+                java.io.File(mangaDir, "$id.pdf").delete()
+                val coversDir = java.io.File(context.filesDir, "book_covers")
+                coversDir.listFiles()?.filter { it.name.startsWith("$id.") }?.forEach { it.delete() }
+            }
         }
     }
 

@@ -1123,7 +1123,7 @@ private fun KanaSummaryContent(
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        text = "Ворота Каны открыты! ⛩",
+                        text = "Ворота Каны открыты!",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = semantics.knownMoss,

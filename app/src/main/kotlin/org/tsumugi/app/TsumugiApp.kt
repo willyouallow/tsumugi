@@ -1,8 +1,6 @@
 package org.tsumugi.app
 
-import android.content.Intent
 import android.net.Uri
-import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.AutoStories
-import androidx.compose.material.icons.outlined.Brush
 import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.Badge
@@ -70,7 +67,6 @@ import org.tsumugi.core.anki.ApkgImporter
 import org.tsumugi.core.designsystem.LocalTsumugiColors
 import org.tsumugi.core.dictionary.CoreDictionaryRepository
 import org.tsumugi.core.dictionary.KanjiBrowseFilter
-import org.tsumugi.core.knowledge.FsrsAnalyticsEngine
 import org.tsumugi.core.knowledge.KnowledgeGraphRepository
 import org.tsumugi.core.knowledge.UserPreferencesRepository
 import org.tsumugi.core.model.KnowledgeStatus
@@ -85,10 +81,9 @@ import org.tsumugi.feature.progress.ProgressScreen
 import org.tsumugi.feature.reader.ReaderScreen
 import org.tsumugi.feature.srs.SrsScreen
 import org.tsumugi.feature.video.VideoPlayerScreen
-import java.util.Locale
 import javax.inject.Inject
 
-private enum class TopTab(
+internal enum class TopTab(
     val route: String,
     val labelRes: Int,
     val icon: ImageVector,

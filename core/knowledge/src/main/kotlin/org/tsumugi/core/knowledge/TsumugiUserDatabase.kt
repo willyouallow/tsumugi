@@ -413,6 +413,9 @@ interface KnowledgeDao {
     @Query("DELETE FROM media_items WHERE id = :id AND isStarter = 0")
     suspend fun deleteUserMediaItem(id: String)
 
+    @Query("DELETE FROM book_bookmarks WHERE mediaId = :mediaId")
+    suspend fun deleteBookmarksForMedia(mediaId: String)
+
     // Multi-chapter EPUB support
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertBookChapters(chapters: List<BookChapterEntity>)

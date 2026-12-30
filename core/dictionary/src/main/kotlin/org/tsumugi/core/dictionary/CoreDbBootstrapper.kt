@@ -12,7 +12,7 @@ import java.util.zip.GZIPInputStream
  * cleanup of retired schema versions (`v1..v8_3`), and pure dictionary query helpers.
  */
 internal object CoreDbBootstrapper {
-    const val DB_FILE_NAME = "tsumugi_core_v8_6.db"
+    const val DB_FILE_NAME = "tsumugi_core_v8_7.db"
 
     internal val LEGACY_DB_FILES = listOf(
         "tsumugi_core_v1.db",
@@ -30,6 +30,7 @@ internal object CoreDbBootstrapper {
         "tsumugi_core_v8_3.db",
         "tsumugi_core_v8_4.db",
         "tsumugi_core_v8_5.db",
+        "tsumugi_core_v8_6.db",
     )
 
     fun openOrUnpack(
@@ -47,7 +48,7 @@ internal object CoreDbBootstrapper {
             try {
                 val assetsList = context.assets.list("").orEmpty()
                 if (assetsList.contains("tsumugi_core.db.gz")) {
-                    val estBytes = 108_000_000L
+                    val estBytes = 117_000_000L
                     var written = 0L
                     context.assets.open("tsumugi_core.db.gz").use { rawIn ->
                         GZIPInputStream(BufferedInputStream(rawIn, 65536), 65536).use { gzIn ->

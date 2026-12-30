@@ -104,4 +104,12 @@ class AiSenseiClientTest {
         val res = client.testConnection(cfg)
         assertTrue(res.isFailure)
     }
+
+    @Test
+    fun `AiEndpointConfig toString masks apiKey secret`() {
+        val cfg = AiEndpointConfig(enabled = true, baseUrl = "https://ai.example.com/v1", apiKey = "sk-secret-xyz", model = "m")
+        val rendered = cfg.toString()
+        assertTrue(rendered.contains("apiKey=***"))
+        assertTrue(!rendered.contains("sk-secret-xyz"))
+    }
 }

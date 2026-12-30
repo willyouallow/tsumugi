@@ -45,25 +45,45 @@ class YomitanImporter @Inject constructor(
         internal const val MAX_TOTAL_UNCOMPRESSED_BYTES = 256L * 1024L * 1024L // 256 MB total uncompressed
         internal const val MAX_INDEX_BYTES = 2L * 1024L * 1024L              // 2 MB
         internal const val MAX_JSON_DEPTH = 32
+
+        internal fun readBoundedUtf8(input: InputStream, maxBytes: Long): Pair<String, Long> {
+            val baos = ByteArrayOutputStream()
+            val buf = ByteArray(16 * 1024)
+            var total = 0L
+            while (true) {
+                val read = input.read(buf)
+                if (read <= 0) break
+                total += read
+                if (total > maxBytes) {
+                    error("Файл словаря превышает безопасный лимит чтения (${maxBytes / (1024 * 1024)} МБ)")
+                }
+                baos.write(buf, 0, read)
+            }
+            return baos.toString(Charsets.UTF_8.name()) to total
+        }
+
+        internal fun extractGlossaryText(element: JsonElement, depth: Int = 0): String {
+            if (depth > MAX_JSON_DEPTH) return ""
+            return when (element) {
+                is JsonPrimitive -> element.content
+                is JsonArray -> element.mapNotNull {
+                    val t = extractGlossaryText(it, depth + 1).trim()
+                    t.ifBlank { null }
+                }.joinToString("; ")
+                is JsonObject -> {
+                    val content = element["content"]
+                    val text = element["text"]
+                    when {
+                        text != null -> extractGlossaryText(text, depth + 1)
+                        content != null -> extractGlossaryText(content, depth + 1)
+                        else -> ""
+                    }
+                }
+            }
+        }
     }
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
-
-    internal fun readBoundedUtf8(input: InputStream, maxBytes: Long): Pair<String, Long> {
-        val baos = ByteArrayOutputStream()
-        val buf = ByteArray(16 * 1024)
-        var total = 0L
-        while (true) {
-            val read = input.read(buf)
-            if (read <= 0) break
-            total += read
-            if (total > maxBytes) {
-                error("Файл словаря превышает безопасный лимит чтения (${maxBytes / (1024 * 1024)} МБ)")
-            }
-            baos.write(buf, 0, read)
-        }
-        return baos.toString(Charsets.UTF_8.name()) to total
-    }
 
     suspend fun importZip(inputStream: InputStream): YomitanImportResult = withContext(Dispatchers.IO) {
         val tempFile = File.createTempFile("tsumugi_yomitan_", ".zip")
@@ -169,26 +189,6 @@ class YomitanImporter @Inject constructor(
             YomitanImportResult(dictName = dictName, importedEntries = totalImported)
         } finally {
             tempFile.delete()
-        }
-    }
-
-    internal fun extractGlossaryText(element: JsonElement, depth: Int = 0): String {
-        if (depth > MAX_JSON_DEPTH) return ""
-        return when (element) {
-            is JsonPrimitive -> element.content
-            is JsonArray -> element.mapNotNull {
-                val t = extractGlossaryText(it, depth + 1).trim()
-                t.ifBlank { null }
-            }.joinToString("; ")
-            is JsonObject -> {
-                val content = element["content"]
-                val text = element["text"]
-                when {
-                    text != null -> extractGlossaryText(text, depth + 1)
-                    content != null -> extractGlossaryText(content, depth + 1)
-                    else -> ""
-                }
-            }
         }
     }
 }

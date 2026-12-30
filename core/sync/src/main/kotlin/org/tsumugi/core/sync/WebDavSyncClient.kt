@@ -35,6 +35,9 @@ class WebDavSyncClient internal constructor(
     ) {
         val isConfigured: Boolean
             get() = endpointUrl.startsWith("http") && username.isNotBlank() && password.isNotBlank()
+
+        override fun toString(): String =
+            "WebDavConfig(endpointUrl=$endpointUrl, username=$username, password=${if (password.isBlank()) "" else "***"})"
     }
 
     data class RemoteSnapshot(

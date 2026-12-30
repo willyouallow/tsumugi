@@ -24,7 +24,7 @@
 
 Всё работает **полностью офлайн**, без подписок, без аккаунтов, без рекламы и без телеметрии.
 
-> **Установка на Android:** откройте [последний релиз](https://github.com/willyouallow/tsumugi/releases/latest), скачайте **`Tsumugi-v6.4.0-arm64-v8a.apk`** и установите. При первом запуске приложение за несколько секунд распакует встроенную офлайн-базу словаря и курса (~107 МБ) — подключение к интернету не требуется.
+> **Установка на Android:** откройте [последний релиз](https://github.com/willyouallow/tsumugi/releases/latest), скачайте **`Tsumugi-v6.4.1-arm64-v8a.apk`** и установите. При первом запуске приложение за несколько секунд распакует встроенную офлайн-базу словаря и курса (~117 МБ) — подключение к интернету не требуется.
 
 ---
 
@@ -89,7 +89,7 @@
 7. **Активный вывод** — 100 офлайн-упражнений перевода RU→JP с проверкой через Kuromoji и 10 тем мини-дневника `日記`.
 8. **Сиритори (`しりとり`)** — офлайн-игра в слова на базе словаря из 255 768 статей.
 9. **Японские кроссворды** — генерация по словам из FSRS / JLPT.
-10. **Пробный экзамен JLPT (N5–N1)** — 4 секции (лексика, грамматика, чтение `読解`, аудирование) со шкалой 0–180.
+10. **Пробный экзамен JLPT (N5–N4)** — 4 секции (лексика, грамматика, чтение `読解`, аудирование) со шкалой 0–180.
 
 ### Иммерсия: книги, манга (OCR), видео и словарь
 - **Офлайн-словарь на 255 768 слов** (JMdict + Warodai RU + Kanjium питч + 54 994 примера Tatoeba с персональным подбором `i+1` + рукописный ввод + импорт **Yomitan `.zip`** + системный перевод выделенного текста через Android `ACTION_PROCESS_TEXT`).
@@ -109,7 +109,7 @@
 
 ---
 
-## Встроенное офлайн-ядро (`tsumugi_core.db.gz`, Schema v8_5)
+## Встроенное офлайн-ядро (`tsumugi_core.db.gz`, Schema v8_7)
 
 - **255 768** лексем `JMdict` (EN `CC BY-SA 4.0` + русские статьи Warodai `CC BY-NC-ND 3.0`, 0 заглушек `см./ср.` по всему JLPT N5–N1) + питч-акценты `Kanjium` + поиск FTS5
 - **54 994** примера `Tatoeba` (`CC BY 2.0 FR`, с кликабельными ссылками `Tatoeba #ID`) + **73 308** связей `Tanaka Corpus`
@@ -120,11 +120,11 @@
 
 | Модуль | Назначение |
 | :--- | :--- |
-| `app/` | Точка входа (`v6.3.1`, `versionCode = 27`, R8 + ProGuard, HTTPS-only, без телеметрии, опциональная подпись Release), 4-вкладочная навигация (`Учёба` · `Чтение` · `Словарь` · `Граф`), `ProcessTextLookupActivity`, `TsumugiCommuteAudioService` |
+| `app/` | Точка входа (`v6.4.1`, `versionCode = 29`, R8 + ProGuard, HTTPS-only, без телеметрии, опциональная подпись Release), 4-вкладочная навигация (`Учёба` · `Чтение` · `Словарь` · `Граф`), `ProcessTextLookupActivity`, `TsumugiCommuteAudioService` |
 | `core/model/` | Чистые доменные модели курса, FSRS-5, графа знаний и медиа |
 | `core/nlp/` | Синглтон **Kuromoji IPADIC**, `TatoebaIPlusOneRanker`, `OfflineSentenceXRay`, `PlacementTestEngine`, `KanaCurriculum`, `KeiseiPhoneticEngine`, `TransitivityPairsCatalog`, `JapaneseConjugator`, `GrammarComparisonCatalog` (37 таблиц), `KanjiStrokeEngine` |
 | `core/knowledge/` | FSRS-5, `FsrsAnalyticsEngine`, `CourseDripPlanner`, **Room v8** (`exportSchema = true`, миграции `2→8`), транзакционный импорт, SQL `INNER JOIN` очереди, per-slot `KeystoreSecretBox`, v8 JSON/WebDAV бэкапы |
-| `core/dictionary/` | `CoreDbBootstrapper` (атомарная распаковка `tsumugi_core_v8_5.db`), `CoreDictionaryRepository`, `N5CourseRepository`, потоковый импорт **Yomitan `.zip`** |
+| `core/dictionary/` | `CoreDbBootstrapper` (атомарная распаковка `tsumugi_core_v8_7.db`), `CoreDictionaryRepository`, `N5CourseRepository`, потоковый импорт **Yomitan `.zip`** |
 | `core/audio/` | `TsumugiAudioEngine` (Opus-аудио курса, локальные аудиопаки, AOSP TTS), `TsumugiCommuteAudioService`, `ShadowingRecorder` |
 | `core/ocr/` | Офлайн **Manga-OCR (ONNX Runtime ARM64)** + `ModelCatalogManager` (пиннованные commit SHA HuggingFace, `Mutex`, лимиты байт, проверка SHA-256) |
 | `core/sync/` | Опциональный **WebDAV** (`ETag`/`If-Match`/`If-None-Match: *`, защита от параллельного синка) + 6 встроенных лёгких новостей |
@@ -143,11 +143,11 @@
 # 1. Проверить встроенную БД, аудио и сгенерировать тестовую фикстуру
 python3 data-pipeline/build_release.py --mode verify --test-fixture
 
-# 2. Запустить все 12 модулей unit-тестов и собрать Debug APK
+# 2. Запустить все 21 модуль unit-тестов и собрать Debug APK
 ./gradlew testDebugUnitTest :app:assembleDebug
 
 # 3. Собрать Release APK (R8) и проверить целостность ассетов
-./gradlew :app:assembleRelease
+./gradlew :app:assembleRelease :app:lintVitalRelease
 python3 data-pipeline/verify_apk.py app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 

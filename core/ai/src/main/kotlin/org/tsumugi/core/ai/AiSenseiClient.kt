@@ -21,7 +21,10 @@ data class AiEndpointConfig(
     val baseUrl: String,
     val apiKey: String,
     val model: String,
-)
+) {
+    override fun toString(): String =
+        "AiEndpointConfig(enabled=$enabled, baseUrl=$baseUrl, apiKey=${if (apiKey.isBlank()) "" else "***"}, model=$model)"
+}
 
 @Serializable
 private data class ChatMessage(val role: String, val content: String)

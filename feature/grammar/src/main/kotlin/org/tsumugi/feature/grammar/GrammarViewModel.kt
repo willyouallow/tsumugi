@@ -55,6 +55,7 @@ data class GrammarQuizQuestion(
     val selectedId: String? = null,
 )
 
+@androidx.compose.runtime.Stable
 data class FillBlankState(
     val index: Int = 0,
     val question: GrammarComparisonCatalog.FillBlankQuestion = GrammarComparisonCatalog.fillBlankDrills.first(),
@@ -178,26 +179,8 @@ class GrammarViewModel @Inject constructor(
         combine(quizFlow, streakFlow) { q, s -> q to s },
         combine(fillStateFlow, fullFillBankFlow) { fs, bank -> fs to bank.size },
     ) { hdr, (statusMap, lessonLinks), expanded, (quiz, streak), (fill, bankSize) ->
-        val byJlpt = GrammarComparisonCatalog.guideEntries(
-            if (hdr.jlpt == 0) hdr.all else hdr.all.filter { it.jlpt == hdr.jlpt }
-        )
         val q = hdr.query.trim().lowercase()
-        val filtered = if (q.isEmpty()) {
-            byJlpt
-        } else {
-            byJlpt.filter { pt ->
-                pt.titleJp.lowercase().contains(q) ||
-                    pt.formation.lowercase().contains(q) ||
-                    pt.category.lowercase().contains(q) ||
-                    pt.summaryRu.lowercase().contains(q) ||
-                    pt.summaryEn.lowercase().contains(q) ||
-                    pt.nuanceRu.lowercase().contains(q) ||
-                    pt.nuanceEn.lowercase().contains(q) ||
-                    pt.examples.any { ex ->
-                        ex.jp.lowercase().contains(q) || ex.ru.lowercase().contains(q)
-                    }
-            }
-        }
+        val filtered = filterGrammarPointsPure(hdr.all, hdr.jlpt, hdr.query)
         val cmpByJlpt = if (hdr.jlpt == 0) {
             GrammarComparisonCatalog.comparisons
         } else {
@@ -400,5 +383,29 @@ class GrammarViewModel @Inject constructor(
         val correct = chosenId == q.target.id
         streakFlow.value = if (correct) streakFlow.value + 1 else 0
         quizFlow.value = q.copy(selectedId = chosenId)
+    }
+}
+
+internal fun filterGrammarPointsPure(
+    all: List<GrammarPoint>,
+    jlptFilter: Int,
+    query: String,
+): List<GrammarPoint> {
+    val byJlpt = GrammarComparisonCatalog.guideEntries(
+        if (jlptFilter == 0) all else all.filter { it.jlpt == jlptFilter }
+    )
+    val q = query.trim().lowercase()
+    if (q.isEmpty()) return byJlpt
+    return byJlpt.filter { pt ->
+        pt.titleJp.lowercase().contains(q) ||
+            pt.formation.lowercase().contains(q) ||
+            pt.category.lowercase().contains(q) ||
+            pt.summaryRu.lowercase().contains(q) ||
+            pt.summaryEn.lowercase().contains(q) ||
+            pt.nuanceRu.lowercase().contains(q) ||
+            pt.nuanceEn.lowercase().contains(q) ||
+            pt.examples.any { ex ->
+                ex.jp.lowercase().contains(q) || ex.ru.lowercase().contains(q)
+            }
     }
 }

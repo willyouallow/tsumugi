@@ -32,8 +32,8 @@ android {
         applicationId = "org.tsumugi.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 28
-        versionName = "6.4.0"
+        versionCode = 29
+        versionName = "6.4.1"
 
         ndk {
             abiFilters += "arm64-v8a"
@@ -130,4 +130,6 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.kotlinx.coroutines.android)
+
+    testImplementation(libs.junit4)
 }

@@ -84,10 +84,7 @@ import org.tsumugi.core.designsystem.HankoBadge
 import org.tsumugi.core.designsystem.LocalTsumugiColors
 import org.tsumugi.core.designsystem.PitchAccentDiagram
 import org.tsumugi.core.model.KnowledgeStatus
-import org.tsumugi.core.model.Lexeme
 import org.tsumugi.core.model.MediaItem
-import org.tsumugi.core.model.TextToken
-import org.tsumugi.core.nlp.KanaUtils
 
 /**
  * Migaku / jidoujisho inspired built-in Japanese Web & YouTube Immersion Browser.
@@ -318,7 +315,7 @@ fun WebImmersionScreen(
                 ) {
                     Icon(Icons.Outlined.AutoStories, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("В Kuromoji-читалку")
+                    Text("В читалку")
                 }
                 OutlinedButton(
                     enabled = !state.isFetchingCaptions,

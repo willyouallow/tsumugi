@@ -1276,6 +1276,7 @@ class KnowledgeGraphRepository @Inject constructor(
 
     suspend fun deleteMediaItem(id: String) {
         dao.deleteBookChapters(id)
+        dao.deleteBookmarksForMedia(id)
         dao.deleteUserMediaItem(id)
     }
 

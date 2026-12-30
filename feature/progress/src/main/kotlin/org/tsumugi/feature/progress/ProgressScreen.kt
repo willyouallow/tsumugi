@@ -564,7 +564,7 @@ fun ProgressScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = if (isRu) "⚙️ Про-настройки" else "⚙️ Pro Settings",
+                                    text = if (isRu) "Про-настройки" else "Pro Settings",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                 )
@@ -610,9 +610,13 @@ fun ProgressScreen(
                                         onCheckedChange = viewModel::setJpdbBottomUp,
                                     )
                                 }
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Row(
+                                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
                                     Text(if (isRu) "Лимит новых/день:" else "New/day:", style = MaterialTheme.typography.labelMedium)
-                                    listOf(10, 20, 30).forEach { lim ->
+                                    listOf(8, 12, 20, 30).forEach { lim ->
                                         FilterChip(
                                             selected = state.prefs.dailyNewCardLimit == lim,
                                             onClick = { viewModel.setDailyNewCardLimit(lim) },

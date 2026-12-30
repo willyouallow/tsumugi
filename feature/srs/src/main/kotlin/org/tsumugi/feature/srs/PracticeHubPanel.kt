@@ -61,7 +61,7 @@ private enum class PracticeStudio(
 ) {
     GRAMMAR(
         titleRu = "Грамматика",
-        subtitleRu = "397 конструкций с разбором, контекстный ввод, 37 таблиц нюансов и RU→JP",
+        subtitleRu = "397 правил, ввод, 37 таблиц нюансов и RU→JP",
         badge = "N5–N1",
         icon = Icons.AutoMirrored.Outlined.MenuBook,
         isLanguageDrill = true,
@@ -89,7 +89,7 @@ private enum class PracticeStudio(
     ),
     PITCH(
         titleRu = "Питч и Shadowing",
-        subtitleRu = "Тоновой акцент, дикторский эталон, диалоги курса и запись голоса",
+        subtitleRu = "Тоновой акцент, эталон диктора и запись голоса",
         badge = "Интонация",
         icon = Icons.Outlined.GraphicEq,
         isLanguageDrill = true,

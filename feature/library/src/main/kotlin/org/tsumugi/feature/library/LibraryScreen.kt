@@ -28,7 +28,6 @@ import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.FileOpen
 import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.Newspaper
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.School
@@ -67,7 +66,6 @@ import org.tsumugi.core.designsystem.tsumugiCardBorder
 import org.tsumugi.core.model.MediaItem
 import org.tsumugi.core.model.MediaKind
 import java.io.File
-import java.util.Locale
 import kotlin.math.roundToInt
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)

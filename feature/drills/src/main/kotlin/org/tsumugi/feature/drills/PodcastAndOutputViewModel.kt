@@ -528,6 +528,7 @@ data class RoleplayLessonOption(
     val openerRu: String,
 )
 
+@androidx.compose.runtime.Stable
 data class ActiveOutputUiState(
     val activeTab: Int = 0, // 0 = Перевод RU->JP, 1 = Мини-дневник 日記, 2 = AI Ролевой диалог
     // Tab 0: RU -> JP Translation Drills

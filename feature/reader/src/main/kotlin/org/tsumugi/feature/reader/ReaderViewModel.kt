@@ -51,6 +51,7 @@ data class DomStatusPatch(
     val status: KnowledgeStatus,
 )
 
+@androidx.compose.runtime.Stable
 data class LookupPopupState(
     val tappedSurface: String,
     val sentenceContext: String,
@@ -71,6 +72,7 @@ data class FluencySessionSummary(
     val charsPerMin: Int,
 )
 
+@androidx.compose.runtime.Stable
 data class ReaderComprehensionState(
     val bundle: MediaComprehensionBundle? = null,
     val answers: Map<String, Int> = emptyMap(),
@@ -626,7 +628,7 @@ class ReaderViewModel @Inject constructor(
                 try {
                     knowledgeRepository.recordReadingSession(mediaId, estimatedCharsRead, remainingElapsedMs)
                 } finally {
-                    kotlinx.coroutines.CancellationException().let { appScope.coroutineContext[kotlinx.coroutines.Job]?.cancel() }
+                    appScope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
                 }
             }
         } else {

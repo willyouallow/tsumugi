@@ -657,7 +657,7 @@ fun DictionaryScreen(
                             ) {
                                 Text(
                                     if (status == KnowledgeStatus.LEARNING) {
-                                        if (isRu) "✓ В FSRS" else "✓ In FSRS"
+                                        if (isRu) "✓ В карточках" else "✓ In Deck"
                                     } else {
                                         if (isRu) "+ В FSRS" else "+ FSRS"
                                     }

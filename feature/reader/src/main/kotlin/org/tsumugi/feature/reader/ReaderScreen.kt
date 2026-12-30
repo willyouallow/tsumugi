@@ -437,6 +437,12 @@ fun ReaderScreen(
                                 settings.allowContentAccess = false
                                 settings.blockNetworkLoads = true
                                 settings.cacheMode = WebSettings.LOAD_NO_CACHE
+                                webViewClient = object : android.webkit.WebViewClient() {
+                                    override fun shouldOverrideUrlLoading(
+                                        view: WebView?,
+                                        request: android.webkit.WebResourceRequest?,
+                                    ): Boolean = true
+                                }
                                 addJavascriptInterface(
                                     TsumugiJsBridge(
                                         onTap = { offset, sentence -> post { viewModel.onWordTapped(offset, sentence) } },

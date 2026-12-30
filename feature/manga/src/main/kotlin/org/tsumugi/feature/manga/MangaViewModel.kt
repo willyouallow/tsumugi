@@ -93,9 +93,9 @@ class MangaViewModel @Inject constructor(
     private val tokenizer = KuromojiMorphologicalEngine.shared
     private val sessionStartedAtMs = System.currentTimeMillis()
     private val sessionScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val visitedPages = HashSet<Int>()
-    private val countedMokuroPages = HashSet<Int>()
-    private var recognizedCharsCount = 0
+    private val visitedPages: MutableSet<Int> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val countedMokuroPages: MutableSet<Int> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val recognizedCharsCount = java.util.concurrent.atomic.AtomicInteger(0)
 
     private val _uiState = MutableStateFlow(MangaUiState(isOcrModelInstalled = mangaOcrEngine.isModelInstalled()))
     val uiState: StateFlow<MangaUiState> = _uiState.asStateFlow()
@@ -150,20 +150,7 @@ class MangaViewModel @Inject constructor(
     }
 
     private fun pruneMangaCache(cacheDir: File, activeFileName: String) {
-        val files = cacheDir.listFiles()
-            ?.filter { it.isFile && it.name != activeFileName && !it.name.endsWith(".part") }
-            ?.sortedBy { it.lastModified() }
-            ?: return
-        var totalBytes = cacheDir.listFiles()?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
-        var remainingCount = files.size + 1
-        for (old in files) {
-            if (totalBytes <= MAX_MANGA_CACHE_BYTES && remainingCount <= MAX_MANGA_CACHE_FILES) break
-            val sz = old.length()
-            if (old.delete()) {
-                totalBytes -= sz
-                remainingCount -= 1
-            }
-        }
+        pruneMangaCacheDir(cacheDir, activeFileName, MAX_MANGA_CACHE_BYTES, MAX_MANGA_CACHE_FILES)
     }
 
     private fun loadManga() {
@@ -199,7 +186,12 @@ class MangaViewModel @Inject constructor(
                     cachedPdfFile = localPdf
                     synchronized(archiveLock) {
                         val pfd = ParcelFileDescriptor.open(localPdf, ParcelFileDescriptor.MODE_READ_ONLY)
-                        val renderer = PdfRenderer(pfd)
+                        val renderer = try {
+                            PdfRenderer(pfd)
+                        } catch (t: Throwable) {
+                            runCatching { pfd.close() }
+                            throw t
+                        }
                         openPdfPfd = pfd
                         openPdfRenderer = renderer
                         pdfPageCount = renderer.pageCount
@@ -391,7 +383,7 @@ class MangaViewModel @Inject constructor(
                         )
                     }
                     if (result.text.isNotBlank()) {
-                        recognizedCharsCount += result.text.length
+                        recognizedCharsCount.addAndGet(result.text.length)
                         activeCropRect = NormalizedCropRect(nl, nt, nr, nb)
                         activeCropPage = cropPage
                         lookupBubbleOrQuery(result.text, preserveCrop = true)
@@ -573,26 +565,30 @@ class MangaViewModel @Inject constructor(
         val h = (y1 - y0).coerceAtLeast(1)
 
         val rawCrop = Bitmap.createBitmap(pageBitmap, x0, y0, w, h)
-        val maxDim = 720
-        val scaled = if (rawCrop.width > maxDim || rawCrop.height > maxDim) {
-            val ratio = maxDim.toFloat() / maxOf(rawCrop.width, rawCrop.height).toFloat()
-            Bitmap.createScaledBitmap(
-                rawCrop,
-                (rawCrop.width * ratio).toInt().coerceAtLeast(1),
-                (rawCrop.height * ratio).toInt().coerceAtLeast(1),
-                true,
-            )
-        } else {
-            rawCrop
+        var scaled: Bitmap? = null
+        try {
+            val maxDim = 720
+            scaled = if (rawCrop.width > maxDim || rawCrop.height > maxDim) {
+                val ratio = maxDim.toFloat() / maxOf(rawCrop.width, rawCrop.height).toFloat()
+                Bitmap.createScaledBitmap(
+                    rawCrop,
+                    (rawCrop.width * ratio).toInt().coerceAtLeast(1),
+                    (rawCrop.height * ratio).toInt().coerceAtLeast(1),
+                    true,
+                )
+            } else {
+                rawCrop
+            }
+            val dir = File(context.filesDir, "mined_media").apply { mkdirs() }
+            val outFile = File(dir, "manga_${System.currentTimeMillis()}.jpg")
+            outFile.outputStream().use { out ->
+                scaled.compress(Bitmap.CompressFormat.JPEG, 85, out)
+            }
+            outFile.absolutePath
+        } finally {
+            if (scaled != null && scaled !== rawCrop) scaled.recycle()
+            rawCrop.recycle()
         }
-        val dir = File(context.filesDir, "mined_media").apply { mkdirs() }
-        val outFile = File(dir, "manga_${System.currentTimeMillis()}.jpg")
-        outFile.outputStream().use { out ->
-            scaled.compress(Bitmap.CompressFormat.JPEG, 85, out)
-        }
-        if (scaled !== rawCrop) scaled.recycle()
-        rawCrop.recycle()
-        outFile.absolutePath
     }.getOrNull()
 
     private fun renderPage(index: Int) {
@@ -602,8 +598,15 @@ class MangaViewModel @Inject constructor(
                 synchronized(archiveLock) {
                     val renderer = openPdfRenderer ?: run {
                         val pfd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY)
+                        val r = try {
+                            PdfRenderer(pfd)
+                        } catch (t: Throwable) {
+                            runCatching { pfd.close() }
+                            throw t
+                        }
                         openPdfPfd = pfd
-                        PdfRenderer(pfd).also { openPdfRenderer = it }
+                        openPdfRenderer = r
+                        r
                     }
                     if (index !in 0 until renderer.pageCount) return@synchronized null
                     renderer.openPage(index).use { page ->
@@ -646,7 +649,7 @@ class MangaViewModel @Inject constructor(
         visitedPages.add(index)
         mokuroPages[index]?.let { mk ->
             if (countedMokuroPages.add(index)) {
-                recognizedCharsCount += mk.blocks.sumOf { it.text.length }
+                recognizedCharsCount.addAndGet(mk.blocks.sumOf { it.text.length })
             }
         }
         _uiState.update {
@@ -661,63 +664,28 @@ class MangaViewModel @Inject constructor(
 
     override fun onCleared() {
         audioEngine.stop()
-        closeArchiveHandles()
         val elapsedMs = System.currentTimeMillis() - sessionStartedAtMs
-        if (elapsedMs >= 10_000L && visitedPages.isNotEmpty()) {
-            val estimatedChars = maxOf(recognizedCharsCount, visitedPages.size * 45)
-            sessionScope.launch {
-                try {
+        val visitedCount = visitedPages.size
+        val charsSnapshot = recognizedCharsCount.get()
+        sessionScope.launch {
+            try {
+                closeArchiveHandles()
+                if (elapsedMs >= 10_000L && visitedCount > 0) {
+                    val estimatedChars = maxOf(charsSnapshot, visitedCount * 45)
                     knowledgeRepository.recordReadingSession(mediaId, estimatedChars, elapsedMs)
-                } finally {
-                    sessionScope.cancel()
                 }
+            } finally {
+                sessionScope.cancel()
             }
-        } else {
-            sessionScope.cancel()
         }
         super.onCleared()
     }
 
-    private fun parseMokuroJson(raw: String): Map<Int, MokuroPage> {
-        val out = HashMap<Int, MokuroPage>()
-        runCatching {
-            val root = json.parseToJsonElement(raw).jsonObject
-            val pages = root["pages"]?.jsonArray ?: return out
-            pages.forEachIndexed { idx, pEl ->
-                val pObj = pEl.jsonObject
-                val w = pObj["img_width"]?.jsonPrimitive?.intOrNull ?: 1000
-                val h = pObj["img_height"]?.jsonPrimitive?.intOrNull ?: 1400
-                val blocks = pObj["blocks"]?.jsonArray?.mapNotNull { bEl ->
-                    val bObj = bEl.jsonObject
-                    val box = bObj["box"]?.jsonArray ?: return@mapNotNull null
-                    if (box.size < 4) return@mapNotNull null
-                    val lines = bObj["lines"]?.jsonArray
-                        ?.map { it.jsonPrimitive.content }
-                        ?.joinToString("")
-                        .orEmpty()
-                    if (lines.isBlank()) return@mapNotNull null
-                    MangaBubble(
-                        xmin = box[0].jsonPrimitive.intOrNull ?: 0,
-                        ymin = box[1].jsonPrimitive.intOrNull ?: 0,
-                        xmax = box[2].jsonPrimitive.intOrNull ?: 0,
-                        ymax = box[3].jsonPrimitive.intOrNull ?: 0,
-                        text = lines,
-                    )
-                }.orEmpty()
-                out[idx] = MokuroPage(imgWidth = w, imgHeight = h, blocks = blocks)
-            }
-        }
-        return out
-    }
+    private fun parseMokuroJson(raw: String): Map<Int, MokuroPage> = parseMokuroJsonPure(raw, json)
 
-    private fun isImageName(name: String): Boolean {
-        val lower = name.lowercase()
-        return (lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".webp")) &&
-            !name.startsWith("__MACOSX")
-    }
+    private fun isImageName(name: String): Boolean = isMangaImageName(name)
 
-    private fun naturalSortKey(s: String): String =
-        s.replace(Regex("\\d+")) { it.value.padStart(8, '0') }
+    private fun naturalSortKey(s: String): String = naturalMangaSortKey(s)
 
     companion object {
         private const val MAX_MANGA_ARCHIVE_BYTES = 512L * 1024 * 1024
@@ -725,4 +693,73 @@ class MangaViewModel @Inject constructor(
         private const val MAX_MANGA_CACHE_FILES = 5
         private const val MAX_MOKURO_BYTES = 16L * 1024 * 1024
     }
+}
+
+internal fun parseMokuroJsonPure(
+    raw: String,
+    json: Json = Json { ignoreUnknownKeys = true; isLenient = true },
+): Map<Int, MokuroPage> {
+    val out = HashMap<Int, MokuroPage>()
+    runCatching {
+        val root = json.parseToJsonElement(raw).jsonObject
+        val pages = root["pages"]?.jsonArray ?: return out
+        pages.forEachIndexed { idx, pEl ->
+            val pObj = pEl.jsonObject
+            val w = pObj["img_width"]?.jsonPrimitive?.intOrNull ?: 1000
+            val h = pObj["img_height"]?.jsonPrimitive?.intOrNull ?: 1400
+            val blocks = pObj["blocks"]?.jsonArray?.mapNotNull { bEl ->
+                val bObj = bEl.jsonObject
+                val box = bObj["box"]?.jsonArray ?: return@mapNotNull null
+                if (box.size < 4) return@mapNotNull null
+                val lines = bObj["lines"]?.jsonArray
+                    ?.map { it.jsonPrimitive.content }
+                    ?.joinToString("")
+                    .orEmpty()
+                if (lines.isBlank()) return@mapNotNull null
+                MangaBubble(
+                    xmin = box[0].jsonPrimitive.intOrNull ?: 0,
+                    ymin = box[1].jsonPrimitive.intOrNull ?: 0,
+                    xmax = box[2].jsonPrimitive.intOrNull ?: 0,
+                    ymax = box[3].jsonPrimitive.intOrNull ?: 0,
+                    text = lines,
+                )
+            }.orEmpty()
+            out[idx] = MokuroPage(imgWidth = w, imgHeight = h, blocks = blocks)
+        }
+    }
+    return out
+}
+
+internal fun isMangaImageName(name: String): Boolean {
+    val lower = name.lowercase()
+    return (lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".webp")) &&
+        !name.startsWith("__MACOSX")
+}
+
+internal fun naturalMangaSortKey(s: String): String =
+    s.replace(Regex("\\d+")) { it.value.padStart(8, '0') }
+
+internal fun pruneMangaCacheDir(
+    cacheDir: File,
+    activeFileName: String,
+    maxBytes: Long,
+    maxFiles: Int,
+): Int {
+    val files = cacheDir.listFiles()
+        ?.filter { it.isFile && it.name != activeFileName && !it.name.endsWith(".part") }
+        ?.sortedBy { it.lastModified() }
+        ?: return 0
+    var totalBytes = cacheDir.listFiles()?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
+    var remainingCount = files.size + if (File(cacheDir, activeFileName).isFile) 1 else 0
+    var deleted = 0
+    for (old in files) {
+        if (totalBytes <= maxBytes && remainingCount <= maxFiles) break
+        val sz = old.length()
+        if (old.delete()) {
+            totalBytes -= sz
+            remainingCount -= 1
+            deleted += 1
+        }
+    }
+    return deleted
 }

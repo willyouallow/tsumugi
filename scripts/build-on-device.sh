@@ -69,12 +69,18 @@ if [[ "$fast_mode" -eq 0 ]]; then
     :core:sync:testDebugUnitTest
     :core:ai:testDebugUnitTest
     :core:anki:testDebugUnitTest
+    :core:designsystem:testDebugUnitTest
     :feature:library:testDebugUnitTest
     :feature:reader:testDebugUnitTest
     :feature:drills:testDebugUnitTest
     :feature:video:testDebugUnitTest
     :feature:srs:testDebugUnitTest
     :feature:progress:testDebugUnitTest
+    :feature:manga:testDebugUnitTest
+    :feature:kanji:testDebugUnitTest
+    :feature:grammar:testDebugUnitTest
+    :feature:dictionary:testDebugUnitTest
+    :app:testDebugUnitTest
   )
 fi
 if [[ "$release_mode" -eq 1 ]]; then

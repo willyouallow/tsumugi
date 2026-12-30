@@ -195,7 +195,7 @@ class ModelCatalogManager @Inject constructor(
     ) {
         val temp = File(target.parentFile, "${target.name}.part")
         val digest = java.security.MessageDigest.getInstance("SHA-256")
-        val req = Request.Builder().url(url).header("User-Agent", "Tsumugi/6.3").build()
+        val req = Request.Builder().url(url).header("User-Agent", "Tsumugi/6.4").build()
         try {
             client.newCall(req).execute().use { resp ->
                 if (!resp.isSuccessful) error("HTTP ${resp.code} ($label)")

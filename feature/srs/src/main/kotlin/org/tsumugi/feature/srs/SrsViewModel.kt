@@ -179,7 +179,8 @@ class SrsViewModel @Inject constructor(
         val typoRetried: Boolean,
     )
 
-    private data class QuizRuntimeState(
+    private @androidx.compose.runtime.Stable
+data class QuizRuntimeState(
         val selected: String?,
         val typed: String,
         val quizOk: Boolean?,

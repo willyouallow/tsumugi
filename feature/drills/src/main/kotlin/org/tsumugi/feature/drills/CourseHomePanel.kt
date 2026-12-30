@@ -767,7 +767,7 @@ fun CourseHomePanel(
                                         modifier = Modifier.fillMaxWidth(),
                                     ) {
                                         Text(
-                                            text = "⚡ $modKnownPct% слов модуля уже знакомо — сдать контрольную сразу →",
+                                            text = "$modKnownPct% слов модуля уже знакомо — сдать контрольную сразу →",
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.SemiBold,
                                             color = semantics.knownMoss,
@@ -1027,7 +1027,7 @@ private fun N5LessonRoadmapRow(
                     }
                     Text(
                         text = if (!isDone && knownPercent >= 75) {
-                            "⚡ $knownPercent% знакомо · ${lesson.kanjiChars.size} кандзи"
+                            "$knownPercent% знакомо · ${lesson.kanjiChars.size} кандзи"
                         } else {
                             "${lesson.vocabKeys.size} сл · ${lesson.kanjiChars.size} кандзи · A→B→C"
                         },

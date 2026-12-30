@@ -410,7 +410,9 @@ def main() -> None:
             count = cur.execute("SELECT COUNT(*) FROM " + table).fetchone()[0]
             cur.execute("INSERT OR REPLACE INTO metadata(key,value) VALUES (?,?)", (key + "_count", str(count)))
 
-        # 5. Always rebuild & optimize FTS5 after lexeme inserts/updates/revisions so FTS5 never drifts
+        # 5. Drop retired legacy table and always rebuild & optimize FTS5 so FTS5 never drifts
+        cur.execute("DROP TABLE IF EXISTS learning_units")
+        cur.execute("DELETE FROM metadata WHERE key = 'unit_count'")
         cur.execute("INSERT INTO lexemes_fts(lexemes_fts) VALUES('rebuild')")
         cur.execute("INSERT INTO lexemes_fts(lexemes_fts) VALUES('optimize')")
         print("[v8] Rebuilt and optimized lexemes_fts index")

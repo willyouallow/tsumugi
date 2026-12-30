@@ -72,4 +72,31 @@ class ReaderHtmlAndYoutubeTest {
     fun `decodeHtmlEntities decodes named and numeric entities safely`() {
         assertEquals("A & B < C > \"D\" 'E'", decodeHtmlEntities("A &amp; B &lt; C &gt; &quot;D&quot; &#39;E&#39;"))
     }
+
+    @Test
+    fun `ReaderHtmlBuilder binds opening quote, verb stem, and auxiliary endings inside nowrap bunsetsu`() {
+        val tokens = listOf(
+            TextToken("「", "「", null, 0, 1, isContentWord = false),
+            TextToken("見", "見る", "み", 1, 2, isContentWord = true, status = KnowledgeStatus.NEW),
+            TextToken("まし", "ます", null, 2, 4, isContentWord = false),
+            TextToken("た", "た", null, 4, 5, isContentWord = false),
+            TextToken("。", "。", null, 5, 6, isContentWord = false),
+            TextToken("」", "」", null, 6, 7, isContentWord = false),
+        )
+        val html = ReaderHtmlBuilder.buildHtml(
+            titleJp = "テスト",
+            rawText = "「見ました。」",
+            tokens = tokens,
+            orientation = ReaderOrientation.HORIZONTAL_TB,
+            furiganaMode = FuriganaMode.ALWAYS,
+            themeMode = AppThemeMode.WASHI_LIGHT,
+            fontSizeSp = 20,
+            highlightIPlusOne = false,
+        )
+        assertTrue(html.contains(".bunsetsu, .tok, .fn"))
+        assertTrue(html.contains("overflow-wrap: break-word"))
+        assertFalse(html.contains("overflow-wrap: anywhere"))
+        assertTrue(html.contains("<span class=\"bunsetsu\">"))
+        assertTrue(html.contains("&#8288;"))
+    }
 }

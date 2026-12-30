@@ -160,7 +160,7 @@ fun MangaReaderScreen(
                         )
                     }
                     IconButton(onClick = { mokuroPicker.launch(arrayOf("*/*")) }) {
-                        Icon(Icons.Outlined.Description, contentDescription = "Attach .mokuro JSON")
+                        Icon(Icons.Outlined.Description, contentDescription = "Подключить .mokuro")
                     }
                     IconButton(onClick = viewModel::toggleBubblesOverlay) {
                         Icon(

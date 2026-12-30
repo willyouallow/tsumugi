@@ -72,10 +72,7 @@ class DictionaryViewModel @Inject constructor(
                 emptyList<DictionaryHit>() to emptyList<KanjiEntry>()
             } else {
                 val hits = dictionaryRepository.search(q)
-                val kanjiList = dictionaryRepository.lookupKanji(
-                    (KanaUtils.extractUniqueKanji(q) +
-                        hits.take(3).flatMap { KanaUtils.extractUniqueKanji(it.lexeme.expression) }).distinct().take(10)
-                )
+                val kanjiList = dictionaryRepository.lookupKanji(extractLookupKanji(q, hits))
                 // Return dictionary hits immediately; rank i+1 Tatoeba examples asynchronously so typing stays instant!
                 preloadTopExamplesAsync(hits.take(2))
                 hits to kanjiList
@@ -244,3 +241,13 @@ class DictionaryViewModel @Inject constructor(
         }
     }
 }
+
+internal fun extractLookupKanji(
+    query: String,
+    hits: List<DictionaryHit>,
+    maxKanji: Int = 10,
+): List<String> =
+    (KanaUtils.extractUniqueKanji(query) +
+        hits.take(3).flatMap { KanaUtils.extractUniqueKanji(it.lexeme.expression) })
+        .distinct()
+        .take(maxKanji)

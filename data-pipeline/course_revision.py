@@ -39,7 +39,7 @@ EXTRA_HINTS = dict(zip("臼乙缶弓巾斤己士氏寸刀又巳羊𠮟舟犯非�
 
 # Same construction at two stages. Old IDs remain the primary keys of synced cards.
 SCOPES = {
-    "n2_koto_kara_n2": "に違いない · вывод о прошлом", "n2_ni_chigainai": "に違いない · уверенный вывод",
+    "n2_ni_chigainai": "に違いない · уверенный вывод",
     "n4_ba_hodo": "ば〜ほど · базовая зависимость", "n3_ba_hodo": "ば〜ほど · развитие сравнения",
     "n4_zuni_without": "ずに · действие без другого действия", "n3_zu_ni": "ずに · письменный регистр",
     "n3_uchi_ni_n3": "うちに · пока есть возможность", "n2_uchi_ni": "うちに · подходящий момент или постепенное изменение",
@@ -119,6 +119,37 @@ def apply_revision(cur):
     }
     for (expr, read), ru_gloss in curated_jlpt_ru.items():
         cur.execute("UPDATE lexemes SET gloss_ru=? WHERE expression=? AND reading=?", (ru_gloss, expr, read))
+
+    # Fill genuinely empty Russian glosses on high-frequency N5/everyday lexemes (original CC0 glosses)
+    empty_n5_cc0_ru = {
+        ("パン", "パン"): "хлеб; выпечка; булка",
+        ("珈琲", "コーヒー"): "кофе",
+        ("スマホ", "スマホ"): "смартфон",
+        ("駅前", "えきまえ"): "перед станцией; привокзальная площадь",
+        ("来日", "らいにち"): "приезд в Японию; визит в Японию",
+        ("わが国", "わがくに"): "наша страна; родина",
+        ("て", "て"): "и; затем; из-за того что (соединительная частица)",
+        ("本の", "ほんの"): "всего лишь; лишь; совсем немного",
+        ("目安", "めやす"): "ориентир; критерий; примерная оценка",
+        ("分かれる", "わかれる"): "разделяться; разветвляться; расходиться",
+        ("生き生き", "いきいき"): "живо; бодро; ярко; энергично",
+        ("何十", "なんじゅう"): "десятки; несколько десятков",
+        ("屹度", "きっと"): "наверняка; непременно; точно",
+        ("限り限り", "ぎりぎり"): "впритык; едва-едва; в самый последний момент",
+        ("颯と", "さっと"): "стремительно; мигом; резким движением",
+        ("仕舞った", "しまった"): "чёрт!; ой, беда!; вот досада!",
+        ("ずらす", "ずらす"): "сдвигать; смещать; переносить (срок)",
+        ("ずれる", "ずれる"): "смещаться; сбиваться; расходиться",
+        ("其方", "そちら"): "там; в ту сторону; вы (вежливо)",
+        ("其れで", "それで"): "поэтому; итак; и вот",
+        ("咖哩", "カレー"): "карри (блюдо)",
+        ("咖喱", "カレー"): "карри (блюдо)",
+    }
+    for (expr, read), ru_gloss in empty_n5_cc0_ru.items():
+        cur.execute(
+            "UPDATE lexemes SET gloss_ru=? WHERE expression=? AND reading=? AND (gloss_ru IS NULL OR TRIM(gloss_ru)='')",
+            (ru_gloss, expr, read),
+        )
 
     # Strip bare Warodai "(связ.:)" markers that leave dangling punctuation or empty entries
     sv_updates = []
@@ -213,8 +244,6 @@ def apply_revision(cur):
                 hint = f"Ориентиры в знаке {k}: {anchors_short or anchors or k}."
         cur.execute("UPDATE kanji SET mnemonic_ru=? WHERE literal=?", (hint, k))
     for key, title in SCOPES.items():
-        if key == "n2_koto_kara_n2":
-            continue
         prefix = title.split(" · ")[1].capitalize()
         old = cur.execute("SELECT nuance_ru FROM grammar_points WHERE id=?", (key,)).fetchone()[0]
         if key == "n2_uchi_ni":
@@ -226,26 +255,26 @@ def apply_revision(cur):
            SET title_jp=?, formation=?, summary_en=?, summary_ru=?, nuance_en=?, nuance_ru=?, pattern_regex=?, examples_json=?
            WHERE id='n2_koto_kara_n2'""",
         (
-            "〜ことから",
-            "普通形・ナ形な・Nである ＋ ことから",
-            "From the fact that; because (basis for naming or deduction).",
-            "Из-за того факта, что… / на основании того, что…",
-            "Used to state the observable reason for a judgment, origin of a name, or conclusion.",
-            "Указывает на очевидный факт как основание для вывода или происхождения названия («из-за того, что гора напоминает фуджи, её прозвали…»); звучит книжно-нейтрально.",
-            "ことから",
+            "〜ことなしに",
+            "V辞書形 ＋ ことなしに",
+            "Without doing ~ (formal/written equivalent of 〜ないで / 〜ずに).",
+            "Без того чтобы ~ / не сделав ~ (книжное)",
+            "Formal written structure emphasizing that an action happens or a result is reached without doing V.",
+            "Книжный аналог 〜ないで / 〜ずに; подчёркивает, что действие происходит без предварительного шага или перерыва («не посоветовавшись ни с кем», «не сбавляя темпа»).",
+            "ことなしに",
             json.dumps(
                 [
                     {
-                        "jp": "形が星に似ていることから、この花は「スターフラワー」と呼ばれている。",
-                        "reading": "かたちがほしににていることから、このはなはすたーふらわーとよばれている。",
-                        "ru": "Из-за того что форма напоминает звезду, этот цветок называют «звёздным».",
-                        "en": "Because its shape resembles a star, this flower is called 'starflower'.",
+                        "jp": "彼は誰にも相談することなしに、一人で転職を決めてしまった。",
+                        "reading": "かれはだれにもそうだんすることなしに、ひとりでてんしょくをきめてしまった。",
+                        "ru": "Он принял решение сменить работу в одиночку, ни с кем не посоветовавшись.",
+                        "en": "He decided to change jobs on his own without consulting anyone.",
                     },
                     {
-                        "jp": "道が濡れていることから、夜中に雨が降ったことが分かる。",
-                        "reading": "みちがぬれていることから、よなかにあめがふったことがわかる。",
-                        "ru": "По тому, что дорога мокрая, понятно, что ночью шёл дождь.",
-                        "en": "From the fact that the road is wet, we can tell it rained during the night.",
+                        "jp": "努力することなしに、大きな成果を得ることは難しい。",
+                        "reading": "どりょくすることなしに、おおきなせいかをえることはむずかしい。",
+                        "ru": "Трудно достичь большого результата без усилий.",
+                        "en": "It is difficult to achieve great results without making an effort.",
                     },
                 ],
                 ensure_ascii=False,

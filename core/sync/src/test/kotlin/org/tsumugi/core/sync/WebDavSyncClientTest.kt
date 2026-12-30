@@ -114,4 +114,11 @@ class WebDavSyncClientTest {
         val res = client.downloadRemoteSnapshotWithEtag(cfg)
         assertTrue(res.isFailure)
     }
+
+    @Test
+    fun `WebDavConfig toString masks password secret`() {
+        val rendered = cfg.toString()
+        assertTrue(rendered.contains("password=***"))
+        assertTrue(!rendered.contains("secret"))
+    }
 }

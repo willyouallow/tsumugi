@@ -29,6 +29,7 @@ import org.tsumugi.core.model.Lexeme
 import org.tsumugi.core.nlp.KanaUtils
 import javax.inject.Inject
 
+@androidx.compose.runtime.Stable
 data class KanjiPracticeState(
     val entry: KanjiEntry,
     val strokeData: KanjiStrokeData?,

@@ -335,7 +335,7 @@ object ReaderHtmlBuilder {
                 -webkit-user-select: none;
                 user-select: none;
               }
-              .tok, .fn {
+              .bunsetsu, .tok, .fn {
                 white-space: nowrap;
               }
               .tok {
@@ -412,66 +412,85 @@ object ReaderHtmlBuilder {
                 sb.append("<span$sentClass data-sentence=\"${escapeAttr(sentenceText)}\">")
                 val closingPunct = "。、．，！？!?,.:;）」』】〉》〕］）…・ー〜"
                 val openingPunct = "「『（【《〈〔［("
+                var inBunsetsu = false
                 for (tokIdx in sent.indices) {
                     val tok = sent[tokIdx]
                     val nextTok = sent.getOrNull(tokIdx + 1)
                     val nextSurface = nextTok?.surface.orEmpty()
                     val endsWithOpening = tok.surface.isNotEmpty() && tok.surface.last() in openingPunct
                     val nextIsClosing = nextSurface.isNotEmpty() && nextSurface[0] in closingPunct
-                    val nextIsBoundSuffix = nextTok != null && !nextTok.isContentWord && nextSurface.length <= 4 && !nextSurface.startsWith("「") && !nextSurface.startsWith("『") && !nextSurface.startsWith("（")
-                    val canBreakAfter = nextTok != null && !endsWithOpening && !nextIsClosing && !nextIsBoundSuffix
+                    val nextIsBoundSuffix = nextTok != null &&
+                        !nextTok.isContentWord &&
+                        nextSurface.length <= 4 &&
+                        nextSurface.isNotEmpty() &&
+                        nextSurface[0] !in openingPunct
+                    val bindToNext = nextTok != null && (endsWithOpening || nextIsClosing || nextIsBoundSuffix)
+
+                    if (!inBunsetsu && bindToNext) {
+                        sb.append("<span class=\"bunsetsu\">")
+                        inBunsetsu = true
+                    }
+
                     val escapedSurface = escapeHtml(tok.surface)
                     if (!tok.isContentWord) {
                         sb.append("<span class=\"fn\" data-offset=\"${tok.startIndex}\">$escapedSurface</span>")
-                        if (canBreakAfter) sb.append("<wbr>")
-                        continue
-                    }
-
-                    val cssClass = when (tok.status) {
-                        KnowledgeStatus.NEW -> "tok tok-new"
-                        KnowledgeStatus.LEARNING -> "tok tok-learning"
-                        KnowledgeStatus.KNOWN -> "tok tok-known"
-                        else -> "tok"
-                    }
-
-                    val hasKanji = KanaUtils.containsKanji(tok.surface)
-                    val hasReading = !tok.reading.isNullOrBlank() && tok.reading != tok.surface
-                    val tokenKanji = if (hasKanji) KanaUtils.extractUniqueKanji(tok.surface) else emptyList()
-                    val allKanjiKnown = tokenKanji.isNotEmpty() && tokenKanji.all { it in knownKanji }
-                    val satoriAsKana = furiganaMode == FuriganaMode.SATORI_ADAPTIVE_KANJI &&
-                        tok.status != KnowledgeStatus.KNOWN &&
-                        !allKanjiKnown &&
-                        hasKanji &&
-                        hasReading
-
-                    // Emit ruby in ALWAYS, SMART_ADAPTIVE (hidden via CSS on known words/kanji for Tap-to-Peek), or NONE (hidden by CSS for Tap-to-Peek)
-                    val showRuby = when (furiganaMode) {
-                        FuriganaMode.NONE -> emitHiddenPeekRuby
-                        FuriganaMode.ALWAYS -> true
-                        FuriganaMode.SMART_ADAPTIVE -> true
-                        FuriganaMode.SATORI_ADAPTIVE_KANJI -> false
-                    } && hasKanji && hasReading
-                    val fullCssClass = if (furiganaMode == FuriganaMode.SMART_ADAPTIVE && allKanjiKnown) {
-                        "$cssClass tok-kanji-known"
                     } else {
-                        cssClass
+                        val cssClass = when (tok.status) {
+                            KnowledgeStatus.NEW -> "tok tok-new"
+                            KnowledgeStatus.LEARNING -> "tok tok-learning"
+                            KnowledgeStatus.KNOWN -> "tok tok-known"
+                            else -> "tok"
+                        }
+
+                        val hasKanji = KanaUtils.containsKanji(tok.surface)
+                        val hasReading = !tok.reading.isNullOrBlank() && tok.reading != tok.surface
+                        val tokenKanji = if (hasKanji) KanaUtils.extractUniqueKanji(tok.surface) else emptyList()
+                        val allKanjiKnown = tokenKanji.isNotEmpty() && tokenKanji.all { it in knownKanji }
+                        val satoriAsKana = furiganaMode == FuriganaMode.SATORI_ADAPTIVE_KANJI &&
+                            tok.status != KnowledgeStatus.KNOWN &&
+                            !allKanjiKnown &&
+                            hasKanji &&
+                            hasReading
+
+                        // Emit ruby in ALWAYS, SMART_ADAPTIVE (hidden via CSS on known words/kanji for Tap-to-Peek), or NONE (hidden by CSS for Tap-to-Peek)
+                        val showRuby = when (furiganaMode) {
+                            FuriganaMode.NONE -> emitHiddenPeekRuby
+                            FuriganaMode.ALWAYS -> true
+                            FuriganaMode.SMART_ADAPTIVE -> true
+                            FuriganaMode.SATORI_ADAPTIVE_KANJI -> false
+                        } && hasKanji && hasReading
+                        val fullCssClass = if (furiganaMode == FuriganaMode.SMART_ADAPTIVE && allKanjiKnown) {
+                            "$cssClass tok-kanji-known"
+                        } else {
+                            cssClass
+                        }
+
+                        sb.append("<span class=\"$fullCssClass\" data-offset=\"${tok.startIndex}\" data-key=\"${escapeAttr(tok.resolvedKnowledgeKey)}\">")
+                        when {
+                            satoriAsKana -> {
+                                sb.append(escapeHtml(tok.reading!!))
+                            }
+                            showRuby -> {
+                                sb.append(renderRubyWithOkurigana(tok.surface, tok.reading!!))
+                            }
+                            else -> {
+                                sb.append(escapedSurface)
+                            }
+                        }
+                        sb.append("</span>")
                     }
 
-                    sb.append("<span class=\"$fullCssClass\" data-offset=\"${tok.startIndex}\" data-key=\"${escapeAttr(tok.resolvedKnowledgeKey)}\">")
-                    when {
-                        satoriAsKana -> {
-                            sb.append(escapeHtml(tok.reading!!))
+                    if (bindToNext) {
+                        sb.append("&#8288;")
+                    } else {
+                        if (inBunsetsu) {
+                            sb.append("</span>")
+                            inBunsetsu = false
                         }
-                        showRuby -> {
-                            sb.append(renderRubyWithOkurigana(tok.surface, tok.reading!!))
-                        }
-                        else -> {
-                            sb.append(escapedSurface)
-                        }
+                        if (nextTok != null) sb.append("<wbr>")
                     }
-                    sb.append("</span>")
-                    if (canBreakAfter) sb.append("<wbr>")
                 }
+                if (inBunsetsu) sb.append("</span>")
                 sb.append("</span>")
             }
             sb.append("</p>")
