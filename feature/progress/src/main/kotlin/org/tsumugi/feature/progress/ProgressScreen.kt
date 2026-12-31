@@ -105,6 +105,23 @@ fun ProgressScreen(
     val importBackupPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) viewModel.importBackup(uri)
     }
+    val exportApkgPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/octet-stream")
+    ) { uri ->
+        if (uri != null) viewModel.exportAnkiApkg(uri)
+    }
+    val exportTsvPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/tab-separated-values")
+    ) { uri ->
+        if (uri != null) viewModel.exportAnkiTsv(uri)
+    }
+    val notifPermLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            viewModel.setSrsReminder(true, state.prefs.srsReminderHour)
+        }
+    }
 
     Column(
         modifier = modifier
@@ -167,16 +184,33 @@ fun ProgressScreen(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text(
-                                text = if (isRu) {
-                                    "Японский голос не установлен. Озвучка слов и уроков не будет работать: Настройки Android → Синтез речи → Google TTS → установить «Японский»."
-                                } else {
-                                    "No Japanese TTS voice installed. Open Android Settings → Text-to-speech → Google TTS → install Japanese."
-                                },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onErrorContainer,
+                            Column(
                                 modifier = Modifier.padding(12.dp),
-                            )
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Text(
+                                    text = if (isRu) {
+                                        "Японский системный голос Android TTS не установлен. Диалоги курса озвучены встроенно, но для отдельных слов словаря и карточек SRS рекомендуется установить голос «Японский»."
+                                    } else {
+                                        "No Japanese TTS voice installed. Open Android Settings → Text-to-speech → install Japanese."
+                                    },
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                )
+                                OutlinedButton(
+                                    onClick = {
+                                        runCatching {
+                                            context.startActivity(
+                                                android.content.Intent("com.android.settings.TTS_SETTINGS")
+                                                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                            )
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(if (isRu) "Открыть настройки голоса Android" else "Open Android TTS Settings")
+                                }
+                            }
                         }
                     }
 
@@ -287,7 +321,7 @@ fun ProgressScreen(
                                 },
                                 progress = state.masteredKanjiCount.toFloat() / kanjiGoal.toFloat(),
                             )
-                            val gGoal = state.dbStats.grammarCount.takeIf { it > 0 } ?: 397
+                            val gGoal = state.dbStats.grammarCount.takeIf { it > 0 } ?: 469
                             MilestoneBar(
                                 label = if (isRu) "Энциклопедия грамматики N5–N1: ${state.masteredGrammarCount}/$gGoal" else "N5–N1 Grammar: ${state.masteredGrammarCount}/$gGoal",
                                 progress = state.masteredGrammarCount.toFloat() / gGoal.toFloat(),
@@ -516,6 +550,25 @@ fun ProgressScreen(
                             }
                         }
                     }
+
+                    // 2b. Local SRS Reminders & Home Screen Widget
+                    SrsRemindersCard(
+                        enabled = state.prefs.srsReminderEnabled,
+                        hour = state.prefs.srsReminderHour,
+                        onToggleReminder = { enabled ->
+                            if (enabled && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+                                androidx.core.content.ContextCompat.checkSelfPermission(
+                                    context,
+                                    android.Manifest.permission.POST_NOTIFICATIONS,
+                                ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                            ) {
+                                notifPermLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                            } else {
+                                viewModel.setSrsReminder(enabled, state.prefs.srsReminderHour)
+                            }
+                        },
+                        onSelectHour = { hour -> viewModel.setSrsReminder(true, hour) },
+                    )
 
                     // 3. Essential Backup & Placement Test
                     Card(
@@ -880,7 +933,7 @@ fun ProgressScreen(
                             }
                         }
 
-                        // Pro: Anki (.apkg) & WebDAV Sync
+                        // Pro: Anki (.apkg / TSV) & WebDAV Sync
                         Card(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                             border = tsumugiCardBorder(),
@@ -888,7 +941,7 @@ fun ProgressScreen(
                         ) {
                             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(
-                                    text = if (isRu) "Anki (.apkg) и WebDAV Синхронизация" else "Anki (.apkg) & WebDAV Sync",
+                                    text = if (isRu) "Anki (.apkg / TSV) и WebDAV Синхронизация" else "Anki (.apkg / TSV) & WebDAV Sync",
                                     style = MaterialTheme.typography.titleMedium,
                                 )
                                 OutlinedButton(
@@ -896,6 +949,20 @@ fun ProgressScreen(
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
                                     Text(if (isRu) "Импортировать колоду Anki (.apkg)" else "Import Anki Deck (.apkg)")
+                                }
+                                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    OutlinedButton(
+                                        onClick = { exportApkgPicker.launch("tsumugi_cards.apkg") },
+                                        modifier = Modifier.weight(1f),
+                                    ) {
+                                        Text(if (isRu) "Экспорт .apkg" else "Export .apkg")
+                                    }
+                                    OutlinedButton(
+                                        onClick = { exportTsvPicker.launch("tsumugi_cards.tsv") },
+                                        modifier = Modifier.weight(1f),
+                                    ) {
+                                        Text(if (isRu) "Экспорт TSV" else "Export TSV")
+                                    }
                                 }
 
                                 HorizontalDivider()
@@ -908,9 +975,37 @@ fun ProgressScreen(
                                         Text(if (isRu) "Настроить DAV" else "Config DAV")
                                     }
                                 }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = "Автосинхронизация WebDAV (раз в 12 ч)",
+                                            style = MaterialTheme.typography.bodyMedium,
+                                        )
+                                        Text(
+                                            text = "Синхронизирует граф, прогресс чтения и настройки (v9)",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                    Switch(
+                                        checked = state.prefs.webDavAutoSyncEnabled,
+                                        onCheckedChange = viewModel::setWebDavAutoSync,
+                                    )
+                                }
                             }
                         }
                     }
+
+                    UpdatesAndDiagnosticsCard(
+                        isCheckingUpdate = state.isCheckingUpdate,
+                        updateResult = state.updateCheckResult,
+                        onCheckUpdates = viewModel::checkForUpdates,
+                        onBuildDiagnostics = viewModel::buildDiagnosticsReport,
+                    )
 
                     TextButton(
                         onClick = { showLicensesDialog = true },

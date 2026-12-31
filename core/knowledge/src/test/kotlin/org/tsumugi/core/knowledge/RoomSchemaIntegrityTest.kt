@@ -14,7 +14,7 @@ import java.io.File
 class RoomSchemaIntegrityTest {
 
     @Test
-    fun `exported Room v8 schema drops zen_garden and preserves all 12 core tables`() {
+    fun `exported Room v8 schema drops zen_garden and preserves all 13 core tables`() {
         val candidates = listOf(
             File("schemas/org.tsumugi.core.knowledge.TsumugiUserDatabase/8.json"),
             File("core/knowledge/schemas/org.tsumugi.core.knowledge.TsumugiUserDatabase/8.json"),

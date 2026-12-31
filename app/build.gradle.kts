@@ -32,8 +32,8 @@ android {
         applicationId = "org.tsumugi.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 29
-        versionName = "6.4.1"
+        versionCode = 30
+        versionName = "6.5.0"
 
         ndk {
             abiFilters += "arm64-v8a"
@@ -84,6 +84,8 @@ android {
     }
 
     packaging {
+        // Compress libonnxruntime.so inside the APK (-22.6 MB download size) while keeping 100% offline OCR intact.
+        jniLibs.useLegacyPackaging = true
         // Match the arm64-only ABI filter when staging the unstripped libraries, too.
         jniLibs.excludes += listOf("**/armeabi-v7a/**", "**/x86/**", "**/x86_64/**")
         resources {
@@ -121,6 +123,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.work.runtime.ktx)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)

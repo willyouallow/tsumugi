@@ -31,7 +31,7 @@ data class SentenceXRayResult(
 
 /**
  * 100% offline morphological + grammar + particle X-Ray analyzer for any Japanese sentence.
- * Combines Kuromoji IPADIC tokenization, GrammarDetector (397 N5-N1 patterns),
+ * Combines Kuromoji IPADIC tokenization, GrammarDetector (469 N5-N1 patterns),
  * particle/auxiliary/dependent-noun/suffix explanations, and the learner's live Knowledge Graph.
  */
 object OfflineSentenceXRay {

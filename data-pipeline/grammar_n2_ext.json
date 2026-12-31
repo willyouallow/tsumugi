@@ -1,0 +1,2306 @@
+[
+  {
+    "id": "n2_ni_atatte",
+    "jlpt": 2,
+    "titleJp": "〜にあたって / 〜にあたり",
+    "formation": "N / V-る + にあたって(は)・にあたり",
+    "category": "Occasion & Timing",
+    "summaryEn": "On the occasion of; at the start of an important event or undertaking.",
+    "summaryRu": "Приступая к важному делу; по случаю значимого события.",
+    "nuanceEn": "Formal written and speech expression used for milestones, ceremonies, and major projects.",
+    "nuanceRu": "Торжественно-деловой оборот для важных начинаний (открытие, выпуск, запуск проекта); в бытовых мелочах не употребляется.",
+    "regex": "にあたって|にあたり|に当たって|に当たり",
+    "examples": [
+      {
+        "jp": "新プロジェクトを開始するにあたって、全員で目標を確認した。",
+        "reading": "しんぷろじぇくとをかいしするにあたって、ぜんいんでもくひょうをかくにんした。",
+        "en": "On starting the new project, everyone confirmed the goals together.",
+        "ru": "Приступая к новому проекту, мы все вместе сверили цели."
+      },
+      {
+        "jp": "卒業にあたり、お世話になった先生方に感謝申し上げます。",
+        "reading": "そつぎょうにあたり、おせわになったせんせいがたにかんしゃもうしあげます。",
+        "en": "On the occasion of graduation, I thank all the teachers who helped us.",
+        "ru": "По случаю выпуска выражаю благодарность преподавателям, которые нам помогали."
+      },
+      {
+        "jp": "留学にあたって、必要な書類を早めに準備しておいた。",
+        "reading": "りゅうがくにあたって、ひつようなしょるいをはやめにじゅんびしておいた。",
+        "en": "In preparation for studying abroad, I got the needed documents ready early.",
+        "ru": "Готовясь к учёбе за границей, я заранее подготовил все нужные документы."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_hanshite",
+    "jlpt": 2,
+    "titleJp": "〜に反して / 〜に反する",
+    "formation": "N + に反して・に反し・に反する + N",
+    "category": "Contrast & Opposition",
+    "summaryEn": "Contrary to; against expectations, rules, or wishes.",
+    "summaryRu": "Вопреки; против ожиданий, правил или прогноза.",
+    "nuanceEn": "Highlights a sharp contradiction with a forecast, plan, wish, or principle.",
+    "nuanceRu": "Подчёркивает прямое противоречие ожиданиям, прогнозам, правилам или желаниям (予想に反して, ルールに反する).",
+    "regex": "に反して|に反し|に反する",
+    "examples": [
+      {
+        "jp": "予想に反して、今年の冬はとても暖かかった。",
+        "reading": "よそうにはんして、ことしのふゆはとてもあたたかかった。",
+        "en": "Contrary to expectations, this winter was very warm.",
+        "ru": "Вопреки прогнозам, эта зима выдалась очень тёплой."
+      },
+      {
+        "jp": "規則に反する行動は認められません。",
+        "reading": "きそくにはんするこうどうはみとめられません。",
+        "en": "Actions that violate the rules are not permitted.",
+        "ru": "Поступки, противоречащие правилам, недопустимы."
+      },
+      {
+        "jp": "親の期待に反して、彼は音楽の道を選んだ。",
+        "reading": "おやのきたいにはんして、かれはおんがくのみちをえらんだ。",
+        "en": "Against his parents' expectations, he chose a path in music.",
+        "ru": "Вопреки ожиданиям родителей он выбрал путь музыканта."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_motozuite",
+    "jlpt": 2,
+    "titleJp": "〜に基づいて / 〜に基づき",
+    "formation": "N + に基づいて・に基づき・に基づく + N",
+    "category": "Basis & Standard",
+    "summaryEn": "Based on; grounded in facts, data, rules, or experience.",
+    "summaryRu": "На основе; исходя из данных, фактов, опыта или правил.",
+    "nuanceEn": "More objective and formal than 〜をもとに; often used with data, surveys, laws, and real events.",
+    "nuanceRu": "Более строгий и объективный вариант, чем 〜をもとに: используется с фактами, исследованиями, законами и реальными событиями.",
+    "regex": "に基づいて|に基づき|に基づく|にもとづいて|にもとづき|にもとづく",
+    "examples": [
+      {
+        "jp": "この映画は実際の出来事に基づいて作られた。",
+        "reading": "このえいがはじっさいのできごとにもとづいてつくられた。",
+        "en": "This movie was made based on real events.",
+        "ru": "Этот фильм снят на основе реальных событий."
+      },
+      {
+        "jp": "アンケート結果に基づき、サービスの改善を行う。",
+        "reading": "あんけーとけっかにもとづき、さーびすのかいぜんをおこなう。",
+        "en": "Based on the survey results, we will improve the service.",
+        "ru": "На основе результатов опроса мы проведём улучшение сервиса."
+      },
+      {
+        "jp": "科学的なデータに基づく説明は説得力がある。",
+        "reading": "かがくてきなでーたにもとづくせつめいはせっとくりょくがある。",
+        "en": "Explanations grounded in scientific data are convincing.",
+        "ru": "Объяснения, опирающиеся на научные данные, звучат убедительно."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_oujite",
+    "jlpt": 2,
+    "titleJp": "〜に応じて / 〜に応じ",
+    "formation": "N + に応じて・に応じ・に応じた + N",
+    "category": "Proportion & Adaptation",
+    "summaryEn": "According to; in proportion to; depending on changing conditions.",
+    "summaryRu": "В соответствии с; в зависимости от (уровня, ситуации, бюджета).",
+    "nuanceEn": "Shows flexible adaptation that changes in step with the preceding noun (age, ability, weather, budget).",
+    "nuanceRu": "Показывает гибкую подстройку под меняющийся параметр: уровень, возраст, бюджет, обстоятельства (レベルに応じて).",
+    "regex": "に応じて|に応じ|に応じた|におうじて",
+    "examples": [
+      {
+        "jp": "学生のレベルに応じて、クラスを三つに分けている。",
+        "reading": "がくせいのれべるにおうじて、くらすをみつにわけている。",
+        "en": "Classes are divided into three according to student level.",
+        "ru": "В зависимости от уровня студентов группы делят на три потока."
+      },
+      {
+        "jp": "季節に応じた服装を選ぶことが大切だ。",
+        "reading": "きせつにおうじたふくそうをえらぶことがたいせつだ。",
+        "en": "It is important to choose clothing suited to the season.",
+        "ru": "Важно подбирать одежду в соответствии с сезоном."
+      },
+      {
+        "jp": "予算に応じてプランを自由に調整できます。",
+        "reading": "よさんにおうじてぷらんをじゆうにちょうせいできます。",
+        "en": "You can freely adjust the plan according to your budget.",
+        "ru": "План можно свободно скорректировать под ваш бюджет."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_sotte",
+    "jlpt": 2,
+    "titleJp": "〜に沿って / 〜に沿い",
+    "formation": "N + に沿って・に沿い・に沿った + N",
+    "category": "Basis & Standard",
+    "summaryEn": "Along (a road/river); in line with (a plan, policy, or theme).",
+    "summaryRu": "Вдоль (реки, дороги); в соответствии с (планом, курсом, темой).",
+    "nuanceEn": "Works both spatially (川に沿って歩く) and figuratively (方針に沿って進める).",
+    "nuanceRu": "Имеет как пространственное значение («вдоль берега»), так и переносное («строго следуя политике, плану или теме»).",
+    "regex": "に沿って|に沿い|に沿った|にそって",
+    "examples": [
+      {
+        "jp": "川に沿って歩くと、十分ほどで公園に着きます。",
+        "reading": "かわにそってあるくと、じゅっぷんほどでこうえんにつきます。",
+        "en": "If you walk along the river, you reach the park in about ten minutes.",
+        "ru": "Если идти вдоль реки, примерно через десять минут выйдете к парку."
+      },
+      {
+        "jp": "基本方針に沿って、新しい計画を作成した。",
+        "reading": "きほんほうしんにそって、あたらしいけいかくをさくせいした。",
+        "en": "We drafted a new plan in line with the basic policy.",
+        "ru": "В соответствии с базовой политикой мы составили новый план."
+      },
+      {
+        "jp": "テーマに沿った意見を出してください。",
+        "reading": "てーまにそったいけんをだしてください。",
+        "en": "Please give opinions that stay aligned with the theme.",
+        "ru": "Пожалуйста, высказывайте мнения строго по теме."
+      }
+    ]
+  },
+  {
+    "id": "n2_wo_megutte",
+    "jlpt": 2,
+    "titleJp": "〜をめぐって / 〜をめぐる",
+    "formation": "N + をめぐって・をめぐり・をめぐる + N",
+    "category": "Topic & Focus",
+    "summaryEn": "Concerning; surrounding (a disputed issue or competing interests).",
+    "summaryRu": "Вокруг (спорного вопроса, проблемы, борьбы мнений).",
+    "nuanceEn": "Used when multiple sides debate, compete, or disagree over a central topic.",
+    "nuanceRu": "Показывает, что вокруг темы сталкиваются разные мнения, идёт спор, дискуссия или борьба.",
+    "regex": "をめぐって|をめぐり|をめぐる|を巡って|を巡る",
+    "examples": [
+      {
+        "jp": "新しい駅の建設をめぐって、住民の間で議論が続いている。",
+        "reading": "あたらしいえきのけんせつをめぐって、じゅうみんのあいだでぎろんがつづいている。",
+        "en": "Debate continues among residents over the construction of the new station.",
+        "ru": "Вокруг строительства новой станции среди жителей продолжаются споры."
+      },
+      {
+        "jp": "環境問題をめぐる国際会議が東京で開かれた。",
+        "reading": "かんきょうもんだいをめぐるこくさいかいぎがとうきょうでひらかれた。",
+        "en": "An international conference concerning environmental issues was held in Tokyo.",
+        "ru": "В Токио прошла международная конференция по экологическим проблемам."
+      },
+      {
+        "jp": "遺産をめぐって家族が争うのは悲しいことだ。",
+        "reading": "いさんをめぐってかぞくがあらそうのはかなしいことだ。",
+        "en": "It is sad when a family fights over an inheritance.",
+        "ru": "Печально, когда семья ссорится из-за наследства."
+      }
+    ]
+  },
+  {
+    "id": "n2_wo_towazu",
+    "jlpt": 2,
+    "titleJp": "〜を問わず / 〜は問わず",
+    "formation": "N + を問わず・は問わず",
+    "category": "Scope & Inclusion",
+    "summaryEn": "Regardless of; irrespective of (age, gender, weather, experience).",
+    "summaryRu": "Независимо от; не взирая на (возраст, пол, опыт, время суток).",
+    "nuanceEn": "Common on job ads, event notices, and official statements with pair nouns like 男女, 昼夜, 国籍.",
+    "nuanceRu": "Часто встречается в объявлениях о работе и правилах с парными понятиями: 年齢を問わず, 昼夜を問わず, 経験を問わず.",
+    "regex": "[をは]問わず|[をは]とわず",
+    "examples": [
+      {
+        "jp": "このボランティアは年齢や国籍を問わず誰でも参加できます。",
+        "reading": "このぼらんてぃあはねんれいやこくせきをとわずだれでもさんかできます。",
+        "en": "Anyone can join this volunteer program regardless of age or nationality.",
+        "ru": "Участвовать в этой волонтёрской программе может любой, независимо от возраста и гражданства."
+      },
+      {
+        "jp": "この店は昼夜を問わずいつも賑わっている。",
+        "reading": "このみせはちゅうやをとわずいつもにぎわっている。",
+        "en": "This shop is always lively day and night.",
+        "ru": "В этом заведении людно в любое время дня и ночи."
+      },
+      {
+        "jp": "経験は問わず、やる気のある方を募集しています。",
+        "reading": "けいけんはとわず、やるきのあるかたをぼしゅうしています。",
+        "en": "Regardless of experience, we are recruiting motivated people.",
+        "ru": "Опыт не имеет значения — ищем мотивированных кандидатов."
+      }
+    ]
+  },
+  {
+    "id": "n2_wo_komete",
+    "jlpt": 2,
+    "titleJp": "〜を込めて",
+    "formation": "N(чувство) + を込めて・を込めた + N",
+    "category": "Manner & Emotion",
+    "summaryEn": "Filled with (gratitude, love, hope, effort); wholeheartedly.",
+    "summaryRu": "Вкладывая (душу, благодарность, любовь); от всего сердца.",
+    "nuanceEn": "Preceded by nouns of emotion or sincerity (感謝, 愛, 心, 願い, 祈り).",
+    "nuanceRu": "Употребляется с существительными чувств и намерений: 心を込めて, 感謝を込めて, 願いを込めて.",
+    "regex": "を込めて|を込めた|をこめて|をこめた",
+    "examples": [
+      {
+        "jp": "感謝の気持ちを込めて、手紙を書きました。",
+        "reading": "かんしゃのきもちをこめて、てがみをかきました。",
+        "en": "I wrote a letter filled with gratitude.",
+        "ru": "Я написал письмо, вложив в него всю свою благодарность."
+      },
+      {
+        "jp": "母は毎日、心を込めてお弁当を作ってくれた。",
+        "reading": "はははまいにち、こころをこめておべんとうをつくってくれた。",
+        "en": "My mother lovingly made my bento every day.",
+        "ru": "Мама каждый день с душой готовила мне бэнто."
+      },
+      {
+        "jp": "平和への願いを込めた歌が会場に響いた。",
+        "reading": "へいわへのねがいをこめたうたがかいじょうにひびいた。",
+        "en": "A song filled with a wish for peace echoed through the hall.",
+        "ru": "В зале зазвучала песня, проникнутая пожеланием мира."
+      }
+    ]
+  },
+  {
+    "id": "n2_wo_keiki_ni",
+    "jlpt": 2,
+    "titleJp": "〜を契機に(して)",
+    "formation": "N + を契機に(して)・を契機として",
+    "category": "Turning Point",
+    "summaryEn": "Using X as a turning point / catalyst for a major change.",
+    "summaryRu": "Использовав X как поворотный момент / толчок к переменам.",
+    "nuanceEn": "More formal and weighty than 〜をきっかけに; used for major life, corporate, or historical shifts.",
+    "nuanceRu": "Более книжный и весомый аналог 〜をきっかけに: обозначает серьёзный переломный момент в жизни, компании или обществе.",
+    "regex": "を契機に|を契機として|をけいきに",
+    "examples": [
+      {
+        "jp": "病気を契機に、生活習慣を大きく見直した。",
+        "reading": "びょうきをけいきに、せいかつしゅうかんをおおきくみなおした。",
+        "en": "Using the illness as a turning point, I completely revised my lifestyle.",
+        "ru": "Болезнь стала поворотным моментом, после которого я полностью пересмотрел образ жизни."
+      },
+      {
+        "jp": "国際大会の開催を契機として、町の整備が進んだ。",
+        "reading": "こくさいたいかいのかいさいをけいきとして、まちのせいびがすすんだ。",
+        "en": "Using the international tournament as a catalyst, urban upgrades accelerated.",
+        "ru": "Проведение международного турнира дало толчок благоустройству города."
+      },
+      {
+        "jp": "転職を契機に地方へ移住する人が増えている。",
+        "reading": "てんしょくをけいきにちほうへいじゅうするひとがふえている。",
+        "en": "More people are moving to regional areas upon changing jobs.",
+        "ru": "Всё больше людей переезжают в регионы, используя смену работы как поворотную точку."
+      }
+    ]
+  },
+  {
+    "id": "n2_wo_hajime",
+    "jlpt": 2,
+    "titleJp": "〜をはじめ(として)",
+    "formation": "N + をはじめ・をはじめとして・をはじめとする + N",
+    "category": "Exemplification",
+    "summaryEn": "Starting with; led by; including (naming the most representative example).",
+    "summaryRu": "Начиная с; во главе с; в том числе (указывая главный пример).",
+    "nuanceEn": "Puts the primary or most prominent member of a group first, followed by others.",
+    "nuanceRu": "Выделяет самого главного или типичного представителя группы: 校長先生をはじめ, 東京をはじめとする大都市.",
+    "regex": "をはじめ|を始め",
+    "examples": [
+      {
+        "jp": "東京をはじめ、日本の大都市では公共交通がとても発達している。",
+        "reading": "とうきょうをはじめ、にほんのだいとしではこうきょうこうつうがとてもはったつしている。",
+        "en": "Starting with Tokyo, public transit is highly developed in Japan's major cities.",
+        "ru": "Начиная с Токио, в крупных городах Японии отлично развит общественный транспорт."
+      },
+      {
+        "jp": "社長をはじめとして、全社員がイベントに参加した。",
+        "reading": "しゃちょうをはじめとして、ぜんしゃいんがいべんとにさんかした。",
+        "en": "Led by the president, all employees participated in the event.",
+        "ru": "В мероприятии участвовали все сотрудники во главе с директором."
+      },
+      {
+        "jp": "京都には清水寺をはじめとする歴史的な建物が多い。",
+        "reading": "きょうとにはきよみずでらをはじめとするれきしてきなたてものがおおい。",
+        "en": "Kyoto has many historic buildings, starting with Kiyomizu-dera.",
+        "ru": "В Киото множество исторических зданий, включая храм Киёмидзу-дэра."
+      }
+    ]
+  },
+  {
+    "id": "n2_wo_nuki_ni_shite",
+    "jlpt": 2,
+    "titleJp": "〜を抜きにして(は)",
+    "formation": "N + を抜きにして(は)・抜きで・抜きの + N",
+    "category": "Exclusion & Necessity",
+    "summaryEn": "Without; leaving aside; omitting (often: impossible without X).",
+    "summaryRu": "Без; отбросив в сторону; если исключить (невозможно без X).",
+    "nuanceEn": "With は (〜を抜きにしては) almost always ends in a negative/impossible predicate.",
+    "nuanceRu": "Вариант с は (〜を抜きにしては) указывает на абсолютно необходимое условие и требует отрицания в конце; без は — «отбросив формальности/шутки».",
+    "regex": "を抜きにして|をぬきにして|抜きで|抜きには",
+    "examples": [
+      {
+        "jp": "彼の協力を抜きにしては、この計画は成功しなかっただろう。",
+        "reading": "かれのきょうりょくをぬきにしては、このけいかくはせいこうしなかっただろう。",
+        "en": "Without his cooperation, this project would never have succeeded.",
+        "ru": "Без его помощи этот проект вряд ли бы удался."
+      },
+      {
+        "jp": "今日は難しい話を抜きにして、楽しく飲みましょう。",
+        "reading": "きょうはむずかしいはなしをぬきにして、たのしくのみましょう。",
+        "en": "Let's leave serious talk aside today and enjoy our drinks.",
+        "ru": "Давайте сегодня отбросим сложные разговоры и просто хорошо проведём вечер."
+      },
+      {
+        "jp": "お世辞抜きで、あなたの発表が一番分かりやすかったです。",
+        "reading": "おせじぬきで、あなたのはっぴょうがいちばんわかりやすかったです。",
+        "en": "Without flattery, your presentation was the clearest of all.",
+        "ru": "Без лести, ваше выступление было самым понятным."
+      }
+    ]
+  },
+  {
+    "id": "n2_dake_ni",
+    "jlpt": 2,
+    "titleJp": "〜だけに",
+    "formation": "Простая форма / N / A-な + だけに",
+    "category": "Cause & Emphasis",
+    "summaryEn": "Precisely because; all the more because (heightened consequence).",
+    "summaryRu": "Именно потому что; тем более что (усиленный результат или контраст).",
+    "nuanceEn": "Emphasizes that a result is even stronger (good or bad) precisely due to the preceding reason.",
+    "nuanceRu": "Подчёркивает, что следствие особенно заметно или болезненно именно в силу указанной причины (期待していただけに、残念だ).",
+    "regex": "だけに",
+    "examples": [
+      {
+        "jp": "とても楽しみにしていただけに、中止になって本当に残念だ。",
+        "reading": "とてもたのしみにしていただけに、ちゅうしになってほんとうにざんねんだ。",
+        "en": "Precisely because I was looking forward to it so much, the cancellation is truly disappointing.",
+        "ru": "Именно потому, что я так этого ждал, отмена особенно обидна."
+      },
+      {
+        "jp": "この店は人気があるだけに、週末は一時間待ちになる。",
+        "reading": "このみせはにんきがあるだけに、しゅうまつはいちじかんまちになる。",
+        "en": "Precisely because this shop is popular, there is an hour wait on weekends.",
+        "ru": "Поскольку это место очень популярно, в выходные приходится ждать по часу."
+      },
+      {
+        "jp": "毎日練習しただけに、本番では落ち着いて弾けた。",
+        "reading": "まいにちれんしゅうしただけに、ほんばんではおちついてひけた。",
+        "en": "Precisely because I practiced daily, I could play calmly at the recital.",
+        "ru": "Именно благодаря ежедневным репетициям на выступлении я сыграл спокойно."
+      }
+    ]
+  },
+  {
+    "id": "n2_dake_atte",
+    "jlpt": 2,
+    "titleJp": "〜だけあって",
+    "formation": "Простая форма / N / A-な + だけあって",
+    "category": "Evaluation & Praise",
+    "summaryEn": "As expected of; worthy of (praising a natural result of status or effort).",
+    "summaryRu": "Недаром; как и следовало ожидать от (положительная оценка).",
+    "nuanceEn": "Almost always expresses admiration or positive confirmation matching reputation or experience.",
+    "nuanceRu": "Выражает восхищение и закономерность результата (в отличие от だけに, почти всегда в положительном ключе).",
+    "regex": "だけあって",
+    "examples": [
+      {
+        "jp": "十年も日本に住んでいただけあって、日本語がとても自然だ。",
+        "reading": "じゅうねんもにほんにすんでいただけあって、にほんごがとてもしぜんだ。",
+        "en": "As expected of someone who lived in Japan for ten years, their Japanese is very natural.",
+        "ru": "Недаром он прожил в Японии десять лет — его японский звучит абсолютно естественно."
+      },
+      {
+        "jp": "さすがプロだけあって、仕事のスピードが全然違う。",
+        "reading": "さすがぷろだけあって、しごとのすぴーどがぜんぜんちがう。",
+        "en": "As expected of a pro, the speed of work is on a whole different level.",
+        "ru": "Профессионал есть профессионал — скорость работы совершенно другая."
+      },
+      {
+        "jp": "有名な温泉地だけあって、旅館のサービスが素晴らしかった。",
+        "reading": "ゆうめいなおんせんちだけあって、りょかんのさーびすがすばらしかった。",
+        "en": "True to its reputation as a famous hot-spring town, the ryokan service was wonderful.",
+        "ru": "Не зря это знаменитый онсэн-курорт: обслуживание в рёкане было великолепным."
+      }
+    ]
+  },
+  {
+    "id": "n2_dake_no_koto_wa_aru",
+    "jlpt": 2,
+    "titleJp": "〜だけのことはある",
+    "formation": "Простая форма / N / A-な + だけのことはある",
+    "category": "Evaluation & Praise",
+    "summaryEn": "It's no wonder; definitely worth it (living up to effort or price).",
+    "summaryRu": "Не зря; вполне оправдывает (затраченные усилия, цену, славу).",
+    "nuanceEn": "Concludes a sentence to confirm that something lives up to its reputation, cost, or hard work.",
+    "nuanceRu": "Замыкает фразу, подтверждая, что результат стоил вложенных усилий или денег (高いだけのことはある).",
+    "regex": "だけのことはある|だけのことはあった",
+    "examples": [
+      {
+        "jp": "一時間並んだだけのことはあって、このラーメンは絶品だ。",
+        "reading": "いちじかんならんだだけのことはあって、このらーめんはぜっぴんだ。",
+        "en": "Standing in line for an hour was well worth it; this ramen is superb.",
+        "ru": "Не зря мы простояли час в очереди — этот рамэн просто шедевр."
+      },
+      {
+        "jp": "毎日欠かさず走っていただけのことはある。マラソンを完走した。",
+        "reading": "まいにちかさかずはしっていただけのことはある。まらそんをかんそうした。",
+        "en": "No wonder, after running every single day—he finished the marathon.",
+        "ru": "Ежедневные пробежки не прошли даром: он полностью пробежал марафон."
+      },
+      {
+        "jp": "評判のホテルだけあって、少し高いだけのことはある。",
+        "reading": "ひょうばんのほてるだけあって、すこしたかいだけのことはある。",
+        "en": "As a well-reviewed hotel, it is definitely worth the slightly higher price.",
+        "ru": "Отель с такой репутацией полностью оправдывает свою цену."
+      }
+    ]
+  },
+  {
+    "id": "n2_kara_shite",
+    "jlpt": 2,
+    "titleJp": "〜からして",
+    "formation": "N + からして",
+    "category": "Emphasis & Judgment",
+    "summaryEn": "Judging even from X alone; even the very first detail shows...",
+    "summaryRu": "Судя уже по одному X; уже начиная с (одной детали ясно, что...).",
+    "nuanceEn": "Picks one striking detail (appearance, name, attitude) to judge the whole, often critically.",
+    "nuanceRu": "Берёт один показательный признак (имя, внешний вид, тон), по которому уже ясно целое; часто с критическим оттенком.",
+    "regex": "からして",
+    "examples": [
+      {
+        "jp": "あの店の料理は見た目からしておいしそうだ。",
+        "reading": "あのみせのりょうりはみためからしておいしそうだ。",
+        "en": "The food at that restaurant looks delicious from its appearance alone.",
+        "ru": "Блюда в том ресторане аппетитны уже по одному внешнему виду."
+      },
+      {
+        "jp": "彼は挨拶の仕方からして他の新人とは違っていた。",
+        "reading": "かれはあいさつのしかたからしてほかのしんじんとはちがっていた。",
+        "en": "Even from the way he greeted people, he stood out from the other newcomers.",
+        "ru": "Он отличался от остальных новичков уже тем, как здоровался."
+      },
+      {
+        "jp": "そんな言い方からして、やる気がないのが分かる。",
+        "reading": "そんないいかたからして、やるきがないのがわかる。",
+        "en": "From that tone alone, it's clear he has no motivation.",
+        "ru": "Уже по одному такому тону ясно, что желания работать у него нет."
+      }
+    ]
+  },
+  {
+    "id": "n2_kara_to_itte",
+    "jlpt": 2,
+    "titleJp": "〜からといって",
+    "formation": "Простая форма + からといって 〜 ない / とは限らない",
+    "category": "Concession & Partial Negation",
+    "summaryEn": "Just because X, it doesn't follow that Y.",
+    "summaryRu": "Только потому что X, ещё не значит, что Y.",
+    "nuanceEn": "Always pairs with a negative or partial-negation ending (〜わけではない, 〜とは限らない, 〜てはいけない).",
+    "nuanceRu": "Опровергает поспешный вывод; почти всегда заканчивается на 〜わけではない, 〜とは限らない или запрет 〜てはいけない.",
+    "regex": "からといって|からと言って",
+    "examples": [
+      {
+        "jp": "値段が高いからといって、必ず品質がいいとは限らない。",
+        "reading": "ねだんがたかいからといって、かならずひんしつがいいとはかぎらない。",
+        "en": "Just because the price is high doesn't guarantee good quality.",
+        "ru": "То, что вещь дорогая, ещё не значит, что она качественная."
+      },
+      {
+        "jp": "忙しいからといって、食事を抜いてはいけない。",
+        "reading": "いそがしいからといって、しょくじをぬいてはいけない。",
+        "en": "Just because you're busy doesn't mean you should skip meals.",
+        "ru": "Даже если ты занят, пропускать приёмы пищи нельзя."
+      },
+      {
+        "jp": "日本に住んでいるからといって、自然に日本語が上手になるわけではない。",
+        "reading": "にほんにすんでいるからといって、しぜんににほんごがじょうずになるわけではない。",
+        "en": "Living in Japan does not automatically make your Japanese fluent.",
+        "ru": "То, что ты живёшь в Японии, само по себе не сделает твой японский свободным."
+      }
+    ]
+  },
+  {
+    "id": "n2_kara_suru_to",
+    "jlpt": 2,
+    "titleJp": "〜からすると / 〜からすれば",
+    "formation": "N + からすると・からすれば・からして",
+    "category": "Perspective & Judgment",
+    "summaryEn": "Judging from; from the standpoint of.",
+    "summaryRu": "Судя по; с точки зрения (кого-либо или каких-либо данных).",
+    "nuanceEn": "Used both for inferring from clues (状況からすると) and taking another person's perspective (親からすれば).",
+    "nuanceRu": "Выражает либо вывод по признакам (今の状況からすると), либо взгляд с позиции другого человека (私からすれば).",
+    "regex": "からすると|からすれば",
+    "examples": [
+      {
+        "jp": "空の色からすると、夕方までに雨が降りそうだ。",
+        "reading": "そらのいろからすると、ゆうがたまでにあめがふりそうだ。",
+        "en": "Judging from the color of the sky, it looks like rain before evening.",
+        "ru": "Судя по цвету неба, к вечеру, похоже, пойдёт дождь."
+      },
+      {
+        "jp": "親からすれば、子どもが元気でいてくれるのが一番だ。",
+        "reading": "おやからすれば、こどもがげんきでいてくれるのがいちばんだ。",
+        "en": "From a parent's standpoint, a child's health matters most.",
+        "ru": "С точки зрения родителей главное, чтобы ребёнок был здоров."
+      },
+      {
+        "jp": "彼の表情からすると、試験はうまくいったに違いない。",
+        "reading": "かれのひょうじょうからすると、しけんはうまくいったにちがいない。",
+        "en": "Judging by his expression, the exam must have gone well.",
+        "ru": "Судя по выражению его лица, экзамен наверняка прошёл успешно."
+      }
+    ]
+  },
+  {
+    "id": "n2_nai_koto_ni_wa",
+    "jlpt": 2,
+    "titleJp": "〜ないことには",
+    "formation": "V-ない / A-くない / A-でない + ことには 〜 ない",
+    "category": "Necessary Condition",
+    "summaryEn": "Unless X happens, Y cannot happen.",
+    "summaryRu": "Пока не (сделаешь X), Y не произойдёт / невозможно.",
+    "nuanceEn": "Always paired with a negative result; emphasizes an indispensable prerequisite.",
+    "nuanceRu": "Жёсткое необходимое условие: без первого шага результат невозможен (в конце обязательно отрицание или невозможность).",
+    "regex": "ないことには",
+    "examples": [
+      {
+        "jp": "実際にやってみないことには、難しいかどうか分からない。",
+        "reading": "じっさいにやってみないことには、むずかしいかどうかわからない。",
+        "en": "Unless you actually try it, you can't tell whether it's hard.",
+        "ru": "Пока сам не попробуешь, не поймёшь, сложно это или нет."
+      },
+      {
+        "jp": "本人に直接聞かないことには、詳しい事情は確認できない。",
+        "reading": "ほんにんにちょくせつきかないことには、くわしいじじょうはかくにんできない。",
+        "en": "Unless we ask the person directly, we cannot verify the details.",
+        "ru": "Пока не спросим у него лично, точные обстоятельства не выяснить."
+      },
+      {
+        "jp": "もっと予算が増えないことには、新しい設備は導入できない。",
+        "reading": "もっとよさんがふえないことには、あたらしいせつびはどうにゅうできない。",
+        "en": "Unless the budget increases, we cannot introduce new equipment.",
+        "ru": "Пока не увеличат бюджет, новое оборудование внедрить невозможно."
+      }
+    ]
+  },
+  {
+    "id": "n2_mono_ga_aru",
+    "jlpt": 2,
+    "titleJp": "〜ものがある",
+    "formation": "V-る / A-い / A-な + ものがある",
+    "category": "Strong Feeling & Impression",
+    "summaryEn": "There is something deeply ... about it; one cannot help feeling...",
+    "summaryRu": "Есть в этом нечто (поразительное, трогательное, достойное уважения).",
+    "nuanceEn": "Formal/literary way to express a strong, deeply felt impression.",
+    "nuanceRu": "Подчёркивает сильное, глубокое впечатление говорящего (感動させるものがある, 驚くべきものがある).",
+    "regex": "ものがある|ものがあった",
+    "examples": [
+      {
+        "jp": "彼の絵には見る人の心を引きつけるものがある。",
+        "reading": "かれのえにはみるひとのこころをひきつけるものがある。",
+        "en": "There is something in his paintings that draws viewers in.",
+        "ru": "В его картинах есть нечто, что притягивает взгляд зрителя."
+      },
+      {
+        "jp": "初めての海外生活には、言葉では表せない大変なものがあった。",
+        "reading": "はじめてのかいがいせいかつには、ことばではあらわせないたいへんなものがあった。",
+        "en": "My first time living abroad had hardships beyond words.",
+        "ru": "В первой жизни за границей были трудности, которые не передать словами."
+      },
+      {
+        "jp": "最近の技術の進歩には目覚ましいものがある。",
+        "reading": "さいきんのぎじゅつのしんぽにはめざましいものがある。",
+        "en": "Recent technological progress has been truly remarkable.",
+        "ru": "В современном прогрессе технологий есть нечто поистине поразительное."
+      }
+    ]
+  },
+  {
+    "id": "n2_mono_de_wa_nai",
+    "jlpt": 2,
+    "titleJp": "〜ものではない",
+    "formation": "V-る + ものではない",
+    "category": "Social Norm & Advice",
+    "summaryEn": "One should not; it is not proper to (general moral or social rule).",
+    "summaryRu": "Не следует; не принято (общая моральная или житейская норма).",
+    "nuanceEn": "Gives general wisdom or reprimands improper conduct rather than a one-time rule.",
+    "nuanceRu": "Обозначает общее правило приличия или житейскую мудрость, а не разовый запрет (人の悪口を言うものではない).",
+    "regex": "ものではない|もんじゃない",
+    "examples": [
+      {
+        "jp": "人の陰口を言うものではない。",
+        "reading": "ひとのかげぐちをいうものではない。",
+        "en": "One shouldn't speak ill of people behind their backs.",
+        "ru": "Не следует злословить о людях за их спиной."
+      },
+      {
+        "jp": "一度した約束を簡単に破るものではないよ。",
+        "reading": "いちどしたやくそくをかんたんにやぶるものではないよ。",
+        "en": "You shouldn't lightly break a promise once made.",
+        "ru": "Нельзя так легко нарушать данное обещание."
+      },
+      {
+        "jp": "結果だけを見て相手を判断するものではない。",
+        "reading": "けっかだけをみてあいてをはんだんするものではない。",
+        "en": "One should not judge someone solely by the outcome.",
+        "ru": "Не стоит судить о человеке только по конечному результату."
+      }
+    ]
+  },
+  {
+    "id": "n2_mono_nara",
+    "jlpt": 2,
+    "titleJp": "〜ものなら",
+    "formation": "V-потенциал / V-る + ものなら",
+    "category": "Hypothetical & Wish",
+    "summaryEn": "If only I could (unrealizable wish); if you dare / if it ever happened (warning).",
+    "summaryRu": "Если бы только можно было...; а попробуй-ка / если вдруг случится (предупреждение).",
+    "nuanceEn": "With potential verb = wistful unreal wish (戻れるものなら); with action verb = warning of bad result.",
+    "nuanceRu": "С потенциальной формой — несбыточное желание («если бы я мог вернуть время»); с обычным глаголом — предупреждение о плохих последствиях.",
+    "regex": "ものなら|もんなら",
+    "examples": [
+      {
+        "jp": "やり直せるものなら、もう一度二十歳から人生をやり直したい。",
+        "reading": "やりなおせるものなら、もういちどはたちからじんせいをやりなおしたい。",
+        "en": "If I could redo it, I'd like to start life over from twenty.",
+        "ru": "Если бы можно было начать заново, я бы хотел прожить жизнь с двадцати лет."
+      },
+      {
+        "jp": "そんな時間に電話しようものなら、父にひどく叱られる。",
+        "reading": "そんなじかんにでんわしようものなら、ちちにひどくしかられる。",
+        "en": "If I dared call at that hour, my father would scold me harshly.",
+        "ru": "Попробуй я позвонить в такой час — отец бы мне крепко задал."
+      },
+      {
+        "jp": "行けるものなら、今すぐ北海道へ旅行に行きたい。",
+        "reading": "いけるものなら、いますぐほっかいどうへりょこうにいきたい。",
+        "en": "If I possibly could, I'd travel to Hokkaido right now.",
+        "ru": "Если бы была возможность, я бы прямо сейчас уехал на Хоккайдо."
+      }
+    ]
+  },
+  {
+    "id": "n2_koto_ni_natteiru_rule",
+    "jlpt": 2,
+    "titleJp": "〜ことになっている / 〜こととなっている",
+    "formation": "V-る / V-ない + ことになっている・こととなっている",
+    "category": "Rule & Convention",
+    "summaryEn": "It is the rule / system / established custom that...",
+    "summaryRu": "По правилам / по установленному порядку полагается (делать X).",
+    "nuanceEn": "Describes institutional rules, schedules, or customs decided outside the speaker's personal will.",
+    "nuanceRu": "Описывает официальные правила, регламент или заведённый порядок (в отличие от личного решения ことにする).",
+    "regex": "ことになっている|こととなっている",
+    "examples": [
+      {
+        "jp": "この建物の中では、入館証を首から下げることになっている。",
+        "reading": "このたてもののなかでは、にゅうかんしょうをくびからさげることになっている。",
+        "en": "Inside this building, you are required to wear your pass around your neck.",
+        "ru": "Внутри этого здания по правилам нужно носить пропуск на шее."
+      },
+      {
+        "jp": "申請書類は提出から二週間以内に審査されることとなっている。",
+        "reading": "しんせいしょるいはていしゅつからにしゅうかんいないにしんさされることとなっている。",
+        "en": "Applications are scheduled to be reviewed within two weeks of submission.",
+        "ru": "По регламенту заявки рассматриваются в течение двух недель после подачи."
+      },
+      {
+        "jp": "うちの会社では有給休暇を毎年五日以上取ることになっている。",
+        "reading": "うちのかいしゃではゆうきゅうきゅうかをまいとしいつかいじょうとることになっている。",
+        "en": "At our company, employees are required to take at least five paid leave days yearly.",
+        "ru": "В нашей компании по правилам нужно брать не менее пяти дней оплачиваемого отпуска в год."
+      }
+    ]
+  },
+  {
+    "id": "n2_te_wa_naranai",
+    "jlpt": 2,
+    "titleJp": "〜てはならない / 〜てはならぬ",
+    "formation": "V-て + はならない",
+    "category": "Prohibition & Ethics",
+    "summaryEn": "Must never; it is strictly forbidden (moral, legal, or societal imperative).",
+    "summaryRu": "Ни в коем случае нельзя; недопустимо (строгий моральный или правовой запрет).",
+    "nuanceEn": "Stronger and more formal than 〜てはいけない; used for ethical duties, laws, and public rules.",
+    "nuanceRu": "Строже и официальнее, чем 〜てはいけない: используется для законов, морального долга и важных принципов.",
+    "regex": "てはならない|ではならない|てはならぬ",
+    "examples": [
+      {
+        "jp": "どんな理由があっても、嘘をついてはならない。",
+        "reading": "どんなりゆうがあっても、うそをついてはならない。",
+        "en": "No matter the reason, one must never tell lies.",
+        "ru": "Какой бы ни была причина, лгать недопустимо."
+      },
+      {
+        "jp": "顧客の個人情報を外部に漏らしてはならない。",
+        "reading": "こきゃくのこじんじょうほうをがいぶにもらしてはならない。",
+        "en": "Customer personal data must never be leaked externally.",
+        "ru": "Личные данные клиентов ни в коем случае нельзя передавать наружу."
+      },
+      {
+        "jp": "過去の過ちを二度と繰り返してはならない。",
+        "reading": "かこのあやまちをにどとくりかえしてはならない。",
+        "en": "We must never repeat the mistakes of the past.",
+        "ru": "Ошибки прошлого нельзя повторять вновь."
+      }
+    ]
+  },
+  {
+    "id": "n2_te_koso",
+    "jlpt": 2,
+    "titleJp": "〜てこそ",
+    "formation": "V-て + こそ",
+    "category": "Condition & Emphasis",
+    "summaryEn": "Only by doing X (can true value or understanding be achieved).",
+    "summaryRu": "Только сделав X (по-настоящему познаёшь / достигаешь Y).",
+    "nuanceEn": "Stresses that X is the essential experience required before Y becomes truly meaningful.",
+    "nuanceRu": "Подчёркивает, что истинная ценность или понимание приходит только после прохождения через X (苦労してこそ).",
+    "regex": "てこそ|でこそ",
+    "examples": [
+      {
+        "jp": "自分で稼いでみてこそ、親の苦労が初めて分かる。",
+        "reading": "じぶんでかせいでみてこそ、おやのくろうがはじめてわかる。",
+        "en": "Only by earning money yourself do you truly understand your parents' hardship.",
+        "ru": "Только начав зарабатывать самостоятельно, по-настоящему понимаешь труд родителей."
+      },
+      {
+        "jp": "毎日少しずつ続けてこそ、語学は身につくものだ。",
+        "reading": "まいにちすこしずつつづけてこそ、ごがくはみにつくものだ。",
+        "en": "Only by continuing a little each day does a language truly stick.",
+        "ru": "Язык по-настоящему усваивается, только если заниматься понемногу каждый день."
+      },
+      {
+        "jp": "健康であってこそ、仕事も趣味も楽しめる。",
+        "reading": "けんこうであってこそ、しごともしゅみもたのしめる。",
+        "en": "Only when you have your health can you enjoy both work and hobbies.",
+        "ru": "Только будучи здоровым, можно радоваться и работе, и хобби."
+      }
+    ]
+  },
+  {
+    "id": "n2_te_kara_de_wa_osoi",
+    "jlpt": 2,
+    "titleJp": "〜てからでは遅い",
+    "formation": "V-て + からでは遅い",
+    "category": "Warning & Prevention",
+    "summaryEn": "Once X happens, it will be too late.",
+    "summaryRu": "Когда X уже случится, будет слишком поздно.",
+    "nuanceEn": "Warns to take preventive action before an irreversible event occurs.",
+    "nuanceRu": "Предупреждает о необходимости действовать заранее, пока не наступили необратимые последствия.",
+    "regex": "てからでは遅い|でからでは遅い|てからではおそい",
+    "examples": [
+      {
+        "jp": "事故が起きてからでは遅いので、早めに点検しよう。",
+        "reading": "じこがおきてからではおそいので、はやめにてんけんしよう。",
+        "en": "Once an accident happens it's too late, so let's inspect early.",
+        "ru": "Когда случится авария, будет уже поздно — проведём проверку заранее."
+      },
+      {
+        "jp": "体を壊してからでは遅い。休めるときに休みなさい。",
+        "reading": "からだをこわしてからではおそい。やすめるときにやすみなさい。",
+        "en": "It's too late once you ruin your health. Rest while you can.",
+        "ru": "Когда подорвёшь здоровье, будет поздно. Отдыхай, пока есть возможность."
+      },
+      {
+        "jp": "データが消えてからでは遅いから、必ずバックアップを取っておこう。",
+        "reading": "でーたがきえてからではおそいから、かならずばっくあっぷをとっておこう。",
+        "en": "It's too late after data is lost, so always keep a backup.",
+        "ru": "Когда данные пропадут, будет поздно — обязательно сделай резервную копию."
+      }
+    ]
+  },
+  {
+    "id": "n2_yori_hoka_nai",
+    "jlpt": 2,
+    "titleJp": "〜よりほか(は)ない / 〜ほかにない",
+    "formation": "V-る + よりほか(は)ない / ほか(は)ない",
+    "category": "Necessity & Resignation",
+    "summaryEn": "There is no choice other than to; nothing left to do but...",
+    "summaryRu": "Ничего не остаётся, кроме как; единственное, что можно сделать — это...",
+    "nuanceEn": "More formal/written than 〜しかない; expresses reluctant acceptance of the sole remaining option.",
+    "nuanceRu": "Более книжный вариант 〜しかない: выражает вынужденное принятие единственного оставшегося выхода.",
+    "regex": "よりほか(は)?ない|ほか(は)?ない|より外(は)?ない",
+    "examples": [
+      {
+        "jp": "終電を逃してしまったので、歩いて帰るよりほかない。",
+        "reading": "しゅうでんをのがしてしまったので、あるいてかえるよりほかない。",
+        "en": "Since I missed the last train, there is nothing to do but walk home.",
+        "ru": "Я опоздал на последнюю электричку — ничего не остаётся, кроме как идти пешком."
+      },
+      {
+        "jp": "もう決まったことなので、受け入れるほかはない。",
+        "reading": "もうきまったことなので、うけいれるほかはない。",
+        "en": "Since it's already decided, there's no choice but to accept it.",
+        "ru": "Раз это уже решено, остаётся только принять это."
+      },
+      {
+        "jp": "原因が分かるまで、今は待つよりほかにない。",
+        "reading": "げんいんがわかるまで、いまはまつよりほかにない。",
+        "en": "Until the cause is known, all we can do now is wait.",
+        "ru": "Пока не выяснится причина, нам остаётся лишь ждать."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_soui_nai",
+    "jlpt": 2,
+    "titleJp": "〜に相違ない",
+    "formation": "Простая форма / N / A-な(без な) + に相違ない",
+    "category": "Certainty",
+    "summaryEn": "Without a doubt; undoubtedly (formal/written equivalent of に違いない).",
+    "summaryRu": "Вне всякого сомнения; несомненно (книжный аналог 〜に違いない).",
+    "nuanceEn": "Used in formal articles, reports, and reasoned arguments.",
+    "nuanceRu": "Высокий письменный стиль (газеты, доклады, аналитика); в обычном разговоре заменяется на に違いない.",
+    "regex": "に相違ない|にそういない",
+    "examples": [
+      {
+        "jp": "この政策は地域経済の活性化につながるに相違ない。",
+        "reading": "このせいさくはちいきけいざいのかっせいかにっながるにそういない。",
+        "en": "This policy will undoubtedly revitalize the local economy.",
+        "ru": "Эта политика, вне сомнения, приведёт к оживлению региональной экономики."
+      },
+      {
+        "jp": "犯人は内部の事情を詳しく知る人物に相違ない。",
+        "reading": "はんにんはないぶのじじょうをくわしくしるじんぶつにそういない。",
+        "en": "The culprit is undoubtedly someone who knows the internal details well.",
+        "ru": "Преступник несомненно хорошо знаком с внутренним устройством организации."
+      },
+      {
+        "jp": "長年努力を重ねてきたのだから、合格するに相違ない。",
+        "reading": "ながねんどりょくをかさねてきたのだから、ごうかくするにそういない。",
+        "en": "After years of sustained effort, passing is beyond doubt.",
+        "ru": "После стольких лет упорного труда успех не вызывает сомнений."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_tsuki",
+    "jlpt": 2,
+    "titleJp": "〜につき",
+    "formation": "N + につき",
+    "category": "Notice & Ratio",
+    "summaryEn": "Due to (formal signs/notices); per (rate/unit).",
+    "summaryRu": "Ввиду / по причине (в объявлениях); на каждый (единица расчёта).",
+    "nuanceEn": "Two distinct formal uses: public notices (工事中につき) and rates (お一人様につき千円).",
+    "nuanceRu": "Два чётких значения: 1) официальная причина на табличках (改装中につき休業); 2) расчёт на единицу (一名につき千円).",
+    "regex": "につき",
+    "examples": [
+      {
+        "jp": "ただいま改装中につき、来週まで休業いたします。",
+        "reading": "ただいまかいそうちゅうにつき、らいしゅうまできゅうぎょういたします。",
+        "en": "Due to ongoing renovations, we are closed until next week.",
+        "ru": "Ввиду ремонта мы закрыты до следующей недели."
+      },
+      {
+        "jp": "参加費はお一人様につき二千円となっております。",
+        "reading": "さんかひはおひとりさまにつきにせんえんとなっております。",
+        "en": "The participation fee is 2,000 yen per person.",
+        "ru": "Стоимость участия составляет 2 000 иен с человека."
+      },
+      {
+        "jp": "悪天候につき、本日の花火大会は中止となりました。",
+        "reading": "あくてんこうにつき、ほんじつのはなびたいかいはちゅうしとなりました。",
+        "en": "Due to bad weather, today's fireworks festival has been canceled.",
+        "ru": "В связи с непогодой сегодняшний фестиваль фейерверков отменён."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_wataru",
+    "jlpt": 2,
+    "titleJp": "〜にわたって / 〜にわたり",
+    "formation": "N(время/пространство/сфера) + にわたって・にわたり・にわたる + N",
+    "category": "Extent & Range",
+    "summaryEn": "Spanning across; over a period of; throughout (a wide range).",
+    "summaryRu": "На протяжении (долгого времени); охватывая (обширную территорию/сферу).",
+    "nuanceEn": "Emphasizes impressive breadth in time, geography, or number of fields.",
+    "nuanceRu": "Подчёркивает масштаб охвата: длительный период (十年間にわたり), обширную область (全国にわたって) или широту тем.",
+    "regex": "にわたって|にわたり|にわたる|に渡って|に渡り|に渡る",
+    "examples": [
+      {
+        "jp": "この橋は五年にわたる工事の末に完成した。",
+        "reading": "このはしはごねんにわたるこうじのすえにかんせいした。",
+        "en": "This bridge was completed after construction spanning five years.",
+        "ru": "Этот мост был завершён после строительства, длившегося пять лет."
+      },
+      {
+        "jp": "台風の影響は関東全域にわたっている。",
+        "reading": "たいふうのえいきょうはかんとうぜんいきにわたっている。",
+        "en": "The typhoon's impact extends across the entire Kanto region.",
+        "ru": "Влияние тайфуна распространилось на весь регион Канто."
+      },
+      {
+        "jp": "彼女は多方面にわたって活躍している。",
+        "reading": "かのじょはたほうめんにわたってかつやくしている。",
+        "en": "She is active across many different fields.",
+        "ru": "Она активно проявляет себя во многих сферах."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_tsuke_te_mo",
+    "jlpt": 2,
+    "titleJp": "〜につけ〜につけ",
+    "formation": "Простая форма / N + につけ + Простая форма / N + につけ",
+    "category": "Scope & Inclusion",
+    "summaryEn": "Whether X or Y (in every case alike).",
+    "summaryRu": "Будь то X или Y; и в том, и в другом случае.",
+    "nuanceEn": "Pairs opposites (良いにつけ悪いにつけ, 嬉しいにつけ悲しいにつけ) to show something always applies.",
+    "nuanceRu": "Соединяет антонимы (嬉しいにつけ悲しいにつけ, 行くにつけ行かないにつけ), показывая неизменность реакции в обоих случаях.",
+    "regex": "につけ.{1,15}につけ",
+    "examples": [
+      {
+        "jp": "嬉しいにつけ悲しいにつけ、真っ先に親友に連絡する。",
+        "reading": "うれしいにつけかなしいにつけ、まっさきにしんゆうにれんらくする。",
+        "en": "Whether happy or sad, I contact my best friend first.",
+        "ru": "И в радости, и в печали я первым делом звоню лучшему другу."
+      },
+      {
+        "jp": "良いにつけ悪いにつけ、今回の経験は将来役立つはずだ。",
+        "reading": "よいにつけわるいにつけ、こんかいのけいけんはしょうらいやくだつはずだ。",
+        "en": "For better or worse, this experience will surely help in the future.",
+        "ru": "К добру или к худу, но этот опыт наверняка пригодится в будущем."
+      },
+      {
+        "jp": "賛成するにつけ反対するにつけ、理由をはっきり述べるべきだ。",
+        "reading": "さんせいするにつけはんたいするにつけ、りゆうをはっきりのべるべきだ。",
+        "en": "Whether you agree or oppose, you should state your reasons clearly.",
+        "ru": "Поддерживаете вы или возражаете, нужно чётко изложить причины."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_shitara",
+    "jlpt": 2,
+    "titleJp": "〜にしたら / 〜にすれば / 〜にしても",
+    "formation": "N(лицо/группа) + にしたら・にすれば・にしても",
+    "category": "Perspective",
+    "summaryEn": "From the viewpoint of (someone else); putting oneself in X's shoes.",
+    "summaryRu": "С точки зрения X; если поставить себя на место X.",
+    "nuanceEn": "Empathizes with or imagines another person's feelings; rarely used with 私.",
+    "nuanceRu": "Помогает посмотреть на ситуацию глазами другого человека или группы (子どもにすれば, 先生にしたら).",
+    "regex": "にしたら|にすれば",
+    "examples": [
+      {
+        "jp": "親にすれば、遠くで暮らす子どものことがいつも心配なのだ。",
+        "reading": "おやにすれば、とおくでくらすこどものことがいつもしんぱいなのだ。",
+        "en": "From a parent's perspective, they always worry about a child living far away.",
+        "ru": "Родители всегда переживают за ребёнка, живущего далеко от дома."
+      },
+      {
+        "jp": "私には簡単な問題でも、初心者にしたら難しいかもしれない。",
+        "reading": "わたしにはかんたんなもんだいでも、しょしんしゃにしたらむずかしいかもしれない。",
+        "en": "Even if it's easy for me, from a beginner's standpoint it might be hard.",
+        "ru": "Даже если для меня задача простая, для новичка она может оказаться сложной."
+      },
+      {
+        "jp": "店側にしたら、急なキャンセルは大きな損失になる。",
+        "reading": "みせがわにしたら、きゅうなきゃんせるはおおきなそんしつになる。",
+        "en": "From the restaurant's point of view, sudden cancellations are a big loss.",
+        "ru": "С позиции ресторана внезапная отмена брони — серьёзный убыток."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_shite_wa",
+    "jlpt": 2,
+    "titleJp": "〜にしては",
+    "formation": "N / Простая форма + にしては",
+    "category": "Contrast & Surprise",
+    "summaryEn": "For (a beginner/age/price), surprisingly...",
+    "summaryRu": "Для (новичка, своего возраста, такой цены) неожиданно...",
+    "nuanceEn": "Contrasts an actual outcome against the standard normally expected of X (not used with hypotheticals).",
+    "nuanceRu": "Выражает удивление несоответствию норме: «для первого раза удивительно хорошо», «для лета прохладно».",
+    "regex": "にしては",
+    "examples": [
+      {
+        "jp": "初めて作ったにしては、とても上手に焼けたね。",
+        "reading": "はじめてつくったにしては、とてもじょうずにやけたね。",
+        "en": "For your first time making it, it baked really well!",
+        "ru": "Для первого раза получилось на удивление вкусно!"
+      },
+      {
+        "jp": "彼はまだ一年目にしては、落ち着いた対応ができる。",
+        "reading": "かれはまだいちねんめにしては、おちついたたいおうができる。",
+        "en": "For a first-year employee, he handles things remarkably calmly.",
+        "ru": "Для сотрудника первого года он держится удивительно уверенно."
+      },
+      {
+        "jp": "八月にしては、今日はずいぶん涼しい。",
+        "reading": "はちがつにしては、きょうはずいぶんすずしい。",
+        "en": "For August, today is quite cool.",
+        "ru": "Для августа сегодня на удивление прохладно."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_seyo",
+    "jlpt": 2,
+    "titleJp": "〜にせよ / 〜にしろ",
+    "formation": "N / Простая форма + にせよ・にしろ (часто парами A にせよ B にせよ)",
+    "category": "Concession & Scope",
+    "summaryEn": "Even if; whether A or B (in either case).",
+    "summaryRu": "Даже если; будь то A или B (в любом случае).",
+    "nuanceEn": "Slightly more formal than 〜にしても; very common in pairs (行くにせよ行かないにせよ).",
+    "nuanceRu": "Немного строже разговорного 〜にしても; особенно часто используется парами для охвата всех вариантов.",
+    "regex": "にせよ|にしろ",
+    "examples": [
+      {
+        "jp": "参加するにせよしないにせよ、明日までに返事をください。",
+        "reading": "さんかするにせよしないにせよ、あしたまでにへんじをください。",
+        "en": "Whether you attend or not, please reply by tomorrow.",
+        "ru": "Будете вы участвовать или нет, дайте ответ до завтра."
+      },
+      {
+        "jp": "冗談にしろ、そんなことを言ってはいけない。",
+        "reading": "じょうだんにしろ、そんなことをいってはいけない。",
+        "en": "Even as a joke, you shouldn't say such things.",
+        "ru": "Даже в шутку таких вещей говорить нельзя."
+      },
+      {
+        "jp": "どんな理由があるにせよ、無断欠勤は問題だ。",
+        "reading": "どんなりゆうがあるにせよ、むだんけっきんはもんだいだ。",
+        "en": "Whatever the reason may be, unexcused absence is a problem.",
+        "ru": "Какова бы ни была причина, прогул без предупреждения — проблема."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_koshita_koto_wa_nai",
+    "jlpt": 2,
+    "titleJp": "〜に越したことはない",
+    "formation": "V-る / V-ない / A-い / N + に越したことはない",
+    "category": "Advice & Best Choice",
+    "summaryEn": "Nothing is better than; it is always safest/best to...",
+    "summaryRu": "Нет ничего лучше, чем; лучше всего (на всякий случай) сделать X.",
+    "nuanceEn": "Recommends the ideal or safest choice, often for preparedness or health.",
+    "nuanceRu": "Рекомендует самый разумный и надёжный вариант: «лишним не будет», «лучше перестраховаться» (早いのに越したことはない).",
+    "regex": "に越したことはない|にこしたことはない",
+    "examples": [
+      {
+        "jp": "旅行の準備は早めに済ませておくに越したことはない。",
+        "reading": "りょこうのじゅんびははやめにすませておくにこしたことはない。",
+        "en": "Nothing beats finishing travel preparations early.",
+        "ru": "К поездке лучше всего подготовиться заранее — лишним не будет."
+      },
+      {
+        "jp": "病気にならないに越したことはないが、万一のため保険に入っておく。",
+        "reading": "びょうきにならないにこしたことはないが、まんいちのためほけんにはいっておく。",
+        "en": "Staying healthy is best of all, but I get insurance just in case.",
+        "ru": "Конечно, лучше всего вообще не болеть, но на всякий случай стоит оформить страховку."
+      },
+      {
+        "jp": "語彙は多ければ多いに越したことはない。",
+        "reading": "ごいはおおければおおいにこしたことはない。",
+        "en": "When it comes to vocabulary, the more the better.",
+        "ru": "Чем больше словарный запас, тем лучше."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_suginai",
+    "jlpt": 2,
+    "titleJp": "〜にすぎない",
+    "formation": "N / Простая форма + にすぎない",
+    "category": "Limitation & Downplaying",
+    "summaryEn": "Is nothing more than; merely; only.",
+    "summaryRu": "Всего лишь; не более чем.",
+    "nuanceEn": "Downplays scale, significance, or status in a cool, objective tone.",
+    "nuanceRu": "Сдержанно преуменьшает значимость или масштаб: «это всего лишь предположение», «лишь малая часть».",
+    "regex": "にすぎない|に過ぎない",
+    "examples": [
+      {
+        "jp": "それはまだ個人の意見にすぎない。",
+        "reading": "それはまだこじんのいけんにすぎない。",
+        "en": "That is still nothing more than a personal opinion.",
+        "ru": "Это пока всего лишь личное мнение."
+      },
+      {
+        "jp": "今回分かったのは全体のほんの一部にすぎない。",
+        "reading": "こんかいわかったのはぜんたいのほんのいちぶにすぎない。",
+        "en": "What we learned this time is merely a tiny fraction of the whole.",
+        "ru": "То, что удалось выяснить сейчас, — лишь крошечная часть картины."
+      },
+      {
+        "jp": "私は自分の仕事をしたにすぎません。",
+        "reading": "わたしはじぶんのしごとをしたにすぎません。",
+        "en": "I merely did my job.",
+        "ru": "Я всего лишь выполнил свою работу."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_kakawarazu",
+    "jlpt": 2,
+    "titleJp": "〜にかかわらず / 〜に関わらず",
+    "formation": "N / V-る・V-ない + にかかわらず",
+    "category": "Scope & Independence",
+    "summaryEn": "Regardless of; irrespective of (whether A or B).",
+    "summaryRu": "Независимо от; вне зависимости от того, (А или Б).",
+    "nuanceEn": "Neutral/objective independence (contrast with にもかかわらず 'despite' which carries surprise).",
+    "nuanceRu": "Нейтральная независимость от условия (в отличие от にもかかわらず «несмотря на», где есть оттенок неожиданности).",
+    "regex": "にかかわらず|に関わらず|に拘わらず",
+    "examples": [
+      {
+        "jp": "天候にかかわらず、試合は予定通り行われます。",
+        "reading": "てんこうにかかわらず、しあいはよていどおりおこなわれます。",
+        "en": "Regardless of the weather, the match will take place as scheduled.",
+        "ru": "Независимо от погоды матч состоится по расписанию."
+      },
+      {
+        "jp": "好き嫌いにかかわらず、仕事はきちんとこなす必要がある。",
+        "reading": "すききらいにかかわらず、しごとはきちんとこなすひつようがある。",
+        "en": "Regardless of personal likes or dislikes, work must be done properly.",
+        "ru": "Нравится или нет, работу нужно выполнять добросовестно."
+      },
+      {
+        "jp": "結果の良し悪しにかかわらず、挑戦したことに意味がある。",
+        "reading": "けっかのよしあしにかかわらず、ちょうせんしたことにいみがある。",
+        "en": "Regardless of whether the result is good or bad, trying has value.",
+        "ru": "Независимо от исхода сама попытка уже имеет смысл."
+      }
+    ]
+  },
+  {
+    "id": "n2_ni_kimatteiru_ext",
+    "jlpt": 2,
+    "titleJp": "〜に決まっている (N2推量・断定)",
+    "formation": "Простая форма / N / A-な(без な) + に決まっている",
+    "category": "Strong Conviction",
+    "summaryEn": "Must certainly be; is bound to (strong subjective certainty).",
+    "summaryRu": "Наверняка; точно; без сомнения (твёрдая личная уверенность).",
+    "nuanceEn": "Expresses strong intuitive certainty about a result or someone's reaction.",
+    "nuanceRu": "Выражает эмоциональную, категоричную уверенность говорящего в результате или чьей-то реакции.",
+    "regex": "に決まっている|にきまっている",
+    "examples": [
+      {
+        "jp": "あんなに準備したんだから、発表はうまくいくに決まっている。",
+        "reading": "あんなにじゅんびしたんだから、はっぴょうはうまくいくにきまっている。",
+        "en": "After preparing that much, the presentation is bound to go well.",
+        "ru": "После такой подготовки презентация просто обязана пройти отлично."
+      },
+      {
+        "jp": "真夜中に大声を出したら、近所から苦情が来るに決まっている。",
+        "reading": "まよなかにおおごえをだしたら、きんじょからくじょうがくるにきまっている。",
+        "en": "If you shout at midnight, neighbors are bound to complain.",
+        "ru": "Если кричать посреди ночи, соседи точно пожалуются."
+      },
+      {
+        "jp": "毎日練習をサボっていたら、試合に負けるに決まっている。",
+        "reading": "まいにちれんしゅうをさぼっていたら、しあいにまけるにきまっている。",
+        "en": "If you skip practice every day, you're bound to lose the match.",
+        "ru": "Если каждый день прогуливать тренировки, поражение гарантировано."
+      }
+    ]
+  },
+  {
+    "id": "n2_ippou_da",
+    "jlpt": 2,
+    "titleJp": "〜ばかりだ / 〜一方だ",
+    "formation": "V-る(изменение) + ばかりだ・一方だ",
+    "category": "Unidirectional Trend",
+    "summaryEn": "Only keeps getting (worse/more); steadily moving in one direction.",
+    "summaryRu": "Всё больше и больше (усиливаться / ухудшаться); неуклонная тенденция.",
+    "nuanceEn": "ばかりだ leans toward negative deterioration; 一方だ works for any strong one-way trend (rising or falling).",
+    "nuanceRu": "ばかりだ чаще описывает ухудшение (悪化するばかりだ), а 一方だ подходит для любого одностороннего тренда (増える一方だ).",
+    "regex": "ばかりだ|一方だ|いっぽうだ",
+    "examples": [
+      {
+        "jp": "物価は上がる一方で、生活がだんだん苦しくなっている。",
+        "reading": "ぶっかはあがるいっぽうで、せいかつがだんだんくるしくなっている。",
+        "en": "Prices just keep rising, making daily life steadily harder.",
+        "ru": "Цены неуклонно растут, и жить становится всё тяжелее."
+      },
+      {
+        "jp": "何もしないでいると、状況は悪化するばかりだ。",
+        "reading": "なにもしないでいると、じょうきょうはあっかするばかりだ。",
+        "en": "If we do nothing, the situation will only keep getting worse.",
+        "ru": "Если бездействовать, ситуация будет только ухудшаться."
+      },
+      {
+        "jp": "便利なアプリが増える一方だが、使いこなすのも大変だ。",
+        "reading": "べんりなあぷりがふえるいっぽうだが、つかいこなすのもたいへんだ。",
+        "en": "Useful apps just keep multiplying, though mastering them all is tough.",
+        "ru": "Удобных приложений становится всё больше, но освоить их все непросто."
+      }
+    ]
+  },
+  {
+    "id": "n2_bakari_de_wa_naku",
+    "jlpt": 2,
+    "titleJp": "〜ばかりでなく",
+    "formation": "Простая форма / N / A-な + ばかりでなく 〜 (も)",
+    "category": "Addition",
+    "summaryEn": "Not only X, but also Y.",
+    "summaryRu": "Не только X, но и Y.",
+    "nuanceEn": "Slightly more formal than 〜だけでなく; pairs naturally with も or さらに.",
+    "nuanceRu": "Более письменный и весомый синоним 〜だけでなく; во второй части обычно стоит も или さらに.",
+    "regex": "ばかりでなく|ばかりではなく",
+    "examples": [
+      {
+        "jp": "この本は内容が面白いばかりでなく、図解もとても分かりやすい。",
+        "reading": "このほんはないようがおもしろいばかりでなく、ずかいもとてもわかりやすい。",
+        "en": "This book is not only interesting in content, its diagrams are also very clear.",
+        "ru": "Эта книга не только увлекательна по содержанию, но и снабжена понятными схемами."
+      },
+      {
+        "jp": "彼は英語ばかりでなく、フランス語も流暢に話す。",
+        "reading": "かれはえいごばかりでなく、ふらんすごもりゅうちょうにはなす。",
+        "en": "He speaks not only English but also French fluently.",
+        "ru": "Он бегло говорит не только по-английски, но и по-французски."
+      },
+      {
+        "jp": "運動は健康にいいばかりでなく、ストレス解消にも役立つ。",
+        "reading": "うんどうはけんこうにいいばかりでなく、すとれすかいしょうにもやくだつ。",
+        "en": "Exercise is not only good for health, it also helps relieve stress.",
+        "ru": "Спорт полезен не только для здоровья, но и отлично снимает стресс."
+      }
+    ]
+  },
+  {
+    "id": "n2_sue_ni",
+    "jlpt": 2,
+    "titleJp": "〜末(に)",
+    "formation": "N + の末(に) / V-た + 末(に)",
+    "category": "Final Outcome",
+    "summaryEn": "After long effort/deliberation, finally reaching an outcome.",
+    "summaryRu": "В итоге; после долгих (раздумий, поисков, трудностей).",
+    "nuanceEn": "Neutral or positive/negative final outcome after a long process (unlike あげく which is always negative).",
+    "nuanceRu": "В отличие от негативного 〜あげく, подходит для любого итога длительного процесса: долгого обсуждения, учёбы или борьбы.",
+    "regex": "の末に?|た末に?|のすえに?|たすえに?",
+    "examples": [
+      {
+        "jp": "家族で何度も話し合った末に、引っ越すことを決めた。",
+        "reading": "かぞくでなんどもはなしあったすえに、ひっこすことをきめた。",
+        "en": "After talking it over many times as a family, we decided to move.",
+        "ru": "После долгих семейных обсуждений мы решили переехать."
+      },
+      {
+        "jp": "長年の研究の末、ついに新しい素材が開発された。",
+        "reading": "ながねんのけんきゅうのすえ、ついにあたらしいそざいがかいはつされた。",
+        "en": "After many years of research, a new material was finally developed.",
+        "ru": "В итоге многолетних исследований наконец был создан новый материал."
+      },
+      {
+        "jp": "迷いに迷った末、第一志望の大学を受けることにした。",
+        "reading": "まよいにまよったすえ、だいいちしぼうのだいがくをうけることにした。",
+        "en": "After endless hesitation, I decided to apply to my top-choice university.",
+        "ru": "После долгих колебаний я всё же решил поступать в вуз первой мечты."
+      }
+    ]
+  },
+  {
+    "id": "n2_kiri",
+    "jlpt": 2,
+    "titleJp": "〜きり / 〜っきり",
+    "formation": "V-た + きり(〜ない) / N(число) + きり",
+    "category": "Unchanged State & Limit",
+    "summaryEn": "Ever since doing X, nothing further happened; only (just two of us).",
+    "summaryRu": "Как сделал X, так с тех пор и не...; только лишь (вдвоём, один раз).",
+    "nuanceEn": "With V-た: the state stayed frozen ever since. With numbers/nouns: strictly limited to that amount.",
+    "nuanceRu": "После V-た — действие оборвалось и продолжения не было (会ったきり); после числительных — «только вдвоём» (二人っきり).",
+    "regex": "たきり|たっきり|二人きり|一人きり|一度きり",
+    "examples": [
+      {
+        "jp": "大学を卒業したきり、彼とは一度も会っていない。",
+        "reading": "だいがくをそつぎょうしたきり、かれとはいちどもあっていない。",
+        "en": "Ever since graduating from university, I haven't seen him once.",
+        "ru": "Как мы окончили университет, так я его ни разу и не видел."
+      },
+      {
+        "jp": "本を借りたきり、まだ一ページも読んでいない。",
+        "reading": "ほんをかりたきり、まだいちぺーじもよんでいない。",
+        "en": "I borrowed the book and haven't read a single page since.",
+        "ru": "Взял книгу — и с тех пор не прочёл ни страницы."
+      },
+      {
+        "jp": "たまには二人きりでゆっくり食事をしよう。",
+        "reading": "たまにはふたりきりでゆっくりしょくじをしよう。",
+        "en": "Let's enjoy a quiet meal just the two of us for a change.",
+        "ru": "Давай хоть иногда спокойно поужинаем вдвоём."
+      }
+    ]
+  },
+  {
+    "id": "n2_ge",
+    "jlpt": 2,
+    "titleJp": "〜げ (выглядит как...)",
+    "formation": "A-い(без い) / A-な / V-たい(без い) + げ(だ・な・に)",
+    "category": "Appearance & Emotion",
+    "summaryEn": "Seeming; looking (as if feeling an inner emotion).",
+    "summaryRu": "С (каким-то) видом; будто бы испытывая (грусть, гордость, тревогу).",
+    "nuanceEn": "More literary and nuanced than 〜そう; describes someone else's subtle outward emotional air.",
+    "nuanceRu": "Книжно-выразительный суффикс, передающий внешнее проявление чужих чувств: 悲しげに, 自信ありげに, 言いたげに.",
+    "regex": "(悲し|寂し|楽し|嬉し|不安|意味あり|自信あり|言いた|残念|怪し|不思議)げ",
+    "examples": [
+      {
+        "jp": "彼女は何か言いたげにこちらを見つめていた。",
+        "reading": "かのじょはなにかいいたげにこちらをみつめていた。",
+        "en": "She was looking this way as if wanting to say something.",
+        "ru": "Она смотрела в мою сторону с таким видом, словно хотела что-то сказать."
+      },
+      {
+        "jp": "子どもは寂しげに窓の外を眺めていた。",
+        "reading": "こどもはさびしげにまどのそとをながめていた。",
+        "en": "The child gazed out the window looking lonely.",
+        "ru": "Ребёнок с грустным видом смотрел в окно."
+      },
+      {
+        "jp": "彼は自信ありげに壇上へ上がった。",
+        "reading": "かれはじしんありげにだんじょうへあがった。",
+        "en": "He stepped onto the stage looking full of confidence.",
+        "ru": "Он поднялся на сцену с уверенным видом."
+      }
+    ]
+  },
+  {
+    "id": "n2_te_miseru",
+    "jlpt": 2,
+    "titleJp": "〜てみせる",
+    "formation": "V-て + みせる",
+    "category": "Determination & Demonstration",
+    "summaryEn": "Do X to show others; I'll prove/manage to do X no matter what.",
+    "summaryRu": "Показать на деле; обязательно добиться (доказать всем).",
+    "nuanceEn": "Either literal demonstration (弾いてみせる) or fierce resolve (必ず合格してみせる).",
+    "nuanceRu": "Либо буквальный показ умения, либо твёрдая решимость доказать результат на деле (必ず成功させてみせる).",
+    "regex": "てみせる|でみせる|てみせます|でみせます|て見せる",
+    "examples": [
+      {
+        "jp": "次の試験では必ず合格してみせます。",
+        "reading": "つぎのしけんではかならずごうかくしてみせます。",
+        "en": "I will definitely pass the next exam, you'll see.",
+        "ru": "На следующем экзамене я обязательно сдам — вот увидите."
+      },
+      {
+        "jp": "先生がお手本として一度弾いてみせてくれた。",
+        "reading": "せんせいがおてほんとしていちどひいてみせてくれた。",
+        "en": "The teacher played it once as a demonstration.",
+        "ru": "Учитель сыграл один раз в качестве образца."
+      },
+      {
+        "jp": "どんな困難があっても、この計画を最後までやり遂げてみせる。",
+        "reading": "どんなこんなんがあっても、このけいかくをさいごまでやりとげてみせる。",
+        "en": "No matter the obstacles, I will see this plan through to the end.",
+        "ru": "Несмотря ни на какие трудности, я доведу этот проект до конца."
+      }
+    ]
+  },
+  {
+    "id": "n2_nuku",
+    "jlpt": 2,
+    "titleJp": "〜抜く",
+    "formation": "V-ます основа + 抜く",
+    "category": "Completion & Perseverance",
+    "summaryEn": "Do X thoroughly to the very end despite hardship.",
+    "summaryRu": "Довести X до самого конца, выстоять, сделать основательно.",
+    "nuanceEn": "Highlights grit, endurance, or thoroughness (走り抜く, 考え抜く, やり抜く).",
+    "nuanceRu": "Подчёркивает выдержку и доведение дела до конца вопреки усталости (走り抜く, 考え抜く, 生き抜く).",
+    "regex": "(やり|走り|考え|守り|耐え|戦い|生き|悩み|読み|調べ)抜[くきけかい]",
+    "examples": [
+      {
+        "jp": "苦しいレースだったが、最後まで諦めずに走り抜いた。",
+        "reading": "くるしいれーすだったが、さいごまであきらめずにはしりぬいた。",
+        "en": "It was a grueling race, but I ran all the way through without giving up.",
+        "ru": "Забег был тяжёлым, но я не сдался и добежал до самого финиша."
+      },
+      {
+        "jp": "一週間考え抜いた末に、ようやく答えが見つかった。",
+        "reading": "いっしゅうかんかんがえぬいたすえに、ようやくこたえがみつかった。",
+        "en": "After thinking it through for a whole week, I finally found the answer.",
+        "ru": "Продумав всё до мелочей за целую неделю, я наконец нашёл ответ."
+      },
+      {
+        "jp": "一度始めたことは最後までやり抜くつもりだ。",
+        "reading": "いちどはじめたことはさいごまでやりぬくつもりだ。",
+        "en": "Once I start something, I intend to see it through to the end.",
+        "ru": "Раз уж начал дело, я намерен довести его до конца."
+      }
+    ]
+  },
+  {
+    "id": "n2_komu",
+    "jlpt": 2,
+    "titleJp": "〜込む (углубление и накопление)",
+    "formation": "V-ます основа + 込む",
+    "category": "Compound Verb Aspect",
+    "summaryEn": "Deeply, thoroughly, or remaining stuck in a state (考え込む, 黙り込む, 話し込む).",
+    "summaryRu": "Глубоко погрузиться в действие или состояние; прочно закрепиться.",
+    "nuanceEn": "Beyond physical motion 'into', N2 tests the state-deepening nuance (黙り込む, 寝込む, 教え込む).",
+    "nuanceRu": "Помимо движения «внутрь», на N2 важно значение глубокого погружения или затяжного состояния (考え込む, 寝込む, 話し込む).",
+    "regex": "(考え|黙り|話し|寝|冷え|混み|思い|教え|書き|読み)込[むみめんだ]",
+    "examples": [
+      {
+        "jp": "久しぶりの再会で、カフェで三時間も話し込んでしまった。",
+        "reading": "ひさしぶりのさいかいで、かふぇでさんじかんもはなしこんでしまった。",
+        "en": "Reuniting after so long, we got absorbed in talking for three hours at the cafe.",
+        "ru": "Встретившись спустя долгое время, мы заговорились в кафе на целых три часа."
+      },
+      {
+        "jp": "風邪をこじらせて、三日も寝込んでしまった。",
+        "reading": "かぜをこじらせて、みっかもねこんでしまった。",
+        "en": "My cold got worse and I was stuck in bed for three days.",
+        "ru": "Я запустил простуду и слёг в постель на три дня."
+      },
+      {
+        "jp": "難しい質問を受けて、彼はしばらく考え込んだ。",
+        "reading": "むずかしいしつもんをうけて、かれはしばらくかんがえこんだ。",
+        "en": "Receiving a tough question, he fell deep into thought for a while.",
+        "ru": "Услышав сложный вопрос, он надолго задумался."
+      }
+    ]
+  },
+  {
+    "id": "n2_au_mutual",
+    "jlpt": 2,
+    "titleJp": "〜合う",
+    "formation": "V-ます основа + 合う",
+    "category": "Reciprocal Action",
+    "summaryEn": "Do X with or to each other mutually.",
+    "summaryRu": "Делать X взаимно / друг с другом (помогать, обсуждать, понимать).",
+    "nuanceEn": "Essential compound verb suffix for mutual cooperation or conflict (助け合う, 話し合う, 譲り合う).",
+    "nuanceRu": "Образует глаголы взаимного действия: 助け合う (помогать друг другу), 話し合う (обсуждать вместе), 認め合う (признавать друг друга).",
+    "regex": "(助け|話し|支え|分かち|譲り|認め|笑い|向き|見つめ|教え)合[ういえたっ]",
+    "examples": [
+      {
+        "jp": "困ったときはみんなで助け合うことが大切だ。",
+        "reading": "こまったときはみんなでたすけあうことがたいせつだ。",
+        "en": "In hard times, it is important for everyone to help each other.",
+        "ru": "В трудную минуту важно помогать друг другу."
+      },
+      {
+        "jp": "結論を出す前に、もう一度じっくり話し合いましょう。",
+        "reading": "けつろんをだすまえに、もういちどじっくりはなしあいましょう。",
+        "en": "Before reaching a conclusion, let's talk it over thoroughly once more.",
+        "ru": "Прежде чем делать выводы, давайте ещё раз спокойно всё обсудим."
+      },
+      {
+        "jp": "喜びを分かち合える仲間がいるのは幸せなことだ。",
+        "reading": "よろこびをわかちあえるなかまがいるのはしあわせなことだ。",
+        "en": "Having friends with whom you can share joy is a blessing.",
+        "ru": "Счастье — когда рядом есть друзья, с которыми можно разделить радость."
+      }
+    ]
+  },
+  {
+    "id": "n2_uru_enai",
+    "jlpt": 2,
+    "titleJp": "〜得る (うる / える) / 〜得ない (えない)",
+    "formation": "V-ます основа + 得る(うる・える) / 得ない(えない)",
+    "category": "Possibility",
+    "summaryEn": "Can possibly happen; impossible / inconceivable (〜得ない).",
+    "summaryRu": "Вполне возможно; может случиться / совершенно невозможно (〜得ない).",
+    "nuanceEn": "Formal possibility; dictionary form reads うる or える, negative is always えない (あり得ない).",
+    "nuanceRu": "Книжный показатель принципиальной возможности или невозможности: あり得る («вполне возможно»), あり得ない («этого не может быть»).",
+    "regex": "得る|得ない|うる|えない|あり得",
+    "examples": [
+      {
+        "jp": "どんなに注意していても、ミスは起こり得る。",
+        "reading": "どんなにちゅういしていても、みすはおこりうる。",
+        "en": "No matter how careful you are, mistakes can still happen.",
+        "ru": "Как бы внимательно ты ни работал, ошибки всё равно возможны."
+      },
+      {
+        "jp": "そんな偶然は到底あり得ないと思う。",
+        "reading": "そんなぐうぜんはとうていありえないとおもう。",
+        "en": "I think such a coincidence is completely impossible.",
+        "ru": "По-моему, такое совпадение совершенно невозможно."
+      },
+      {
+        "jp": "この計画は多くの市民の支持を得られる可能性がある。",
+        "reading": "このけいかくはおおくのしみんのしじをえられるかのうせいがある。",
+        "en": "This plan has the potential to gain broad public support.",
+        "ru": "Этот план может получить поддержку многих горожан."
+      }
+    ]
+  },
+  {
+    "id": "n2_ka_nai_ka_no_uchi_ni",
+    "jlpt": 2,
+    "titleJp": "〜か〜ないかのうちに",
+    "formation": "V-る / V-た + か + V-ないかのうちに",
+    "category": "Immediate Succession",
+    "summaryEn": "No sooner had X happened than Y occurred; barely finished X when Y.",
+    "summaryRu": "Не успел(о) ещё X закончиться, как тут же произошло Y.",
+    "nuanceEn": "Describes two events occurring almost simultaneously with vivid immediacy.",
+    "nuanceRu": "Подчёркивает мгновенную смену событий: первое действие едва успело начаться или завершиться, как уже наступило второе.",
+    "regex": "かないかのうちに",
+    "examples": [
+      {
+        "jp": "ベルが鳴るか鳴らないかのうちに、生徒たちは教室を飛び出した。",
+        "reading": "べるがなるかならないかのうちに、せいとたちはきょうしつをとびだした。",
+        "en": "No sooner had the bell rung than the students dashed out of the classroom.",
+        "ru": "Не успел прозвенеть звонок, как ученики выбежали из класса."
+      },
+      {
+        "jp": "ベッドに入るか入らないかのうちに、ぐっすり眠ってしまった。",
+        "reading": "べっどにはいるかはいらないかのうちに、ぐっすりねむってしまった。",
+        "en": "Barely had I gotten into bed when I fell fast asleep.",
+        "ru": "Не успел я лечь в постель, как тут же крепко уснул."
+      },
+      {
+        "jp": "駅に着くか着かないかのうちに、大粒の雨が降り出した。",
+        "reading": "えきにつくかつかないかのうちに、おおつぶのあめがふりだした。",
+        "en": "No sooner did I arrive at the station than heavy rain started falling.",
+        "ru": "Едва я успел дойти до станции, как хлынул крупный дождь."
+      }
+    ]
+  },
+  {
+    "id": "n2_ka_to_omou_to",
+    "jlpt": 2,
+    "titleJp": "〜かと思うと / 〜かと思ったら (N2急速変化)",
+    "formation": "V-た + かと思うと・かと思ったら",
+    "category": "Rapid Contrast & Change",
+    "summaryEn": "Just when you thought X, immediately the opposite Y happens.",
+    "summaryRu": "Только показалось, что X — и тут же (резкая смена) Y.",
+    "nuanceEn": "Highlights rapid, surprising alternation (e.g., changeable weather or mood); not used for speaker's own intentional act.",
+    "nuanceRu": "Передаёт стремительную, неожиданную смену явлений (погода, настроение ребёнка); не используется для намеренных действий самого говорящего.",
+    "regex": "かと思うと|かと思ったら",
+    "examples": [
+      {
+        "jp": "山の天気は変わりやすく、晴れたかと思うと急に霧が出てきた。",
+        "reading": "やまのてんきはかわりやすく、はれたかとおもうときゅうにきりがでてきた。",
+        "en": "Mountain weather changes fast; no sooner did it clear up than fog rolled in.",
+        "ru": "Погода в горах переменчива: только прояснилось, как тут же опустился туман."
+      },
+      {
+        "jp": "赤ちゃんは泣いていたかと思うと、もうにこにこ笑っている。",
+        "reading": "あかちゃんはないていたかとおもうと、もうにこにこわらっている。",
+        "en": "Just when the baby was crying, it's already smiling happily.",
+        "ru": "Малыш только что плакал — и вот уже радостно улыбается."
+      },
+      {
+        "jp": "桜が咲いたかと思ったら、あっという間に散ってしまった。",
+        "reading": "さくらがさいたかとおもったら、あっというまにちってしまった。",
+        "en": "No sooner had the cherry blossoms bloomed than they fell in a flash.",
+        "ru": "Казалось, сакура только расцвела, а уже мгновенно облетела."
+      }
+    ]
+  },
+  {
+    "id": "n2_sai_ni",
+    "jlpt": 2,
+    "titleJp": "〜際(に) / 〜際は",
+    "formation": "N + の際(に) / V-る・V-た + 際(に)",
+    "category": "Formal Timing",
+    "summaryEn": "When; on the occasion of (polite/formal alternative to とき).",
+    "summaryRu": "При (входе, оформлении, обращении); во время (вежливо-деловой вариант とき).",
+    "nuanceEn": "Very common in announcements, customer service, and manuals (お帰りの際は, ご利用の際に).",
+    "nuanceRu": "Постоянно звучит в объявлениях, сервисе и инструкциях: お帰りの際はお忘れ物のないようご注意ください.",
+    "regex": "の際に?|る際に?|た際に?|の際は",
+    "examples": [
+      {
+        "jp": "お降りの際は、足元にご注意ください。",
+        "reading": "おおりのさいは、あしもとにごちゅういください。",
+        "en": "When exiting, please watch your step.",
+        "ru": "При выходе, пожалуйста, будьте осторожны и смотрите под ноги."
+      },
+      {
+        "jp": "ご不明な点がございましたら、いつでもお問い合わせの際にお伝えください。",
+        "reading": "ごふめいなてんがございましたら、いつでもおといあわせのさいにおつたえください。",
+        "en": "If anything is unclear, please let us know whenever you contact us.",
+        "ru": "Если возникнут вопросы, пожалуйста, сообщите о них при обращении."
+      },
+      {
+        "jp": "日本へ出張した際に、古い友人に再会した。",
+        "reading": "にほんへしゅっちょうしたさいに、ふるいゆうじんにさいかいした。",
+        "en": "During my business trip to Japan, I reunited with an old friend.",
+        "ru": "Во время командировки в Японию я встретился со старым другом."
+      }
+    ]
+  },
+  {
+    "id": "n2_tokoro_wo",
+    "jlpt": 2,
+    "titleJp": "〜ところを",
+    "formation": "V-ている / A-い / Nの + ところを",
+    "category": "Polite Apology & Interruption",
+    "summaryEn": "Even though / right when (apologizing for interrupting or thanking despite busyness).",
+    "summaryRu": "Несмотря на то что вы (заняты / отдыхаете); в самый момент (извинение или благодарность).",
+    "nuanceEn": "Classic polite Japanese opening for apologies/thanks (お忙しいところを), or catching someone mid-act.",
+    "nuanceRu": "Вежливая формула благодарности или извинения (お忙しいところをすみません), а также «застал в момент, когда...».",
+    "regex": "ところを",
+    "examples": [
+      {
+        "jp": "お忙しいところをお時間をいただき、ありがとうございます。",
+        "reading": "おいそがしいところをおじかんをいただき、ありがとうございます。",
+        "en": "Thank you for making time despite being so busy.",
+        "ru": "Благодарю вас за то, что уделили время, несмотря на занятость."
+      },
+      {
+        "jp": "お休みのところを申し訳ありませんが、少し確認したいことがあります。",
+        "reading": "おやすみのところをもうしわけありませんが、すこしかくにんしたいことがあります。",
+        "en": "I'm sorry to disturb you on your day off, but there's something I need to check.",
+        "ru": "Прошу прощения, что беспокою в выходной, но нужно кое-что уточнить."
+      },
+      {
+        "jp": "ちょうど家を出ようとしているところを、友人に呼び止められた。",
+        "reading": "ちょうどいえをでようとしているところを、ゆうじんによびとめられた。",
+        "en": "Just as I was about to leave home, a friend called out to stop me.",
+        "ru": "Как раз в тот момент, когда я собирался выйти из дома, меня окликнул друг."
+      }
+    ]
+  },
+  {
+    "id": "n2_tokoro_de_wa",
+    "jlpt": 2,
+    "titleJp": "〜ところによると / 〜ところでは",
+    "formation": "V-た(сведения) / Nの + ところによると・ところでは",
+    "category": "Source of Information",
+    "summaryEn": "According to what I heard/investigated/saw.",
+    "summaryRu": "По (сведениям, результатам проверки, словам очевидцев).",
+    "nuanceEn": "Follows verbs of inquiry/perception (聞いた, 調べた, 見た) to cite one's information source.",
+    "nuanceRu": "Ставится после глаголов получения информации (聞いたところによると, 調べたところでは) и указывает источник данных.",
+    "regex": "ところによると|ところによれば|ところでは",
+    "examples": [
+      {
+        "jp": "天気予報で聞いたところによると、明日は全国的に晴れるそうだ。",
+        "reading": "てんきよほうできいたところによると、あしたはぜんこくてきにはれるそうだ。",
+        "en": "According to what I heard on the weather forecast, it will be sunny nationwide tomorrow.",
+        "ru": "Судя по прогнозу погоды, завтра по всей стране будет ясно."
+      },
+      {
+        "jp": "私が調べたところでは、この単語は江戸時代から使われている。",
+        "reading": "わたしがしらべたところでは、このたんごはえどじだいからつかわれている。",
+        "en": "From what I investigated, this word has been used since the Edo period.",
+        "ru": "По моим данным, это слово используется ещё с эпохи Эдо."
+      },
+      {
+        "jp": "噂に聞いたところによれば、駅前に新しい図書館ができるらしい。",
+        "reading": "うわさにきいたところによれば、えきまえにあたらしいとしょかんができるらしい。",
+        "en": "According to rumor, a new library will be built in front of the station.",
+        "ru": "По слухам, перед станцией собираются открыть новую библиотеку."
+      }
+    ]
+  },
+  {
+    "id": "n2_tomo_naku",
+    "jlpt": 2,
+    "titleJp": "〜ともなく / 〜ともなしに",
+    "formation": "V-る / Вопр.слово + ともなく・ともなしに",
+    "category": "Unconscious Action",
+    "summaryEn": "Without really intending to; absentmindedly; somehow.",
+    "summaryRu": "Непроизвольно; сам того не замечая; без особой цели.",
+    "nuanceEn": "Used with passive perception verbs (見る, 聞く, 考える) or question words (誰ともなく, いつともなく).",
+    "nuanceRu": "Описывает невольное действие без чёткого намерения: 見るともなく見ていた («машинально смотрел»), 誰ともなく («кто-то, неизвестно кто»).",
+    "regex": "ともなく|ともなしに",
+    "examples": [
+      {
+        "jp": "テレビを見るともなく見ていたら、懐かしい曲がかかった。",
+        "reading": "てれびをみるともなくみていたら、なつかしいきょくがかかった。",
+        "en": "While watching TV absentmindedly, a nostalgic song came on.",
+        "ru": "Я машинально поглядывал в телевизор, и вдруг зазвучала знакомая песня."
+      },
+      {
+        "jp": "誰ともなく拍手が始まり、やがて会場全体に広がった。",
+        "reading": "だれともなくはくしゅがはじまり、やがてかいじょうぜんたいにひろがった。",
+        "en": "Someone started applauding, and soon it spread across the whole hall.",
+        "ru": "Кто-то невольно начал хлопать, и вскоре аплодисменты охватили весь зал."
+      },
+      {
+        "jp": "窓の外を眺めるともなく眺めているうちに、日が暮れた。",
+        "reading": "まどのそとをながめるともなくながめているうちに、ひがくれた。",
+        "en": "While gazing idly out the window, the sun went down.",
+        "ru": "Пока я рассеянно смотрел в окно, уже стемнело."
+      }
+    ]
+  },
+  {
+    "id": "n2_to_iu_mono_da",
+    "jlpt": 2,
+    "titleJp": "〜というものだ",
+    "formation": "Простая форма / N + というものだ",
+    "category": "Essence & Evaluation",
+    "summaryEn": "That is truly what you'd call...; that's just how X is.",
+    "summaryRu": "Вот что такое настоящее X; именно это и называется...",
+    "nuanceEn": "Sums up a judgment or universal truth with strong emotional conviction.",
+    "nuanceRu": "Подводит выразительный итог или формулирует суть явления (それが人生というものだ, 甘えというものだ).",
+    "regex": "というものだ|というものです",
+    "examples": [
+      {
+        "jp": "失敗から学んでこそ成長するというものだ。",
+        "reading": "しっぱいからまなんでこそせいちょうするというものだ。",
+        "en": "Learning from failure is truly what growth is about.",
+        "ru": "Именно умение учиться на ошибках и называется настоящим ростом."
+      },
+      {
+        "jp": "約束を破っておいて謝りもしないのは、失礼というものだ。",
+        "reading": "やくそくをやぶっておいてあやまりもしないのは、しつれいというものだ。",
+        "en": "Breaking a promise and not even apologizing is just plain rude.",
+        "ru": "Нарушить обещание и даже не извиниться — это уже просто невежливо."
+      },
+      {
+        "jp": "助け合って生きていくのが人間というものだろう。",
+        "reading": "たすけあっていきていくのがにんげんというものだろう。",
+        "en": "Supporting one another through life is what being human is all about.",
+        "ru": "Жить, поддерживая друг друга, — вот в чём суть человека."
+      }
+    ]
+  },
+  {
+    "id": "n2_to_iu_mono_de_wa_nai",
+    "jlpt": 2,
+    "titleJp": "〜というものではない / 〜というものでもない",
+    "formation": "Простая форма / N + というものではない・というものでもない",
+    "category": "Partial Negation",
+    "summaryEn": "It's not simply a matter of...; it doesn't necessarily mean...",
+    "summaryRu": "Дело вовсе не только в том, чтобы...; это не значит, что достаточно...",
+    "nuanceEn": "Softly refutes an oversimplified view (安ければいいというものではない).",
+    "nuanceRu": "Мягко опровергает упрощённый взгляд: «нельзя сказать, что лишь бы дёшево — и хорошо».",
+    "regex": "というものではない|というものでもない|ってもんじゃない",
+    "examples": [
+      {
+        "jp": "単語はたくさん暗記すればいいというものではない。",
+        "reading": "たんごはたくさんあんきすればいいというものではない。",
+        "en": "Learning vocabulary isn't just a matter of memorizing tons of words.",
+        "ru": "С лексикой дело не в том, чтобы просто зазубрить как можно больше слов."
+      },
+      {
+        "jp": "高ければ必ずおいしいというものでもない。",
+        "reading": "たかければかならずおいしいというものでもない。",
+        "en": "Higher price doesn't automatically mean better taste.",
+        "ru": "Вовсе не обязательно, что чем дороже блюдо, тем оно вкуснее."
+      },
+      {
+        "jp": "謝ればすべて許されるというものではない。",
+        "reading": "あやまればすべてゆるされるというものではない。",
+        "en": "It's not as if apologizing automatically makes everything forgiven.",
+        "ru": "Нельзя считать, что достаточно извиниться — и всё сразу забудется."
+      }
+    ]
+  },
+  {
+    "id": "n2_to_iu_koto_wa",
+    "jlpt": 2,
+    "titleJp": "〜ということは",
+    "formation": "Простая форма + ということは",
+    "category": "Logical Inference",
+    "summaryEn": "That means...; so in other words...",
+    "summaryRu": "А это значит, что...; выходит, что...",
+    "nuanceEn": "Draws a logical conclusion directly from what was just said or observed.",
+    "nuanceRu": "Логически переосмысливает сказанное и выводит прямое следствие («значит, он уже уехал?»).",
+    "regex": "ということは",
+    "examples": [
+      {
+        "jp": "傘を持って出かけたということは、午後から雨の予報なんだね。",
+        "reading": "かさをもってでかけたということは、ごごからあめのよほうなんだね。",
+        "en": "Taking an umbrella means rain is forecast for the afternoon, right?",
+        "ru": "Раз он взял зонт, значит, на вторую половину дня обещают дождь."
+      },
+      {
+        "jp": "電気も消えているということは、もうみんな帰ったのだろう。",
+        "reading": "でんきもきえているということは、もうみんなかえったのだろう。",
+        "en": "The lights being off means everyone has probably gone home.",
+        "ru": "Раз свет выключен, значит, все уже разошлись по домам."
+      },
+      {
+        "jp": "申し込みが締め切られたということは、今回は参加できないのか。",
+        "reading": "もうしこみがしめきられたということは、こんかいはさんかできないのか。",
+        "en": "Registration being closed means we can't join this time, huh?",
+        "ru": "Раз приём заявок закрыт, выходит, в этот раз мы не сможем участвовать."
+      }
+    ]
+  },
+  {
+    "id": "n2_sore_ni_shitemo",
+    "jlpt": 2,
+    "titleJp": "それにしても",
+    "formation": "Предложение A。それにしても + Предложение B",
+    "category": "Concession & Discourse",
+    "summaryEn": "Even so; all the same; still (acknowledging A, yet B is striking).",
+    "summaryRu": "И всё же; тем не менее (признавая сказанное, удивляясь масштабу B).",
+    "nuanceEn": "Bridges two sentences when the speaker admits a fact yet feels something exceeds normal bounds.",
+    "nuanceRu": "Связка между фразами: признаём причину или факт, но всё равно поражаемся степени явления («зима, конечно, но всё равно чересчур холодно»).",
+    "regex": "それにしても",
+    "examples": [
+      {
+        "jp": "冬だから寒いのは当たり前だ。それにしても今日は冷え込むね。",
+        "reading": "ふゆだからさむいのはあたりまえだ。それにしてもきょうはひえこむね。",
+        "en": "Of course it's cold in winter. Even so, today is freezing!",
+        "ru": "Зимой холодно — это понятно. И всё же сегодня пробирает до костей."
+      },
+      {
+        "jp": "忙しいのは分かる。それにしても一言くらい連絡してほしい。",
+        "reading": "いそがしいのはわかる。それにしてもひとことくらいれんらくしてほしい。",
+        "en": "I know he's busy. Still, I wish he'd send at least a short message.",
+        "ru": "Я понимаю, что он занят. И всё же мог бы написать хотя бы пару слов."
+      },
+      {
+        "jp": "人気の店とは聞いていたが、それにしてもすごい行列だ。",
+        "reading": "にんきのみせとはきいていたが、それにしてもすごいぎょうれつだ。",
+        "en": "I heard it was popular, yet even so, what a huge line!",
+        "ru": "Я слышал, что место популярное, но всё равно очередь просто огромная."
+      }
+    ]
+  },
+  {
+    "id": "n2_nashi_ni",
+    "jlpt": 2,
+    "titleJp": "〜なしに(は) / 〜なしで(は)",
+    "formation": "N + なしに(は)・なしで(は)",
+    "category": "Without & Condition",
+    "summaryEn": "Without (doing/having X).",
+    "summaryRu": "Без (разрешения, подготовки, помощи).",
+    "nuanceEn": "なしに is more formal/written (許可なしに); なしには pairs with impossibility (努力なしには成功できない).",
+    "nuanceRu": "なしに — книжный вариант («без предупреждения, без разрешения»); なしには указывает на обязательное условие и требует отрицания.",
+    "regex": "なしには|なしに|なしでは",
+    "examples": [
+      {
+        "jp": "事前の連絡なしに欠席してはいけません。",
+        "reading": "じぜんのれんらくなしにけっせきしてはいけません。",
+        "en": "You must not be absent without prior notice.",
+        "ru": "Нельзя отсутствовать без предварительного уведомления."
+      },
+      {
+        "jp": "地道な努力なしには、大きな成果は得られない。",
+        "reading": "じみちなどりょくなしには、おおきなせいかはえられない。",
+        "en": "Without steady effort, major results cannot be achieved.",
+        "ru": "Без упорного труда больших результатов не добиться."
+      },
+      {
+        "jp": "辞書なしでも、短いニュースなら大意がつかめるようになった。",
+        "reading": "じしょなしでも、みじかいにゅーすならたいいがつかめるようになった。",
+        "en": "Even without a dictionary, I can now grasp the gist of short news articles.",
+        "ru": "Даже без словаря я уже могу понять общий смысл коротких новостей."
+      }
+    ]
+  },
+  {
+    "id": "n2_kagiri_de_wa",
+    "jlpt": 2,
+    "titleJp": "〜限りでは",
+    "formation": "V-る / V-た(восприятие/знание) + 限りでは",
+    "category": "Scope of Knowledge",
+    "summaryEn": "As far as I know / have seen / have heard.",
+    "summaryRu": "Насколько мне известно / насколько я видел(а) / по моим наблюдениям.",
+    "nuanceEn": "Qualifies a statement to the speaker's direct range of knowledge (知る限りでは, 見た限りでは).",
+    "nuanceRu": "Ограничивает утверждение рамками осведомлённости говорящего: 私が知る限りでは, 調べた限りでは.",
+    "regex": "限りでは|かぎりでは",
+    "examples": [
+      {
+        "jp": "私が知る限りでは、この地域にそのような規則はない。",
+        "reading": "わたしがしるかぎりでは、このちいきにそのようなきそくはない。",
+        "en": "As far as I know, there is no such rule in this area.",
+        "ru": "Насколько мне известно, в этом районе такого правила нет."
+      },
+      {
+        "jp": "資料を確認した限りでは、計算に誤りは見つからなかった。",
+        "reading": "しりょうをかくにんしたかぎりでは、けいさんにあやまりはみつからなかった。",
+        "en": "As far as I checked the documents, no calculation errors were found.",
+        "ru": "Насколько я проверил материалы, ошибок в расчётах не обнаружилось."
+      },
+      {
+        "jp": "外から見た限りでは、建物に大きな被害はなさそうだ。",
+        "reading": "そとからみたかぎりでは、たてものにおおきなひがいはなさそうだ。",
+        "en": "Judging from the outside, the building doesn't seem badly damaged.",
+        "ru": "Насколько видно снаружи, серьёзных повреждений у здания нет."
+      }
+    ]
+  },
+  {
+    "id": "n2_nai_koto_mo_nai",
+    "jlpt": 2,
+    "titleJp": "〜ないこともない / 〜ないでもない",
+    "formation": "V-ない / A-くない / A-でない + こともない・でもない",
+    "category": "Weak Affirmation",
+    "summaryEn": "It's not that it's impossible; I suppose I could (reluctant/conditional yes).",
+    "summaryRu": "Не то чтобы нельзя / не сказать, что нет (осторожное согласие с оговоркой).",
+    "nuanceEn": "Double negative softening agreement; implies hesitation or a condition ('if you really ask...').",
+    "nuanceRu": "Двойное отрицание для осторожного, не слишком охотного согласия или признания («в принципе можно, но...»).",
+    "regex": "ないこともない|ないでもない",
+    "examples": [
+      {
+        "jp": "少し時間をいただければ、引き受けないこともないですが。",
+        "reading": "すこしじかんをいただければ、ひきうけないこともないですが。",
+        "en": "If you give me a little time, I suppose I could take it on.",
+        "ru": "Если дадите немного времени, в принципе я могу взяться за это."
+      },
+      {
+        "jp": "彼の気持ちが分からないでもないが、やり方が強引すぎる。",
+        "reading": "かれのきもちがわからないでもないが、やりかたがごういんすぎる。",
+        "en": "It's not that I don't understand how he feels, but his approach is too pushy.",
+        "ru": "Не сказать, что я не понимаю его чувств, но методы слишком напористые."
+      },
+      {
+        "jp": "辛い料理も、少しなら食べられないこともない。",
+        "reading": "からいりょうりも、すこしならたべられないこともない。",
+        "en": "Even spicy food isn't impossible for me to eat in small amounts.",
+        "ru": "Острую еду я, в принципе, могу есть, если понемногу."
+      }
+    ]
+  },
+  {
+    "id": "n2_to_iu_wake_de_wa_nai",
+    "jlpt": 2,
+    "titleJp": "〜というわけではない",
+    "formation": "Простая форма / N + というわけではない",
+    "category": "Partial Negation",
+    "summaryEn": "It doesn't necessarily mean that... (clarifying a misunderstanding).",
+    "summaryRu": "Это вовсе не означает, что... (уточнение, снятие крайности).",
+    "nuanceEn": "More explanatory than 〜わけではない; softens a refusal or clarifies nuance.",
+    "nuanceRu": "Мягко уточняет позицию, не давая собеседнику сделать слишком категоричный вывод.",
+    "regex": "というわけではない|と言うわけではない|ってわけじゃない",
+    "examples": [
+      {
+        "jp": "旅行が嫌いというわけではないが、人混みが苦手なんだ。",
+        "reading": "りょこうがきらいというわけではないが、ひとごみがにがてなんだ。",
+        "en": "It's not that I dislike travel, I'm just bad with crowds.",
+        "ru": "Вовсе не то чтобы я не любил путешествия — просто плохо переношу толпы."
+      },
+      {
+        "jp": "毎日残業しているというわけではありません。",
+        "reading": "まいにちざんぎょうしているというわけではありません。",
+        "en": "It doesn't mean I work overtime every single day.",
+        "ru": "Это не значит, что я перерабатываю каждый день."
+      },
+      {
+        "jp": "漢字を全部書けなければ読めないというわけではない。",
+        "reading": "かんじをぜんぶかけなければよめないというわけではない。",
+        "en": "It doesn't mean you can't read unless you can write every kanji.",
+        "ru": "Вовсе не обязательно уметь писать каждый кандзи от руки, чтобы читать."
+      }
+    ]
+  },
+  {
+    "id": "n2_zuni_wa_sumanai",
+    "jlpt": 2,
+    "titleJp": "〜ずにはすまない / 〜ないではすまない",
+    "formation": "V-ない(без ない) + ずにはすまない / V-ない + ではすまない",
+    "category": "Unavoidable Obligation",
+    "summaryEn": "Cannot get away without doing X; will inevitably have to...",
+    "summaryRu": "Не обойтись без X; придётся понести ответственность / обязательно сделать X.",
+    "nuanceEn": "Social, legal, or moral inevitability (謝らずにはすまない, 弁償しないではすまない).",
+    "nuanceRu": "Показывает, что просто так отделаться не выйдет — социальный или моральный долг заставит сделать X (извиниться, возместить ущерб).",
+    "regex": "ずにはすまない|ずには済まない|ないではすまない|ないでは済まない",
+    "examples": [
+      {
+        "jp": "これだけ迷惑をかけたのだから、直接謝らずにはすまない。",
+        "reading": "これだけめいわくをかけたのだから、ちょくせつあやまらずにはすまない。",
+        "en": "After causing this much trouble, I can't get by without apologizing in person.",
+        "ru": "Причинив столько неудобств, без личных извинений не обойтись."
+      },
+      {
+        "jp": "借りたカメラを壊してしまったので、修理代を払わないではすまない。",
+        "reading": "かりたかめらをこわしてしまったので、しゅうりだいをはらわないではすまない。",
+        "en": "I broke the borrowed camera, so I'll have to pay for the repair.",
+        "ru": "Я сломал чужую камеру — придётся оплатить ремонт."
+      },
+      {
+        "jp": "契約違反となれば、責任を問われずには済まない。",
+        "reading": "けいやくいはんとなれば、せきにんをとわれずにはすまない。",
+        "en": "If it breaches the contract, one cannot avoid being held accountable.",
+        "ru": "В случае нарушения договора ответственности не избежать."
+      }
+    ]
+  },
+  {
+    "id": "n2_koto_no_nai_you_ni",
+    "jlpt": 2,
+    "titleJp": "〜ことのないように",
+    "formation": "V-る + ことのないように",
+    "category": "Formal Precaution",
+    "summaryEn": "So that X never happens (formal equivalent of 〜ないように).",
+    "summaryRu": "Чтобы ни в коем случае не случилось X (официальное предупреждение).",
+    "nuanceEn": "Common in notices, safety guidelines, and polite business instructions.",
+    "nuanceRu": "Вежливо-официальная форма предостережения: часто встречается в объявлениях, инструкциях и деловой переписке.",
+    "regex": "ことのないように|事のないように",
+    "examples": [
+      {
+        "jp": "提出期限に遅れることのないように、余裕を持って準備してください。",
+        "reading": "ていしゅつきげんにおくれることのないように、よゆうをもってじゅんびしてください。",
+        "en": "Please prepare with time to spare so as not to miss the deadline.",
+        "ru": "Подготовьте всё с запасом времени, чтобы не пропустить срок сдачи."
+      },
+      {
+        "jp": "二度と同じミスを繰り返すことのないように、手順を見直した。",
+        "reading": "にどとおなじみすをくりかえすことのないように、てじゅんをみなおした。",
+        "en": "We revised the procedure so that the same mistake will never recur.",
+        "ru": "Мы пересмотрели регламент, чтобы эта ошибка больше не повторялась."
+      },
+      {
+        "jp": "お忘れ物のないよう、またお怪我をされることのないようご注意ください。",
+        "reading": "おわすれもののないよう、またおけがをされることのないようごちゅういください。",
+        "en": "Please take care not to leave anything behind or get injured.",
+        "ru": "Будьте внимательны, чтобы ничего не забыть и не получить травму."
+      }
+    ]
+  },
+  {
+    "id": "n2_koso_sure",
+    "jlpt": 2,
+    "titleJp": "〜こそすれ / 〜こそあれ",
+    "formation": "V-ます основа / N + こそすれ 〜 ない",
+    "category": "Strong Contrast",
+    "summaryEn": "May indeed do X, but certainly not Y (the opposite).",
+    "summaryRu": "Уж скорее X, но ни в коем случае не Y.",
+    "nuanceEn": "Formal contrast affirming X strongly while categorically denying the opposite Y.",
+    "nuanceRu": "Книжный оборот резкого противопоставления: «благодарить — да, но уж точно не обижаться» (感謝こそすれ、恨むことはない).",
+    "regex": "こそすれ|こそあれ",
+    "examples": [
+      {
+        "jp": "助けてくれた彼に感謝こそすれ、文句を言う気持ちなど全くない。",
+        "reading": "たすけてくれたかれにかんしゃこそすれ、もんくをいうきもちなどまったくない。",
+        "en": "I am only grateful to him for helping—I have no thought of complaining.",
+        "ru": "Я могу лишь благодарить его за помощь, но никак не жаловаться."
+      },
+      {
+        "jp": "状況は悪化こそすれ、良くなる兆しは見えない。",
+        "reading": "じょうきょうはあっかこそすれ、よくなるきざしはみえない。",
+        "en": "The situation may worsen, yet shows no sign of improving.",
+        "ru": "Ситуация скорее ухудшается, а признаков улучшения не видно."
+      },
+      {
+        "jp": "失敗を恐れていては、後退こそすれ前進はできない。",
+        "reading": "しっぱいをおそれていては、こうたいこそすれぜんしんはできない。",
+        "en": "If you fear failure, you may fall back, but you can never move forward.",
+        "ru": "Боясь ошибок, можно лишь откатиться назад, но не продвинуться вперёд."
+      }
+    ]
+  },
+  {
+    "id": "n2_wa_moto_yori",
+    "jlpt": 2,
+    "titleJp": "〜はもとより",
+    "formation": "N + はもとより 〜 (も)",
+    "category": "Addition & Emphasis",
+    "summaryEn": "Not to mention X, even Y as well (formal equivalent of はもちろん).",
+    "summaryRu": "Не говоря уже об X, но и Y (книжный аналог 〜はもちろん).",
+    "nuanceEn": "Elevated written style used in articles, speeches, and essays.",
+    "nuanceRu": "Высокий книжный стиль (новости, эссе, речи): «не говоря уже о родном языке, он владеет ещё тремя».",
+    "regex": "はもとより|は固より",
+    "examples": [
+      {
+        "jp": "その映画は日本国内はもとより、海外でも高く評価された。",
+        "reading": "そのえいがはにほんこくないはもとより、かいがいでもたかくひょうかされた。",
+        "en": "That film was highly acclaimed abroad, not to mention within Japan.",
+        "ru": "Этот фильм получил высокие оценки не только в Японии, но и за рубежом."
+      },
+      {
+        "jp": "料理の味はもとより、店員の丁寧な接客も人気の理由だ。",
+        "reading": "りょうりのあじはもとより、てんいんのていねいなせっきゃくもにんきのりゆうだ。",
+        "en": "Not only the taste of the food, but also the polite service explains its popularity.",
+        "ru": "Помимо вкуса блюд, секрет популярности — в безупречном обслуживании."
+      },
+      {
+        "jp": "安全対策はもとより、環境への配慮も欠かせない。",
+        "reading": "あんぜんたいさくはもとより、かんきょうへのはいりょもかかせない。",
+        "en": "In addition to safety measures, environmental care is indispensable.",
+        "ru": "Не говоря уже о мерах безопасности, забота об экологии также необходима."
+      }
+    ]
+  },
+  {
+    "id": "n2_wa_tomokaku",
+    "jlpt": 2,
+    "titleJp": "〜はともかく(として)",
+    "formation": "N + はともかく(として)",
+    "category": "Setting Aside",
+    "summaryEn": "Setting X aside for now, the main point is Y.",
+    "summaryRu": "Независимо от X / оставив X в стороне, главное сейчас — Y.",
+    "nuanceEn": "Puts a secondary factor on hold to focus directly on what matters most.",
+    "nuanceRu": "Временно выносит за скобки второстепенный вопрос, чтобы сосредоточиться на главном (値段はともかく、品質が大事だ).",
+    "regex": "はともかく",
+    "examples": [
+      {
+        "jp": "デザインの良し悪しはともかく、使いやすさを最優先にしよう。",
+        "reading": "でざいんのよしあしはともかく、つかいやすさをさいゆうせんにしよう。",
+        "en": "Setting design aside, let's make usability our top priority.",
+        "ru": "Дизайн оставим в стороне — главным приоритетом сделаем удобство."
+      },
+      {
+        "jp": "勝敗はともかくとして、全力で戦えたことに満足している。",
+        "reading": "しょうはいはともかくとして、ぜんりょくでたたかえたことにまんぞくしている。",
+        "en": "Win or lose aside, I'm satisfied that we gave it our all.",
+        "ru": "Независимо от победы или поражения, я доволен, что мы выложились полностью."
+      },
+      {
+        "jp": "他の人はともかく、私はこの案に賛成です。",
+        "reading": "ほかのひとはともかく、わたしはこのあんにさんせいです。",
+        "en": "Regardless of others, I personally support this proposal.",
+        "ru": "Как другие — не знаю, а я лично поддерживаю это предложение."
+      }
+    ]
+  },
+  {
+    "id": "n2_wa_betsu_toshite",
+    "jlpt": 2,
+    "titleJp": "〜は別として / 〜を別にして",
+    "formation": "N + は別として・は別にして・を別にして",
+    "category": "Exception & Setting Aside",
+    "summaryEn": "Except for X; leaving X aside as a separate matter.",
+    "summaryRu": "За исключением X; если не считать X.",
+    "nuanceEn": "Excludes a special case or postpones one aspect before making a general statement.",
+    "nuanceRu": "Выделяет исключение из правила или откладывает отдельный аспект (例外は別として, 冗談は別にして).",
+    "regex": "[をは]別として|[をは]別にして",
+    "examples": [
+      {
+        "jp": "冗談は別として、そろそろ真剣に進路を考えなければならない。",
+        "reading": "じょうだんはべつとして、そろそろしんけんにしんろをかんがえなければならない。",
+        "en": "Jokes aside, I really need to think seriously about my career path soon.",
+        "ru": "Шутки в сторону — пора всерьёз задуматься о будущем пути."
+      },
+      {
+        "jp": "特別な事情がある場合は別として、締切は厳守してください。",
+        "reading": "とくべつなじじょうがあるばあいはべつとして、しめきりはげんしゅしてください。",
+        "en": "Except in special circumstances, please strictly observe the deadline.",
+        "ru": "За исключением особых обстоятельств срок сдачи необходимо строго соблюдать."
+      },
+      {
+        "jp": "値段は別にして、この旅館の眺めは本当に最高だった。",
+        "reading": "ねだんはべつにして、このりょかんのながめはほんとうにさいこうだった。",
+        "en": "Setting aside the price, the view from this ryokan was truly amazing.",
+        "ru": "Если не считать цены, вид из этого рёкана был просто потрясающим."
+      }
+    ]
+  },
+  {
+    "id": "n2_ya_ina_ya",
+    "jlpt": 2,
+    "titleJp": "〜や否や (やいなや)",
+    "formation": "V-る + や否や",
+    "category": "Immediate Succession",
+    "summaryEn": "The instant X happened, Y occurred immediately (written/literary).",
+    "summaryRu": "Едва только X, как в тот же миг Y (книжный оборот).",
+    "nuanceEn": "Formal/narrative expression for instant sequence; always describes past/observed events, not requests.",
+    "nuanceRu": "Книжный оборот мгновенной последовательности событий (как только прозвучало объявление — зал взорвался аплодисментами).",
+    "regex": "や否や|やいなや",
+    "examples": [
+      {
+        "jp": "ドアが開くや否や、待ちわびた客が一斉に店内へ流れ込んだ。",
+        "reading": "どあがひらくやいなや、まちわびたきゃくがいっせいにないてんへながれこんだ。",
+        "en": "The moment the doors opened, eager shoppers poured into the store at once.",
+        "ru": "Едва открылись двери, как заждавшиеся покупатели хлынули в магазин."
+      },
+      {
+        "jp": "結果が発表されるや否や、会場から大きな歓声が上がった。",
+        "reading": "けっかがはっぴょうされるやいなや、かいじょうからおおきなかんせいがあがった。",
+        "en": "The instant the results were announced, a huge cheer rose from the hall.",
+        "ru": "Едва огласили результаты, как в зале раздались бурные возгласы."
+      },
+      {
+        "jp": "彼は駅に着くや否や、すぐに会社へ電話をかけた。",
+        "reading": "かれはえきにつくやいなや、すぐにかいしゃへでんわをかけた。",
+        "en": "The moment he arrived at the station, he immediately called the office.",
+        "ru": "Едва сойдя на станции, он тут же позвонил в офис."
+      }
+    ]
+  },
+  {
+    "id": "n2_to_wa_surprise",
+    "jlpt": 2,
+    "titleJp": "〜とは (удивление и определение)",
+    "formation": "Простая форма + とは (в конце предложения — удивление) / N + とは (определение)",
+    "category": "Surprise & Definition",
+    "summaryEn": "To think that... (surprise/disbelief); 'what X means is...' (formal definition).",
+    "summaryRu": "Кто бы мог подумать, что...! (удивление); «что такое X» (официальное определение).",
+    "nuanceEn": "At sentence end: shock or admiration (まさか優勝するとは!). After a noun: formal dictionary-style definition.",
+    "nuanceRu": "В конце фразы выражает сильное удивление (まさか彼が辞めるとは); после существительного вводит строгое определение понятия.",
+    "regex": "とは[！!。]?$|とは.{1,25}のこと",
+    "examples": [
+      {
+        "jp": "まさか初出場で優勝するとは、誰も予想していなかった。",
+        "reading": "まさかはつしゅつじょうでゆうしょうするとは、だれもよそうしていなかった。",
+        "en": "Nobody ever expected them to win on their very first appearance!",
+        "ru": "Никто и предположить не мог, что они победят с первого же выступления!"
+      },
+      {
+        "jp": "あんなに小さかった妹がもう大学生になるとは、時が経つのは早い。",
+        "reading": "あんなにちいさかったいもうとがもうだいがくせいになるとは、ときがたつのははやい。",
+        "en": "To think my little sister is already a college student—time flies.",
+        "ru": "Подумать только, младшая сестра уже студентка — как быстро летит время!"
+      },
+      {
+        "jp": "「持続可能性」とは、将来の世代に負担を残さず発展を続けることだ。",
+        "reading": "じぞくかのうせいとは、しょうらいのせだいにふたんをのこさずはってんをつづけることだ。",
+        "en": "'Sustainability' means continuing development without burdening future generations.",
+        "ru": "«Устойчивое развитие» означает прогресс без ущерба для будущих поколений."
+      }
+    ]
+  },
+  {
+    "id": "n2_dokoro_ka_sae",
+    "jlpt": 2,
+    "titleJp": "〜どころか〜さえ",
+    "formation": "N / V-る + どころか + N + さえ〜ない",
+    "category": "Extreme Contrast",
+    "summaryEn": "Far from X, not even Y (a much lower bar).",
+    "summaryRu": "Куда уж там X — даже элементарного Y нет!",
+    "nuanceEn": "Combines どころか with さえ for maximum emphatic contrast.",
+    "nuanceRu": "Усиленная связка: не то что высокий уровень X — отсутствует даже базовый минимум Y.",
+    "regex": "どころか.{1,20}さえ",
+    "examples": [
+      {
+        "jp": "漢字どころか、まだカタカナさえ全部覚えていない。",
+        "reading": "かんじどころか、まだかたかなさえぜんぶおぼえていない。",
+        "en": "Far from kanji, I haven't even memorized all of katakana yet.",
+        "ru": "Куда уж там кандзи — я ещё даже всю катакану не выучил."
+      },
+      {
+        "jp": "旅行どころか、週末にゆっくり休む時間さえない。",
+        "reading": "りょこうどころか、しゅうまつにゆっくりやすむじかんさえない。",
+        "en": "Far from traveling, I don't even have time to rest on weekends.",
+        "ru": "Какое там путешествие — даже на выходных нет времени передохнуть."
+      },
+      {
+        "jp": "小説どころか、短い記事さえ辞書なしでは読めない。",
+        "reading": "しょうせつどころか、みじかいきじさえじしょなしではよめない。",
+        "en": "Far from novels, I can't even read a short article without a dictionary.",
+        "ru": "О романах и речи нет — даже короткую заметку без словаря не прочесть."
+      }
+    ]
+  },
+  {
+    "id": "n2_you_ga_nai",
+    "jlpt": 2,
+    "titleJp": "〜ようがない / 〜ようもない",
+    "formation": "V-ます основа + ようがない・ようもない",
+    "category": "Impossibility",
+    "summaryEn": "There is simply no way to do X (no means or method exists).",
+    "summaryRu": "Никак невозможно сделать X (нет ни способа, ни возможности).",
+    "nuanceEn": "Indicates total lack of a method or handle to act (連絡のしようがない, 言いようがない).",
+    "nuanceRu": "Подчёркивает полное отсутствие способа совершить действие: 連絡のしようがない («никак не связаться»), 直しようがない («уже не починить»).",
+    "regex": "ようがない|ようもない|しようがない",
+    "examples": [
+      {
+        "jp": "住所も電話番号も分からないので、連絡のしようがない。",
+        "reading": "じゅうしょもでんわばんごうもわからないので、れんらくのしようがない。",
+        "en": "Since I know neither the address nor phone number, there's no way to contact them.",
+        "ru": "Ни адреса, ни телефона нет — никак невозможно связаться."
+      },
+      {
+        "jp": "ここまで壊れてしまっては、もう直しようがない。",
+        "reading": "ここまでこわれてしまっては、もうなおしようがない。",
+        "en": "Broken this badly, there's no way to fix it anymore.",
+        "ru": "Раз сломалось настолько сильно, починить уже никак нельзя."
+      },
+      {
+        "jp": "その美しさは言葉では言いようがないほどだった。",
+        "reading": "そのうつくしさはことばではいいようがないほどだった。",
+        "en": "Its beauty was beyond any way to put into words.",
+        "ru": "Эта красота была такова, что словами её просто не описать."
+      }
+    ]
+  },
+  {
+    "id": "n2_wo_fumaete",
+    "jlpt": 2,
+    "titleJp": "〜を踏まえて / 〜を踏まえ",
+    "formation": "N + を踏まえて・を踏まえ・を踏まえた + N",
+    "category": "Basis & Consideration",
+    "summaryEn": "Taking X into account; building upon (past experience, feedback, results).",
+    "summaryRu": "С учётом; опираясь на (предыдущий опыт, итоги, замечания).",
+    "nuanceEn": "Very common in business, policy, and academic prose when moving to the next step based on prior findings.",
+    "nuanceRu": "Деловой и аналитический оборот: «учтя прошлый опыт / замечания, перейти к следующему шагу» (前回の反省を踏まえて).",
+    "regex": "を踏まえて|を踏まえ|を踏まえた|をふまえて",
+    "examples": [
+      {
+        "jp": "前回の反省を踏まえて、今回は準備を早めに始めた。",
+        "reading": "ぜんかいのはんせいをふまえて、こんかいはじゅんびをはやめにはじめた。",
+        "en": "Taking last time's lessons into account, we started preparing earlier this time.",
+        "ru": "Учтя уроки прошлого раза, в этот раз мы начали подготовку заранее."
+      },
+      {
+        "jp": "利用者の意見を踏まえたアップデートを実施した。",
+        "reading": "りようしゃのいけんをふまえたあっぷでーとをじっしした。",
+        "en": "We released an update incorporating user feedback.",
+        "ru": "Мы выпустили обновление с учётом отзывов пользователей."
+      },
+      {
+        "jp": "現状の課題を踏まえ、来年度の目標を設定します。",
+        "reading": "げんじょうのかだいをふまえ、らいねんどのもくひょうをせっていします。",
+        "en": "Taking current challenges into account, we will set next fiscal year's targets.",
+        "ru": "Опираясь на текущие задачи, мы сформулируем цели на следующий год."
+      }
+    ]
+  }
+]

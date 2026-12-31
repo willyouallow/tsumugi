@@ -50,6 +50,14 @@ def verify_db(db, test_fixture=False):
     require(abs(fts_sm - raw_sm) <= 150, f"FTS5 index drifted from lexemes (fts_sm={fts_sm}, raw_sm={raw_sm})")
     dup_titles = query("SELECT title_jp FROM grammar_points GROUP BY title_jp HAVING COUNT(*) > 1").fetchall()
     require(not dup_titles, f"Duplicate grammar_points title_jp: {dup_titles}")
+    n2_count = query("SELECT COUNT(*) FROM grammar_points WHERE jlpt=2").fetchone()[0]
+    require(n2_count >= 110, f"Expected >= 110 JLPT N2 grammar points, found {n2_count}")
+    red_idx = query("SELECT 1 FROM sqlite_master WHERE type='index' AND name='idx_word_sentences_expr'").fetchone()
+    require(red_idx is None, "Redundant idx_word_sentences_expr index should be dropped")
+    for lvl in (5, 4):
+        tot = query("SELECT COUNT(*) FROM lexemes WHERE jlpt=?", (lvl,)).fetchone()[0]
+        has_p = query("SELECT COUNT(*) FROM lexemes WHERE jlpt=? AND TRIM(pitch_pattern)!=''", (lvl,)).fetchone()[0]
+        require(tot > 0 and (has_p / tot) >= 0.95, f"JLPT N{lvl} pitch coverage too low: {has_p}/{tot}")
     n3 = set()
     for key, level, raw in query("SELECT id,jlpt,examples_json FROM grammar_points"):
         examples = json.loads(raw)
@@ -63,7 +71,7 @@ def verify_db(db, test_fixture=False):
     require(set(assigned) == n3 and len(assigned) == len(n3) == 140, "N3 roadmap differs from database")
     for literal, hint in query("SELECT literal,mnemonic_ru FROM kanji WHERE jlpt IN (1,2,3,4,5)"):
         require(hint and not hint.startswith("Состоит из"), f"Missing kanji hint for {literal}")
-    expected = set()
+    expected_n5_n4 = set()
     lessons = sorted(COURSE.glob("n[45]/lesson_*.json"))
     require(len(lessons) == 47, "Missing lesson files")
     for path in lessons:
@@ -71,7 +79,7 @@ def verify_db(db, test_fixture=False):
         order = 0
         for kind, field in [("GRAMMAR", "grammarIds"), ("KANJI_READ", "kanjiChars"), ("LEXEME", "vocabKeys")]:
             for key in dict.fromkeys(lesson[field]):
-                expected.add((lesson["id"], kind, key, order))
+                expected_n5_n4.add((lesson["id"], kind, key, order))
                 order += 1
                 if kind == "LEXEME":
                     expr, _, kana = key.partition(":")
@@ -82,8 +90,20 @@ def verify_db(db, test_fixture=False):
                 else:
                     found = query("SELECT 1 FROM kanji WHERE literal=?", (key,)).fetchone()
                 require(found, f"{path.name} references missing {kind} {key}")
-    require(expected == set(query("SELECT lesson_id,item_type,item_key,sort_order FROM course_packs")),
-            "Course packs do not match lessons")
+    actual_n5_n4 = set(query("SELECT lesson_id,item_type,item_key,sort_order FROM course_packs WHERE lesson_id NOT LIKE 'n3_bridge_%'"))
+    require(expected_n5_n4 == actual_n5_n4, "N5/N4 course packs do not match lessons")
+    n3_pack_rows = query("SELECT lesson_id,item_type,item_key FROM course_packs WHERE lesson_id LIKE 'n3_bridge_%'").fetchall()
+    n3_lessons = {r[0] for r in n3_pack_rows}
+    require(len(n3_lessons) == 30, f"Expected 30 N3 Bridge course packs, found {len(n3_lessons)}")
+    for lid, kind, key in n3_pack_rows:
+        if kind == "LEXEME":
+            expr, _, kana = key.partition(":")
+            found = query("SELECT 1 FROM lexemes WHERE expression=? AND reading=? AND trim(gloss_ru)!='' LIMIT 1", (expr, kana)).fetchone()
+        elif kind == "GRAMMAR":
+            found = query("SELECT 1 FROM grammar_points WHERE id=?", (key,)).fetchone()
+        else:
+            found = query("SELECT 1 FROM kanji WHERE literal=?", (key,)).fetchone()
+        require(found, f"{lid} references missing {kind} {key}")
     stories = [json.loads(p.read_text()) for p in COURSE.glob("n[45]/story_*.json")]
     practical = json.loads((COURSE / "practical_mini_texts.json").read_text())
     require(len(stories) == 10 and len(practical) == 10, "Incomplete reading collection")
@@ -91,9 +111,12 @@ def verify_db(db, test_fixture=False):
         content = item.get("contentJp") or "\n\n".join(p["jp"] for p in item["paragraphs"])
         row = query("SELECT content FROM starter_texts WHERE id=?", (item["id"],)).fetchone()
         require(row and row[0] == content, f"Stale text {item['id']}")
-    for text in json.loads((ROOT / "data-pipeline/extra_readings.json").read_text()):
-        row = query("SELECT content FROM starter_texts WHERE id=?", (text["id"],)).fetchone()
-        require(row and row[0] == text["content"], f"Missing reading {text['id']}")
+    for rf_name in ("extra_readings.json", "extra_readings_n3_n2.json"):
+        rf_path = ROOT / "data-pipeline" / rf_name
+        if rf_path.exists():
+            for text in json.loads(rf_path.read_text(encoding="utf-8")):
+                row = query("SELECT content FROM starter_texts WHERE id=?", (text["id"],)).fetchone()
+                require(row and row[0] == text["content"], f"Missing reading {text['id']}")
     if test_fixture:
         # Keep the integration test tied to the exact dictionary that will be packaged.
         records = [
@@ -107,7 +130,8 @@ def verify_db(db, test_fixture=False):
         out = ROOT / "data-pipeline/out/grammar-test.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(records, ensure_ascii=False))
-    print(f"v8 OK, {len(expected)} course items, {len(stories)+len(practical)} course readings")
+    total_pack_items = len(expected_n5_n4) + len(n3_pack_rows)
+    print(f"v8 OK, {total_pack_items} course items (47 N5/N4 + 30 N3), {len(stories)+len(practical)} course readings")
 
 
 def verify_audio():
@@ -165,6 +189,10 @@ def build(mode, out, cache, test_fixture=False):
             if path.suffix not in (".py", ".json"):
                 continue
             shutil.copyfile(path, pipeline / path.name)
+        accents_src = cache / "accents.txt"
+        if accents_src.exists():
+            (pipeline / "cache").mkdir(exist_ok=True)
+            shutil.copyfile(accents_src, pipeline / "cache" / "accents.txt")
         staged = stage / DB.relative_to(ROOT)
         shutil.copytree(COURSE, staged.parent / "course")
 

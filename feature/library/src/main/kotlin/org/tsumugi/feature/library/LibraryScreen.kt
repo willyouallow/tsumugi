@@ -1,6 +1,5 @@
 package org.tsumugi.feature.library
 
-import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -53,7 +52,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.unit.dp
@@ -626,11 +624,10 @@ private fun LibraryItemCard(
     val item = card.item
     val cov = card.coverage
     val isAozora = item.id.startsWith("aozora_")
-    val coverBitmap = remember(item.coverPath) {
-        item.coverPath?.let { path ->
-            runCatching { File(path).takeIf { it.exists() }?.let { BitmapFactory.decodeFile(it.absolutePath) } }.getOrNull()
-        }
-    }
+    val coverBitmap = org.tsumugi.core.designsystem.rememberSampledImageBitmap(
+        filePath = item.coverPath,
+        maxDimensionPx = 220,
+    )
 
     Card(
         onClick = onClick,
@@ -646,7 +643,7 @@ private fun LibraryItemCard(
             ) {
                 if (coverBitmap != null) {
                     Image(
-                        bitmap = coverBitmap.asImageBitmap(),
+                        bitmap = coverBitmap,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier

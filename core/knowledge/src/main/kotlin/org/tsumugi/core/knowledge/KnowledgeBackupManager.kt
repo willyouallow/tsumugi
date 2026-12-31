@@ -15,9 +15,22 @@ internal class KnowledgeBackupManager(
 ) {
     private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
 
-    suspend fun exportSnapshotJson(nowMs: Long = System.currentTimeMillis()): String = database.withTransaction {
+    suspend fun exportSnapshotJson(
+        nowMs: Long = System.currentTimeMillis(),
+        preferences: PreferencesBackup? = null,
+    ): String = database.withTransaction {
+        val mediaProgress = dao.getAllMediaItemsSnapshot()
+            .filter { it.currentChapterIndex > 0 || it.scrollPercent > 0f || it.progressPosition > 0 }
+            .map {
+                MediaProgressBackup(
+                    mediaId = it.id,
+                    currentChapterIndex = it.currentChapterIndex,
+                    scrollPercent = it.scrollPercent,
+                    progressPosition = it.progressPosition,
+                )
+            }
         val snapshot = KnowledgeBackupSnapshot(
-            formatVersion = 8,
+            formatVersion = 9,
             exportedAtMs = nowMs,
             knowledge = dao.getAllKnowledgeSnapshot().map { it.toModel() },
             minedCards = dao.getAllMinedCardsSnapshot().map { it.toModel() },
@@ -29,11 +42,16 @@ internal class KnowledgeBackupManager(
             bookmarks = dao.getAllBookmarksSnapshot().map { it.toModel() },
             studySchedules = dao.getAllSchedulesSnapshot().map { it.toModel() },
             courseQueue = dao.getAllCourseQueueSnapshot().map { it.toModel() },
+            mediaProgress = mediaProgress,
+            preferences = preferences,
         )
         json.encodeToString(snapshot)
     }
 
-    suspend fun importSnapshotJson(rawJson: String): Int = database.withTransaction {
+    suspend fun importSnapshotJson(
+        rawJson: String,
+        onPreferencesRestored: (suspend (PreferencesBackup) -> Unit)? = null,
+    ): Int = database.withTransaction {
         val snapshot = json.decodeFromString<KnowledgeBackupSnapshot>(rawJson)
         dao.upsertAllKnowledge(snapshot.knowledge.map { it.toEntity() })
         dao.upsertAllMinedCards(snapshot.minedCards.map { it.copy(id = 0L).toEntity() })
@@ -44,6 +62,7 @@ internal class KnowledgeBackupManager(
             dao.upsertAllCompletedLessons(snapshot.completedLessons.map { it.toEntity() })
         }
         mergeAuxiliarySnapshotData(snapshot)
+        snapshot.preferences?.let { prefs -> onPreferencesRestored?.invoke(prefs) }
         snapshot.knowledge.size
     }
 
@@ -51,9 +70,14 @@ internal class KnowledgeBackupManager(
      * Conflict-free merge for WebDAV Sync:
      * Keeps the most recently updated / higher-rep FSRS entry per (entityType, entityId),
      * unions all mined cards, custom mnemonics/notes, completed lessons, review logs,
-     * reading sessions, bookmarks, study schedules, and course queue state without discarding local progress.
+     * reading sessions, bookmarks, study schedules, course queue state, and furthest book positions
+     * without discarding local progress.
      */
-    suspend fun mergeRemoteSnapshotJson(remoteJson: String): Pair<Int, String> = database.withTransaction {
+    suspend fun mergeRemoteSnapshotJson(
+        remoteJson: String,
+        localPreferences: PreferencesBackup? = null,
+        onRemotePreferences: (suspend (PreferencesBackup) -> Unit)? = null,
+    ): Pair<Int, String> = database.withTransaction {
         val remote = json.decodeFromString<KnowledgeBackupSnapshot>(remoteJson)
         val localKnowledge = dao.getAllKnowledgeSnapshot().map { it.toModel() }
             .associateBy { "${it.entityType.name}::${it.entityId}" }
@@ -116,7 +140,10 @@ internal class KnowledgeBackupManager(
             dao.upsertAllCompletedLessons(localLessons.values.map { it.toEntity() })
         }
         mergedUpdates += mergeAuxiliarySnapshotData(remote)
-        val unifiedJson = exportSnapshotJson()
+        if (remote.preferences != null && localPreferences == null) {
+            onRemotePreferences?.invoke(remote.preferences)
+        }
+        val unifiedJson = exportSnapshotJson(preferences = localPreferences ?: remote.preferences)
         mergedUpdates to unifiedJson
     }
 
@@ -224,6 +251,22 @@ internal class KnowledgeBackupManager(
             }
             if (queueChanged) {
                 dao.upsertCourseQueue(localQueue.values.map { it.toEntity() })
+            }
+        }
+
+        if (snapshot.mediaProgress.isNotEmpty()) {
+            val localMedia = dao.getAllMediaItemsSnapshot().associateBy { it.id }
+            for (mp in snapshot.mediaProgress) {
+                val lm = localMedia[mp.mediaId] ?: continue
+                val remoteFurther = mp.currentChapterIndex > lm.currentChapterIndex ||
+                    (mp.currentChapterIndex == lm.currentChapterIndex && mp.scrollPercent > lm.scrollPercent)
+                if (remoteFurther) {
+                    dao.updateBookPosition(mp.mediaId, mp.currentChapterIndex, mp.scrollPercent)
+                    addedCount += 1
+                }
+                if (mp.progressPosition > lm.progressPosition) {
+                    dao.updateMediaProgress(mp.mediaId, mp.progressPosition)
+                }
             }
         }
 

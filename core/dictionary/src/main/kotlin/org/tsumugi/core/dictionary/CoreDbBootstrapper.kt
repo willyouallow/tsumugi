@@ -12,7 +12,8 @@ import java.util.zip.GZIPInputStream
  * cleanup of retired schema versions (`v1..v8_3`), and pure dictionary query helpers.
  */
 internal object CoreDbBootstrapper {
-    const val DB_FILE_NAME = "tsumugi_core_v8_7.db"
+    const val DB_FILE_NAME = "tsumugi_core_v8_8.db"
+    internal const val ESTIMATED_UNPACKED_BYTES = 107_400_000L
 
     internal val LEGACY_DB_FILES = listOf(
         "tsumugi_core_v1.db",
@@ -31,7 +32,38 @@ internal object CoreDbBootstrapper {
         "tsumugi_core_v8_4.db",
         "tsumugi_core_v8_5.db",
         "tsumugi_core_v8_6.db",
+        "tsumugi_core_v8_7.db",
     )
+
+    internal fun copyStreamWithProgress(
+        input: java.io.InputStream,
+        outputFile: File,
+        estimatedBytes: Long = ESTIMATED_UNPACKED_BYTES,
+        onProgress: (Float) -> Unit,
+    ): Long {
+        var written = 0L
+        var lastReportedPct = -1
+        val denom = estimatedBytes.coerceAtLeast(1L).toFloat()
+        BufferedInputStream(input, 65536).use { bufferedIn ->
+            BufferedOutputStream(outputFile.outputStream(), 65536).use { out ->
+                val buf = ByteArray(65536)
+                while (true) {
+                    val n = bufferedIn.read(buf)
+                    if (n <= 0) break
+                    out.write(buf, 0, n)
+                    written += n
+                    val progress = (written.toFloat() / denom).coerceIn(0.05f, 0.98f)
+                    val pct = (progress * 100f).toInt()
+                    if (pct != lastReportedPct) {
+                        lastReportedPct = pct
+                        onProgress(progress)
+                    }
+                }
+            }
+        }
+        onProgress(0.98f)
+        return written
+    }
 
     fun openOrUnpack(
         context: Context,
@@ -48,25 +80,15 @@ internal object CoreDbBootstrapper {
             try {
                 val assetsList = context.assets.list("").orEmpty()
                 if (assetsList.contains("tsumugi_core.db.gz")) {
-                    val estBytes = 117_000_000L
-                    var written = 0L
                     context.assets.open("tsumugi_core.db.gz").use { rawIn ->
                         GZIPInputStream(BufferedInputStream(rawIn, 65536), 65536).use { gzIn ->
-                            BufferedOutputStream(tmp.outputStream(), 65536).use { out ->
-                                val buf = ByteArray(65536)
-                                while (true) {
-                                    val n = gzIn.read(buf)
-                                    if (n <= 0) break
-                                    out.write(buf, 0, n)
-                                    written += n
-                                    onProgress((written.toFloat() / estBytes.toFloat()).coerceIn(0.05f, 0.98f))
-                                }
-                            }
+                            copyStreamWithProgress(gzIn, tmp, ESTIMATED_UNPACKED_BYTES, onProgress)
                         }
                     }
                 } else {
-                    context.assets.open("tsumugi_core.db").use { input ->
-                        tmp.outputStream().use { output -> input.copyTo(output) }
+                    // Release APKs strip `.gz` via AGP asset compression; stream with identical 64 KB buffer + progress
+                    context.assets.open("tsumugi_core.db").use { rawIn ->
+                        copyStreamWithProgress(rawIn, tmp, ESTIMATED_UNPACKED_BYTES, onProgress)
                     }
                 }
                 if (target.exists()) target.delete()

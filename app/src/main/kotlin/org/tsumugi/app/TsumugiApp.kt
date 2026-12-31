@@ -244,6 +244,7 @@ class TsumugiAppViewModel @Inject constructor(
 fun TsumugiApp(
     pendingMediaId: String?,
     onPendingMediaConsumed: () -> Unit,
+    openSrsRequest: Int = 0,
     appViewModel: TsumugiAppViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -278,6 +279,18 @@ fun TsumugiApp(
             }
             launchSingleTop = true
             restoreState = true
+        }
+    }
+
+    // Keep home screen widget synced with current due review count
+    LaunchedEffect(dueReviewCount) {
+        TsumugiSrsWidgetProvider.requestUpdate(context)
+    }
+
+    LaunchedEffect(openSrsRequest) {
+        if (openSrsRequest > 0) {
+            appliedSmartStart = true
+            navigateTopTab(TopTab.STUDY.route)
         }
     }
 
@@ -469,6 +482,7 @@ fun TsumugiApp(
                     onOpenKanjiPractice = ::openKanjiCalligraphy,
                     onOpenKanaGate = ::openKanaGate,
                     onOpenLibrary = { navigateTopTab(TopTab.LIBRARY.route) },
+                    openReviewTrigger = openSrsRequest,
                 )
             }
             composable("kanji") {

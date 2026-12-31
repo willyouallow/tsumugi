@@ -318,9 +318,23 @@ class LessonPlayerViewModel @Inject constructor(
                     }
                 }
                 n3Unit != null -> {
+                    val allN3Grammar = dictRepo.loadAllGrammarPoints().filter { it.jlpt == 3 }
                     linkedGrammar = dictRepo.getGrammarPointsByIds(n3Unit.ruleIds)
+                    val packItems = dictRepo.getCoursePack(n3Unit.id)
+                    val n3Vocab = packItems
+                        .filter { it.itemType == org.tsumugi.core.model.EntityType.LEXEME }
+                        .map { it.itemKey }
+                    val n3Kanji = packItems
+                        .filter { it.itemType == org.tsumugi.core.model.EntityType.KANJI_READ }
+                        .map { it.itemKey }
                     val lesson = withContext(Dispatchers.Default) {
-                        N3BridgeCourse.lesson(n3Unit, linkedGrammar)
+                        N3BridgeCourse.lesson(
+                            unit = n3Unit,
+                            rules = linkedGrammar,
+                            vocabWords = n3Vocab,
+                            kanjiChars = n3Kanji,
+                            distractorPool = allN3Grammar,
+                        )
                     }
                     active = legacyToActive(lesson).copy(grammarIds = n3Unit.ruleIds)
                     builtExercises = LessonDrillBuilder.fromLegacyLesson(lesson)

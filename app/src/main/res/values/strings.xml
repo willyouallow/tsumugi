@@ -6,4 +6,5 @@
     <string name="tab_dictionary">Словарь</string>
     <string name="tab_progress">Граф</string>
     <string name="process_text_label">Tsumugi · Словарь</string>
+    <string name="widget_srs_description">Очередь повторений FSRS и серия дней Tsumugi</string>
 </resources>

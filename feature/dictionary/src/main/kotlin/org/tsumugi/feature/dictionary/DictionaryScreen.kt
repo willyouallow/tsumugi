@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -442,8 +443,43 @@ fun DictionaryScreen(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         if (isRu && lex.glossRu.isNotBlank()) {
-                            Text(text = lex.glossRu, style = MaterialTheme.typography.bodyLarge)
+                            val formatted = remember(lex.expression, lex.reading, lex.glossRu) {
+                                org.tsumugi.core.dictionary.WarodaiGlossFormatter.format(lex.expression, lex.reading, lex.glossRu)
+                            }
+                            if (!formatted.modernHint.isNullOrBlank()) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                                    shape = MaterialTheme.shapes.small,
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(
+                                        text = "Совр.: ${formatted.modernHint}",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(6.dp))
+                            }
+                            if (formatted.senses.size >= 3) {
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    formatted.senses.forEachIndexed { idx, sense ->
+                                        val tagPrefix = if (sense.tags.isNotEmpty()) {
+                                            "[${sense.tags.joinToString(", ")}] "
+                                        } else {
+                                            ""
+                                        }
+                                        Text(
+                                            text = "${idx + 1}. $tagPrefix${sense.text}",
+                                            style = MaterialTheme.typography.bodyLarge,
+                                        )
+                                    }
+                                }
+                            } else {
+                                Text(text = lex.glossRu, style = MaterialTheme.typography.bodyLarge)
+                            }
                             if (lex.glossEn.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = lex.glossEn,
                                     style = MaterialTheme.typography.bodyMedium,

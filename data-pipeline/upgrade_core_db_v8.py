@@ -410,9 +410,10 @@ def main() -> None:
             count = cur.execute("SELECT COUNT(*) FROM " + table).fetchone()[0]
             cur.execute("INSERT OR REPLACE INTO metadata(key,value) VALUES (?,?)", (key + "_count", str(count)))
 
-        # 5. Drop retired legacy table and always rebuild & optimize FTS5 so FTS5 never drifts
+        # 5. Drop retired legacy table & redundant index, rebuild & optimize FTS5, and VACUUM
         cur.execute("DROP TABLE IF EXISTS learning_units")
         cur.execute("DELETE FROM metadata WHERE key = 'unit_count'")
+        cur.execute("DROP INDEX IF EXISTS idx_word_sentences_expr")
         cur.execute("INSERT INTO lexemes_fts(lexemes_fts) VALUES('rebuild')")
         cur.execute("INSERT INTO lexemes_fts(lexemes_fts) VALUES('optimize')")
         print("[v8] Rebuilt and optimized lexemes_fts index")
@@ -424,6 +425,7 @@ def main() -> None:
             (datetime.datetime.now(datetime.timezone.utc).isoformat(),),
         )
         conn.commit()
+        conn.execute("VACUUM")
 
         ic = cur.execute("PRAGMA integrity_check").fetchone()[0]
         assert ic == "ok", f"Integrity check failed: {ic}"

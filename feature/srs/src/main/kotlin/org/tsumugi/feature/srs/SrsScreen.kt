@@ -1,6 +1,5 @@
 package org.tsumugi.feature.srs
 
-import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -58,7 +57,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -95,6 +93,7 @@ fun SrsScreen(
     onOpenKanjiPractice: (String) -> Unit = {},
     onOpenKanaGate: () -> Unit = {},
     onOpenLibrary: () -> Unit = {},
+    openReviewTrigger: Int = 0,
     modifier: Modifier = Modifier,
     viewModel: SrsViewModel = hiltViewModel(),
 ) {
@@ -108,6 +107,13 @@ fun SrsScreen(
     var noteDraft by rememberSaveable { mutableStateOf("") }
     var confirmBlacklist by rememberSaveable { mutableStateOf(false) }
     var showLeechDialog by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(openReviewTrigger) {
+        if (openReviewTrigger > 0) {
+            subTab = 1
+            viewModel.refreshQueue()
+        }
+    }
 
     LaunchedEffect(Unit) {
         viewModel.refreshQueue()
@@ -526,11 +532,10 @@ fun SrsScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        val frameBitmap = remember(current.card.imagePath) {
-            current.card.imagePath?.let { p ->
-                runCatching { File(p).takeIf { it.exists() }?.let { BitmapFactory.decodeFile(it.absolutePath) } }.getOrNull()
-            }
-        }
+        val frameBitmap = org.tsumugi.core.designsystem.rememberSampledImageBitmap(
+            filePath = current.card.imagePath,
+            maxDimensionPx = 640,
+        )
 
         Card(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -549,7 +554,7 @@ fun SrsScreen(
             ) {
                 if (frameBitmap != null && (state.isAnswerVisible || state.reviewMode == FsrsReviewMode.READING)) {
                     Image(
-                        bitmap = frameBitmap.asImageBitmap(),
+                        bitmap = frameBitmap,
                         contentDescription = "Mined Video Frame",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier

@@ -1,0 +1,61 @@
+name: Publish Personal F-Droid Repository
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fdroid-repo:
+    runs-on: ubuntu-latest
+    if: github.event.release.prerelease != true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Fastlane metadata and build F-Droid repo index (when configured)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FDROID_KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+          FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS }}
+          FDROID_KEY_PASS: ${{ secrets.FDROID_KEY_PASS }}
+        run: |
+          mkdir -p fdroid/repo fdroid/metadata/org.tsumugi.app
+          cp -r fastlane/metadata/android/* fdroid/metadata/org.tsumugi.app/
+          test -s fdroid/metadata/org.tsumugi.app/ru-RU/full_description.txt
+          test -s fdroid/metadata/org.tsumugi.app/en-US/full_description.txt
+          if [ -z "$FDROID_KEYSTORE_B64" ]; then
+            echo "FDROID_KEYSTORE_B64 not set yet — Fastlane metadata verified, skipping gh-pages index signing."
+            exit 0
+          fi
+          TAG="${{ github.event.release.tag_name }}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release view --json tagName -q .tagName)
+          fi
+          gh release download "$TAG" -p "Tsumugi-*-arm64-v8a.apk" -D fdroid/repo/
+          ls -lh fdroid/repo/
+          sudo apt-get update -qq && sudo apt-get install -y -qq fdroidserver apksigner
+          echo "$FDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/fdroid-repo.keystore"
+          cat > fdroid/config.yml <<EOF
+          repo_url: "https://willyouallow.github.io/tsumugi/fdroid/repo"
+          repo_name: "Tsumugi Official F-Droid Repo"
+          repo_description: "Официальный F-Droid репозиторий приложения Tsumugi для изучения японского языка (Android arm64-v8a, 100% офлайн)."
+          keystore: "$RUNNER_TEMP/fdroid-repo.keystore"
+          keystorepass: "$FDROID_KEYSTORE_PASS"
+          repo_keyalias: "$FDROID_KEY_ALIAS"
+          keypass: "$FDROID_KEY_PASS"
+          EOF
+          (cd fdroid && fdroid update --create-metadata --use-date-from-apk)
+          echo "READY=true" >> "$GITHUB_ENV"
+
+      - name: Deploy F-Droid repo to gh-pages
+        if: env.READY == 'true'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./fdroid/repo
+          destination_dir: fdroid/repo

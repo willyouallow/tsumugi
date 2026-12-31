@@ -1405,20 +1405,28 @@ class KnowledgeGraphRepository @Inject constructor(
 
     // ---------- Backups & Conflict-Free WebDAV Snapshot Merge ----------
 
-    suspend fun exportSnapshotJson(nowMs: Long = System.currentTimeMillis()): String =
-        backupManager.exportSnapshotJson(nowMs)
+    suspend fun exportSnapshotJson(
+        nowMs: Long = System.currentTimeMillis(),
+        preferences: PreferencesBackup? = null,
+    ): String = backupManager.exportSnapshotJson(nowMs, preferences)
 
-    suspend fun importSnapshotJson(rawJson: String): Int =
-        backupManager.importSnapshotJson(rawJson)
+    suspend fun importSnapshotJson(
+        rawJson: String,
+        onPreferencesRestored: (suspend (PreferencesBackup) -> Unit)? = null,
+    ): Int = backupManager.importSnapshotJson(rawJson, onPreferencesRestored)
 
     /**
      * Conflict-free merge for WebDAV Sync:
      * Keeps the most recently updated / higher-rep FSRS entry per (entityType, entityId),
      * unions all mined cards, custom mnemonics/notes, completed lessons, review logs,
-     * reading sessions, bookmarks, study schedules, and course queue state without discarding local progress.
+     * reading sessions, bookmarks, study schedules, course queue state, and furthest book positions
+     * without discarding local progress.
      */
-    suspend fun mergeRemoteSnapshotJson(remoteJson: String): Pair<Int, String> =
-        backupManager.mergeRemoteSnapshotJson(remoteJson)
+    suspend fun mergeRemoteSnapshotJson(
+        remoteJson: String,
+        localPreferences: PreferencesBackup? = null,
+        onRemotePreferences: (suspend (PreferencesBackup) -> Unit)? = null,
+    ): Pair<Int, String> = backupManager.mergeRemoteSnapshotJson(remoteJson, localPreferences, onRemotePreferences)
 
     suspend fun importKnownExpressions(expressions: Collection<Pair<String, String>>, nowMs: Long = System.currentTimeMillis()): Int {
         val entities = expressions.map { (expr, read) ->

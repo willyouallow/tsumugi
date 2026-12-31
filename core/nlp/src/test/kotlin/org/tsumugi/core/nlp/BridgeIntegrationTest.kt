@@ -15,6 +15,7 @@ class BridgeIntegrationTest {
         val guide = GrammarComparisonCatalog.guideEntries(points)
         assertEquals(points.size - 3, guide.size)
         assertEquals(140, points.count { it.jlpt == 3 })
+        assertTrue("Expected >= 110 JLPT N2 grammar points", points.count { it.jlpt == 2 } >= 110)
         val lessons = N3BridgeCourse.units.map { N3BridgeCourse.lesson(it,points) }
         assertEquals(140,lessons.sumOf { it.theorySlides.size })
         var gaps = 0

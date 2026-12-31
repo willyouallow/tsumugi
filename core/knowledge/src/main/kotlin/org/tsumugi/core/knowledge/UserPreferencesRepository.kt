@@ -217,14 +217,38 @@ data class UserPreferences(
     val courseDailyKanji: Int = 3,
     val courseDailyGrammar: Int = 2,
     val pitchColorEnabled: Boolean = false,
+    val srsReminderEnabled: Boolean = false,
+    val srsReminderHour: Int = 19,
+    val webDavAutoSyncEnabled: Boolean = false,
 ) {
+    fun toBackupPreferences(): PreferencesBackup = PreferencesBackup(
+        themeMode = themeMode.name,
+        readerOrientation = readerOrientation.name,
+        furiganaMode = furiganaMode.name,
+        readerFontSizeSp = readerFontSizeSp,
+        highlightIPlusOne = highlightIPlusOne,
+        dailyNewCardLimit = dailyNewCardLimit,
+        dailyReviewCap = dailyReviewCap,
+        studyGoal = studyGoal,
+        dailyMinutesBudget = dailyMinutesBudget,
+        desiredRetention = desiredRetention,
+        kanaGateSkipped = kanaGateSkipped,
+        courseDailyWords = courseDailyWords,
+        courseDailyKanji = courseDailyKanji,
+        courseDailyGrammar = courseDailyGrammar,
+        pitchColorEnabled = pitchColorEnabled,
+        srsReminderEnabled = srsReminderEnabled,
+        srsReminderHour = srsReminderHour,
+    )
+
     override fun toString(): String =
         "UserPreferences(themeMode=$themeMode, readerOrientation=$readerOrientation, furiganaMode=$furiganaMode, " +
             "readerFontSizeSp=$readerFontSizeSp, highlightIPlusOne=$highlightIPlusOne, aiEnabled=$aiEnabled, " +
             "aiEndpointUrl=$aiEndpointUrl, aiApiKey=${if (aiApiKey.isBlank()) "" else "***"}, aiModelName=$aiModelName, " +
             "webDavUrl=$webDavUrl, webDavUser=$webDavUser, webDavPass=${if (webDavPass.isBlank()) "" else "***"}, " +
             "dailyNewCardLimit=$dailyNewCardLimit, dailyReviewCap=$dailyReviewCap, studyGoal=$studyGoal, " +
-            "dailyMinutesBudget=$dailyMinutesBudget, desiredRetention=$desiredRetention)"
+            "dailyMinutesBudget=$dailyMinutesBudget, desiredRetention=$desiredRetention, " +
+            "srsReminderEnabled=$srsReminderEnabled, srsReminderHour=$srsReminderHour, webDavAutoSyncEnabled=$webDavAutoSyncEnabled)"
 }
 
 @Singleton
@@ -264,6 +288,9 @@ class UserPreferencesRepository @Inject constructor(
         val COURSE_DAILY_KANJI = intPreferencesKey("course_daily_kanji")
         val COURSE_DAILY_GRAMMAR = intPreferencesKey("course_daily_grammar")
         val PITCH_COLOR_ENABLED = booleanPreferencesKey("pitch_color_enabled")
+        val SRS_REMINDER_ENABLED = booleanPreferencesKey("srs_reminder_enabled")
+        val SRS_REMINDER_HOUR = intPreferencesKey("srs_reminder_hour")
+        val WEBDAV_AUTO_SYNC = booleanPreferencesKey("webdav_auto_sync_enabled")
     }
 
     val preferences: Flow<UserPreferences> = context.tsumugiPrefs.data.map { p ->
@@ -310,7 +337,43 @@ class UserPreferencesRepository @Inject constructor(
             courseDailyKanji = (p[Keys.COURSE_DAILY_KANJI] ?: 3).coerceIn(1, 10),
             courseDailyGrammar = (p[Keys.COURSE_DAILY_GRAMMAR] ?: 2).coerceIn(1, 8),
             pitchColorEnabled = p[Keys.PITCH_COLOR_ENABLED] ?: false,
+            srsReminderEnabled = p[Keys.SRS_REMINDER_ENABLED] ?: false,
+            srsReminderHour = (p[Keys.SRS_REMINDER_HOUR] ?: 19).coerceIn(7, 22),
+            webDavAutoSyncEnabled = p[Keys.WEBDAV_AUTO_SYNC] ?: false,
         )
+    }
+
+    suspend fun setSrsReminder(enabled: Boolean, hour: Int) {
+        context.tsumugiPrefs.edit {
+            it[Keys.SRS_REMINDER_ENABLED] = enabled
+            it[Keys.SRS_REMINDER_HOUR] = hour.coerceIn(7, 22)
+        }
+    }
+
+    suspend fun setWebDavAutoSyncEnabled(enabled: Boolean) {
+        context.tsumugiPrefs.edit { it[Keys.WEBDAV_AUTO_SYNC] = enabled }
+    }
+
+    suspend fun applyBackupPreferences(backup: PreferencesBackup) {
+        context.tsumugiPrefs.edit {
+            runCatching { AppThemeMode.valueOf(backup.themeMode) }.getOrNull()?.let { m -> it[Keys.THEME_MODE] = m.name }
+            runCatching { ReaderOrientation.valueOf(backup.readerOrientation) }.getOrNull()?.let { o -> it[Keys.READER_ORIENTATION] = o.name }
+            runCatching { FuriganaMode.valueOf(backup.furiganaMode) }.getOrNull()?.let { f -> it[Keys.FURIGANA_MODE] = f.name }
+            it[Keys.READER_FONT_SIZE] = backup.readerFontSizeSp.coerceIn(14, 34)
+            it[Keys.HIGHLIGHT_I_PLUS_ONE] = backup.highlightIPlusOne
+            it[Keys.DAILY_NEW_LIMIT] = backup.dailyNewCardLimit.coerceIn(5, 50)
+            it[Keys.DAILY_REVIEW_CAP] = backup.dailyReviewCap.coerceIn(0, 500)
+            it[Keys.STUDY_GOAL] = backup.studyGoal
+            it[Keys.DAILY_MINUTES_BUDGET] = backup.dailyMinutesBudget.coerceIn(5, 120)
+            it[Keys.DESIRED_RETENTION] = backup.desiredRetention.coerceIn(0.80, 0.97)
+            it[Keys.KANA_GATE_SKIPPED] = backup.kanaGateSkipped
+            it[Keys.COURSE_DAILY_WORDS] = backup.courseDailyWords.coerceIn(3, 30)
+            it[Keys.COURSE_DAILY_KANJI] = backup.courseDailyKanji.coerceIn(1, 10)
+            it[Keys.COURSE_DAILY_GRAMMAR] = backup.courseDailyGrammar.coerceIn(1, 8)
+            it[Keys.PITCH_COLOR_ENABLED] = backup.pitchColorEnabled
+            it[Keys.SRS_REMINDER_ENABLED] = backup.srsReminderEnabled
+            it[Keys.SRS_REMINDER_HOUR] = backup.srsReminderHour.coerceIn(7, 22)
+        }
     }
 
     suspend fun setPitchColorEnabled(enabled: Boolean) {

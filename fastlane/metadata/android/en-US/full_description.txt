@@ -1,0 +1,8 @@
+Tsumugi is an open-source, 100% offline Android app for learning Japanese from zero to JLPT N1 — with no accounts, no ads, and zero telemetry.
+
+Key features:
+- Structured JLPT N5-N4 course (47 lessons, 613 Kokoro-82M studio audio tracks) plus 30 full JLPT N3 Bridge units feeding words, kanji, and grammar directly into FSRS-5.
+- Bundled offline dictionary: 255,768 JMdict + Warodai entries, Kanjium pitch accents (97.6% N5 / 98.3% N4 coverage), 13,108 kanji with KanjiVG stroke tracing, 469 N5-N1 grammar constructions, and 54,994 Tatoeba example sentences.
+- Kuromoji-powered EPUB/TXT/Web/YouTube reader with 81 built-in texts (including 12 modern N3-N2 graded readings), horizontal & vertical (tategaki) layout, Tap-to-Peek furigana, and 1-tap card mining.
+- Manga reader (CBZ/PDF/Mokuro) with opt-in offline ONNX Manga-OCR and Media3 video player with clickable subtitles.
+- Home-screen 2x2 SRS widget, opt-in offline daily reminders, native Anki .apkg/.tsv import & export, v9 JSON backup, and opt-in WebDAV sync.

@@ -8,4 +8,5 @@ Tsumugi's **Wabi-Sabi Material 3** design system and custom Japanese visual comp
 * **`PitchAccentDiagram`** — Custom Compose `Canvas` rendering mora-accurate Japanese pitch accent curves (Heiban, Atamadaka, Nakadaka, Odaka) with single-line digraph morae.
 * **`KanjiPracticeCanvas`** — Interactive calligraphy practice pad powered by `KanjiVG` SVG stroke paths with animated stroke-order playback and real-time geometric stroke verification (`Guided` / `Hints` / `Recall`).
 * **`HandwritingSearchPad`** — Multi-stroke offline handwriting canvas for instant Kanji lookup by drawing.
+* **`rememberSampledImageBitmap`** — Async `Dispatchers.IO` two-pass `BitmapFactory` downsampler (`inSampleSize`) preventing Main-thread bitmap stalls on book covers and video-mined SRS frames.
 * **`HankoBadge` & `WabiSectionHeader`** — Japanese hanko-stamp pills and typographic section headers.

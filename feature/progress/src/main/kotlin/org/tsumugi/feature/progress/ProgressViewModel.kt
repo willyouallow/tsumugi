@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.tsumugi.core.ai.AiEndpointConfig
 import org.tsumugi.core.ai.AiSenseiClient
+import org.tsumugi.core.anki.ApkgExporter
 import org.tsumugi.core.anki.ApkgImporter
 import org.tsumugi.core.audio.TsumugiAudioEngine
 import org.tsumugi.core.dictionary.CoreDbStats
@@ -42,6 +43,9 @@ import org.tsumugi.core.model.UserKnowledge
 import org.tsumugi.core.model.UserNote
 import org.tsumugi.core.ocr.MangaOcrEngine
 import org.tsumugi.core.ocr.ModelCatalogManager
+import org.tsumugi.core.sync.BackgroundTaskScheduler
+import org.tsumugi.core.sync.GitHubReleaseChecker
+import org.tsumugi.core.sync.ReleaseCheckResult
 import org.tsumugi.core.sync.WebDavSyncClient
 import javax.inject.Inject
 
@@ -105,6 +109,8 @@ data class ProgressUiState(
     val isMangaOcrInstalled: Boolean = false,
     val mangaOcrSizeMb: Double = 0.0,
     val catalogProgress: ModelCatalogManager.DownloadProgress = ModelCatalogManager.DownloadProgress(),
+    val isCheckingUpdate: Boolean = false,
+    val updateCheckResult: ReleaseCheckResult? = null,
     val bannerMessage: String? = null,
 )
 
@@ -116,16 +122,20 @@ class ProgressViewModel @Inject constructor(
     private val dictionaryRepository: CoreDictionaryRepository,
     private val yomitanImporter: YomitanImporter,
     private val apkgImporter: ApkgImporter,
+    private val apkgExporter: ApkgExporter,
     private val aiClient: AiSenseiClient,
     private val audioEngine: TsumugiAudioEngine,
     private val mangaOcrEngine: MangaOcrEngine,
     val catalogManager: ModelCatalogManager,
     private val webDavClient: WebDavSyncClient,
+    private val releaseChecker: GitHubReleaseChecker,
+    private val taskScheduler: BackgroundTaskScheduler,
 ) : ViewModel() {
 
     private val dbStatsFlow = MutableStateFlow(CoreDbStats("full", 0, 0, 0, 0))
     private val bannerFlow = MutableStateFlow<String?>(null)
     private val mediaMetaRefresh = MutableStateFlow(0)
+    private val updateCheckFlow = MutableStateFlow<Pair<Boolean, ReleaseCheckResult?>>(false to null)
 
     private val browserQueryFlow = MutableStateFlow("")
     private val browserStatusFilterFlow = MutableStateFlow(KnowledgeBrowserStatusFilter.ALL)
@@ -161,13 +171,17 @@ class ProgressViewModel @Inject constructor(
             knowledgeRepository.importedDictionaryNames,
             bannerFlow,
         ) { a, b, c -> Triple(a, b, c) },
-        combine(catalogManager.progress, audioEngine.isJapaneseVoiceMissing, mediaMetaRefresh) { prog, jpMissing, _ ->
-            prog to jpMissing
-        },
-    ) { core, analytics, prefs, (dbStats, importedDicts, banner), (catProg, jpMissing) ->
+        combine(
+            catalogManager.progress,
+            audioEngine.isJapaneseVoiceMissing,
+            mediaMetaRefresh,
+            updateCheckFlow,
+        ) { prog, jpMissing, _, upd -> Triple(prog, jpMissing, upd) },
+    ) { core, analytics, prefs, (dbStats, importedDicts, banner), (catProg, jpMissing, upd) ->
         val (all, today, total, rStats) = core
         val (heat, lessonsPair, insights) = analytics
         val (n5Done, n4Done, n3Done) = lessonsPair
+        val (isCheckingUpd, updResult) = upd
         ProgressUiState(
             knownWordsCount = all.count { it.entityType == EntityType.LEXEME && it.status == KnowledgeStatus.KNOWN },
             learningWordsCount = all.count { it.entityType == EntityType.LEXEME && it.status == KnowledgeStatus.LEARNING },
@@ -197,6 +211,8 @@ class ProgressViewModel @Inject constructor(
             isMangaOcrInstalled = mangaOcrEngine.isModelInstalled(),
             mangaOcrSizeMb = mangaOcrEngine.installedSizeMb(),
             catalogProgress = catProg,
+            isCheckingUpdate = isCheckingUpd,
+            updateCheckResult = updResult,
             bannerMessage = banner,
         )
     }.flowOn(Dispatchers.IO)
@@ -533,6 +549,32 @@ class ProgressViewModel @Inject constructor(
         viewModelScope.launch { prefsRepository.setPitchColorEnabled(enabled) }
     }
 
+    fun setSrsReminder(enabled: Boolean, hour: Int) {
+        viewModelScope.launch {
+            val safeHour = hour.coerceIn(7, 22)
+            prefsRepository.setSrsReminder(enabled, safeHour)
+            taskScheduler.updateSrsReminder(enabled, safeHour)
+            taskScheduler.refreshSrsWidget()
+            bannerFlow.value = if (enabled) {
+                "Ежедневное напоминание о повторениях включено (${"%02d:00".format(safeHour)})"
+            } else {
+                "Напоминания о повторениях отключены"
+            }
+        }
+    }
+
+    fun setWebDavAutoSync(enabled: Boolean) {
+        viewModelScope.launch {
+            prefsRepository.setWebDavAutoSyncEnabled(enabled)
+            taskScheduler.updateWebDavAutoSync(enabled)
+            bannerFlow.value = if (enabled) {
+                "Автосинхронизация WebDAV включена (раз в 12 ч)"
+            } else {
+                "Автосинхронизация WebDAV выключена"
+            }
+        }
+    }
+
     fun saveWebDavConfig(url: String, user: String, pass: String) {
         viewModelScope.launch {
             runCatching { prefsRepository.setWebDavConfig(url, user, pass) }
@@ -568,6 +610,7 @@ class ProgressViewModel @Inject constructor(
                     return@launch
                 }
                 bannerFlow.value = "Синхронизация WebDAV..."
+                val localPrefsBackup = prefs.toBackupPreferences()
                 var totalMerged = 0
                 for (attempt in 1..2) {
                     val remoteRes = webDavClient.downloadRemoteSnapshotWithEtag(cfg)
@@ -577,18 +620,25 @@ class ProgressViewModel @Inject constructor(
                     }
                     val remoteJson = remote.json
                     val (mergedCount, unifiedJson) = if (!remoteJson.isNullOrBlank()) {
-                        val merged = runCatching { knowledgeRepository.mergeRemoteSnapshotJson(remoteJson) }
+                        val merged = runCatching {
+                            knowledgeRepository.mergeRemoteSnapshotJson(
+                                remoteJson = remoteJson,
+                                localPreferences = localPrefsBackup,
+                                onRemotePreferences = { restored -> prefsRepository.applyBackupPreferences(restored) },
+                            )
+                        }
                         merged.getOrElse { err ->
                             bannerFlow.value = "Удалённый бэкап WebDAV повреждён или несовместим — отправка отменена, чтобы не перезаписать его (${err.localizedMessage})"
                             return@launch
                         }
                     } else {
-                        0 to knowledgeRepository.exportSnapshotJson()
+                        0 to knowledgeRepository.exportSnapshotJson(preferences = localPrefsBackup)
                     }
                     totalMerged += mergedCount
                     when (val putRes = webDavClient.uploadSnapshotChecked(cfg, unifiedJson, expectedEtag = remote.etag)) {
                         is WebDavSyncClient.UploadOutcome.Success -> {
-                            bannerFlow.value = "WebDAV синхронизирован! Объединено обновлений: $totalMerged (только граф/JSON, медиа остаются на устройстве)"
+                            taskScheduler.refreshSrsWidget()
+                            bannerFlow.value = "WebDAV синхронизирован (v9: граф, прогресс чтения и настройки). Объединено: $totalMerged"
                             return@launch
                         }
                         is WebDavSyncClient.UploadOutcome.PreconditionFailed -> {
@@ -662,12 +712,13 @@ class ProgressViewModel @Inject constructor(
     fun exportBackup(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             runCatching {
-                val json = knowledgeRepository.exportSnapshotJson()
+                val prefs = prefsRepository.preferences.first()
+                val json = knowledgeRepository.exportSnapshotJson(preferences = prefs.toBackupPreferences())
                 context.contentResolver.openOutputStream(uri)?.use { out ->
                     out.write(json.toByteArray(Charsets.UTF_8))
                 } ?: error("Не удалось открыть файл для записи")
             }.onSuccess {
-                bannerFlow.value = "JSON-бэкап успешно сохранён"
+                bannerFlow.value = "JSON-бэкап v9 (граф, прогресс чтения и настройки) сохранён"
             }.onFailure { err ->
                 bannerFlow.value = "Ошибка бэкапа: ${err.localizedMessage}"
             }
@@ -690,13 +741,89 @@ class ProgressViewModel @Inject constructor(
                     }
                     out.toString(Charsets.UTF_8.name())
                 } ?: error("Не удалось прочитать файл бэкапа")
-                knowledgeRepository.importSnapshotJson(raw)
+                knowledgeRepository.importSnapshotJson(raw) { restoredPrefs ->
+                    prefsRepository.applyBackupPreferences(restoredPrefs)
+                    taskScheduler.updateSrsReminder(restoredPrefs.srsReminderEnabled, restoredPrefs.srsReminderHour)
+                }
             }.onSuccess { count ->
+                taskScheduler.refreshSrsWidget()
                 bannerFlow.value = "Восстановлено $count записей Графа Знаний"
             }.onFailure { err ->
                 bannerFlow.value = "Ошибка восстановления: ${err.localizedMessage}"
             }
         }
+    }
+
+    fun exportAnkiApkg(uri: Uri) {
+        viewModelScope.launch(Dispatchers.IO) {
+            bannerFlow.value = "Экспорт колоды Anki (.apkg)..."
+            runCatching {
+                val cards = knowledgeRepository.getAllMinedCardsSnapshot()
+                if (cards.isEmpty()) error("Нет карточек для экспорта")
+                context.contentResolver.openOutputStream(uri)?.use { out ->
+                    apkgExporter.exportApkg(context, cards, out)
+                } ?: error("Не удалось открыть файл для записи")
+            }.onSuccess { res ->
+                bannerFlow.value = "Экспортировано в .apkg: ${res.exportedCards} карт (медиафайлов: ${res.bundledMediaFiles})"
+            }.onFailure { err ->
+                bannerFlow.value = "Ошибка экспорта .apkg: ${err.localizedMessage}"
+            }
+        }
+    }
+
+    fun exportAnkiTsv(uri: Uri) {
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching {
+                val cards = knowledgeRepository.getAllMinedCardsSnapshot()
+                if (cards.isEmpty()) error("Нет карточек для экспорта")
+                context.contentResolver.openOutputStream(uri)?.use { out ->
+                    apkgExporter.exportTsv(cards, out)
+                } ?: error("Не удалось открыть файл для записи")
+            }.onSuccess { count ->
+                bannerFlow.value = "Экспортировано в TSV (Anki): $count карт"
+            }.onFailure { err ->
+                bannerFlow.value = "Ошибка экспорта TSV: ${err.localizedMessage}"
+            }
+        }
+    }
+
+    fun checkForUpdates() {
+        if (updateCheckFlow.value.first) return
+        viewModelScope.launch(Dispatchers.IO) {
+            updateCheckFlow.value = true to null
+            val currentVersion = runCatching {
+                context.packageManager.getPackageInfo(context.packageName, 0).versionName
+            }.getOrNull().orEmpty().ifBlank { "6.5.0" }
+            val result = releaseChecker.checkLatestRelease(currentVersion)
+            updateCheckFlow.value = false to result
+            bannerFlow.value = when (result) {
+                is ReleaseCheckResult.UpToDate -> "Установлена актуальная версия v${result.currentVersion}"
+                is ReleaseCheckResult.UpdateAvailable -> "Доступно обновление Tsumugi v${result.latestVersion}"
+                is ReleaseCheckResult.Error -> "Проверка обновлений: ${result.message}"
+            }
+        }
+    }
+
+    fun buildDiagnosticsReport(): String {
+        val st = uiState.value
+        val pkgInfo = runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
+        val versionName = pkgInfo?.versionName ?: "unknown"
+        val versionCode = pkgInfo?.longVersionCode ?: 0L
+        return buildDiagnosticsText(
+            versionName = versionName,
+            versionCode = versionCode,
+            androidSdk = android.os.Build.VERSION.SDK_INT,
+            abi = android.os.Build.SUPPORTED_ABIS.firstOrNull() ?: "unknown",
+            dbStats = st.dbStats,
+            knownWords = st.knownWordsCount,
+            learningWords = st.learningWordsCount,
+            totalReviews = st.totalReviews,
+            isJapaneseVoiceMissing = st.isJapaneseVoiceMissing,
+            isMangaOcrInstalled = st.isMangaOcrInstalled,
+            bundledCourseAudioCount = st.bundledCourseAudioCount,
+            reminderEnabled = st.prefs.srsReminderEnabled,
+            reminderHour = st.prefs.srsReminderHour,
+        )
     }
 
     fun clearBanner() {
@@ -707,5 +834,30 @@ class ProgressViewModel @Inject constructor(
 
     companion object {
         private const val MAX_BACKUP_BYTES = 50L * 1024 * 1024
+
+        internal fun buildDiagnosticsText(
+            versionName: String,
+            versionCode: Long,
+            androidSdk: Int,
+            abi: String,
+            dbStats: CoreDbStats,
+            knownWords: Int,
+            learningWords: Int,
+            totalReviews: Int,
+            isJapaneseVoiceMissing: Boolean,
+            isMangaOcrInstalled: Boolean,
+            bundledCourseAudioCount: Int,
+            reminderEnabled: Boolean,
+            reminderHour: Int,
+        ): String = buildString {
+            appendLine("Tsumugi Diagnostics (no private data)")
+            appendLine("App: v$versionName (code=$versionCode)")
+            appendLine("Android API: $androidSdk · ABI: $abi")
+            appendLine("Core DB: mode=${dbStats.buildMode}, lexemes=${dbStats.lexemeCount}, kanji=${dbStats.kanjiCount}, grammar=${dbStats.grammarCount}, texts=${dbStats.starterTextCount}")
+            appendLine("Graph: known=$knownWords, learning=$learningWords, reviews=$totalReviews")
+            appendLine("Audio: bundled=$bundledCourseAudioCount, jpTtsMissing=$isJapaneseVoiceMissing")
+            appendLine("Manga-OCR: installed=$isMangaOcrInstalled")
+            appendLine("SRS Reminder: enabled=$reminderEnabled (${"%02d:00".format(reminderHour)})")
+        }.trim()
     }
 }

@@ -56,12 +56,13 @@ class MainActivity : ComponentActivity() {
     lateinit var dictionaryRepository: CoreDictionaryRepository
 
     private val pendingSharedMediaId = MutableStateFlow<String?>(null)
+    private val pendingOpenSrsCounter = MutableStateFlow(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) {
-            handleShareIntent(intent)
+            handleLaunchIntent(intent)
         }
 
         setContent {
@@ -69,6 +70,7 @@ class MainActivity : ComponentActivity() {
             val prefs = prefsOrNull ?: UserPreferences()
             val dbState by dictionaryRepository.initState.collectAsStateWithLifecycle()
             val sharedMediaId by pendingSharedMediaId.collectAsStateWithLifecycle()
+            val openSrsRequest by pendingOpenSrsCounter.collectAsStateWithLifecycle()
             var retryTrigger by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
 
             LaunchedEffect(prefs.themeMode) {
@@ -90,6 +92,7 @@ class MainActivity : ComponentActivity() {
                         TsumugiApp(
                             pendingMediaId = sharedMediaId,
                             onPendingMediaConsumed = { pendingSharedMediaId.value = null },
+                            openSrsRequest = openSrsRequest,
                         )
                     }
                     is CoreDbInitState.Error -> {
@@ -112,6 +115,15 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        handleLaunchIntent(intent)
+    }
+
+    private fun handleLaunchIntent(intent: Intent?) {
+        if (intent == null) return
+        if (intent.getStringExtra(EXTRA_OPEN_TAB) == TAB_SRS) {
+            intent.removeExtra(EXTRA_OPEN_TAB)
+            pendingOpenSrsCounter.value += 1
+        }
         handleShareIntent(intent)
     }
 
@@ -139,6 +151,11 @@ class MainActivity : ComponentActivity() {
             )
             pendingSharedMediaId.value = id
         }
+    }
+
+    companion object {
+        const val EXTRA_OPEN_TAB = "org.tsumugi.extra.OPEN_TAB"
+        const val TAB_SRS = "srs"
     }
 }
 

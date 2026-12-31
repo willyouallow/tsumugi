@@ -537,8 +537,6 @@ def init_schema(conn: sqlite3.Connection) -> None:
             PRIMARY KEY (expression, sentence_id)
         );
 
-        CREATE INDEX idx_word_sentences_expr ON word_sentences(expression);
-
         CREATE TABLE learning_units (
             id TEXT PRIMARY KEY NOT NULL,
             order_index INTEGER NOT NULL,
@@ -561,20 +559,32 @@ def init_schema(conn: sqlite3.Connection) -> None:
     )
 
 
+def katakana_to_hiragana(text: str) -> str:
+    return "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in text)
+
+
 def parse_kanjium_accents(path: Path) -> Dict[Tuple[str, str], str]:
     accents: Dict[Tuple[str, str], str] = {}
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
-            line = line.strip()
-            if not line or line.startswith("#"):
+            if not line.strip() or line.startswith("#"):
                 continue
-            parts = line.split("\t")
+            parts = line.rstrip("\r\n").split("\t")
             if len(parts) >= 3:
                 kanji, reading, pattern = parts[0].strip(), parts[1].strip(), parts[2].strip()
+                if not reading:
+                    reading = kanji
+                if not kanji:
+                    kanji = reading
                 clean_pat = pattern.split(",")[0].strip()
-                if kanji:
-                    accents[(kanji, reading)] = clean_pat
-                accents[(reading, reading)] = clean_pat
+                if not clean_pat:
+                    continue
+                accents.setdefault((kanji, reading), clean_pat)
+                accents.setdefault((reading, reading), clean_pat)
+                kh = katakana_to_hiragana(kanji)
+                rh = katakana_to_hiragana(reading)
+                accents.setdefault((kh, rh), clean_pat)
+                accents.setdefault((rh, rh), clean_pat)
     return accents
 
 
@@ -793,8 +803,14 @@ def populate_full_jmdict(
                 elem.clear()
                 continue
 
-            primary_expr = kebs[0] if kebs else rebs[0]
+            misc_tags = {
+                (m.text or "").strip().lower()
+                for m in elem.findall("./sense/misc")
+            }
+            usually_kana = any("usually written using kana alone" in t or t == "uk" for t in misc_tags)
+
             primary_read = rebs[0]
+            primary_expr = primary_read if (usually_kana or not kebs) else kebs[0]
 
             freq_rank = 999999
             pri_tags = [
@@ -813,8 +829,11 @@ def populate_full_jmdict(
             jlpt = 0
             if freq_rank <= 25000:
                 kanji_levels = [kanji_jlpt_map.get(c, 0) for c in primary_expr if 0x4E00 <= ord(c) <= 0x9FFF]
+                has_non_jlpt_kanji = any(l == 0 for l in kanji_levels)
                 min_kanji_lvl = min((l for l in kanji_levels if l > 0), default=0)
-                if freq_rank <= 2500 and (min_kanji_lvl in (0, 5)):
+                if has_non_jlpt_kanji:
+                    jlpt = 1 if freq_rank <= 15000 else 0
+                elif freq_rank <= 2500 and (min_kanji_lvl in (0, 5)):
                     jlpt = 5
                 elif freq_rank <= 6000 and (min_kanji_lvl in (0, 5, 4)):
                     jlpt = 4
@@ -846,11 +865,17 @@ def populate_full_jmdict(
                 elem.clear()
                 continue
 
-            pitch = accents.get((primary_expr, primary_read)) or accents.get(
-                (primary_read, primary_read), ""
+            expr_h = katakana_to_hiragana(primary_expr)
+            read_h = katakana_to_hiragana(primary_read)
+            pitch = (
+                accents.get((primary_expr, primary_read))
+                or accents.get((primary_read, primary_read))
+                or accents.get((expr_h, read_h))
+                or accents.get((read_h, read_h))
+                or ""
             )
 
-            targets = kebs[:2] if kebs else [primary_read]
+            targets = [primary_read] + [k for k in kebs[:1] if k != primary_read] if usually_kana else (kebs[:2] if kebs else [primary_read])
             cleaned_ru = clean_warodai_gloss("; ".join(gloss_ru)) if gloss_ru else ""
             for expr in targets:
                 batch.append(

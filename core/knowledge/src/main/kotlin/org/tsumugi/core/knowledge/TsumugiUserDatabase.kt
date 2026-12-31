@@ -398,6 +398,9 @@ interface KnowledgeDao {
     @Query("SELECT * FROM media_items ORDER BY isStarter DESC, createdAtMs DESC")
     fun observeMediaItems(): Flow<List<MediaItemEntity>>
 
+    @Query("SELECT * FROM media_items")
+    suspend fun getAllMediaItemsSnapshot(): List<MediaItemEntity>
+
     @Query("SELECT * FROM media_items WHERE id = :id LIMIT 1")
     suspend fun getMediaItem(id: String): MediaItemEntity?
 

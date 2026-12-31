@@ -1,0 +1,4 @@
+- 23 MB smaller Release APK (84 MB vs 107 MB) and smooth first-boot extraction progress for Core DB v8_8.
+- Home-screen 2x2 SRS widget + opt-in offline daily review reminders.
+- +16,632 Kanjium pitch accents (97.6% N5 / 98.3% N4), +72 JLPT N2 grammar rules (469 total), +12 N3-N2 graded readings (81 built-in texts), and 30 full N3 Bridge course packs.
+- Structured Warodai gloss display, native Anki .apkg/.tsv export, v9 backup (reading progress + preferences), and opt-in 12h WebDAV auto-sync.

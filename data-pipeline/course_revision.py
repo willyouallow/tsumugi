@@ -48,14 +48,18 @@ SCOPES = {
 
 
 def apply_revision(cur):
-    for text in json.loads((HERE / "extra_readings.json").read_text()):
-        cur.execute(
-            """INSERT OR REPLACE INTO starter_texts
-               (id,title_jp,title_en,title_ru,author_jp,author_en,level_hint,license,content)
-               VALUES (?,?,?,?,?,?,?,?,?)""",
-            (text["id"], text["titleJp"], text["titleEn"], text["titleRu"], "紡ぎ", "Tsumugi",
-             text["level"], "CC0-1.0", text["content"]),
-        )
+    reading_files = [HERE / "extra_readings.json", HERE / "extra_readings_n3_n2.json"]
+    for rf in reading_files:
+        if not rf.exists():
+            continue
+        for text in json.loads(rf.read_text(encoding="utf-8")):
+            cur.execute(
+                """INSERT OR REPLACE INTO starter_texts
+                   (id,title_jp,title_en,title_ru,author_jp,author_en,level_hint,license,content)
+                   VALUES (?,?,?,?,?,?,?,?,?)""",
+                (text["id"], text["titleJp"], text["titleEn"], text["titleRu"], "紡ぎ", "Tsumugi",
+                 text["level"], "CC0-1.0", text["content"]),
+            )
     n3 = json.loads((HERE / "n3_mnemonics.json").read_text())
     if set(n3) != {k for k, in cur.execute("SELECT literal FROM kanji WHERE jlpt=3")}:
         raise ValueError("Review N3 kanji assignments before release")
@@ -120,8 +124,8 @@ def apply_revision(cur):
     for (expr, read), ru_gloss in curated_jlpt_ru.items():
         cur.execute("UPDATE lexemes SET gloss_ru=? WHERE expression=? AND reading=?", (ru_gloss, expr, read))
 
-    # Fill genuinely empty Russian glosses on high-frequency N5/everyday lexemes (original CC0 glosses)
-    empty_n5_cc0_ru = {
+    # Fill genuinely empty Russian glosses on N5/N4 lexemes (original CC0 glosses; never alters existing Warodai rows)
+    empty_n5_n4_cc0_ru = {
         ("パン", "パン"): "хлеб; выпечка; булка",
         ("珈琲", "コーヒー"): "кофе",
         ("スマホ", "スマホ"): "смартфон",
@@ -144,8 +148,203 @@ def apply_revision(cur):
         ("其れで", "それで"): "поэтому; итак; и вот",
         ("咖哩", "カレー"): "карри (блюдо)",
         ("咖喱", "カレー"): "карри (блюдо)",
+        # Everyday N5 empty glosses
+        ("どうぞ", "どうぞ"): "пожалуйста; прошу вас; будьте добры",
+        ("いい", "いい"): "хороший; прекрасный; подходящий; ладно",
+        ("よし", "よし"): "ладно!; хорошо!; отлично!",
+        ("家", "うち"): "дом; семья; свой дом",
+        ("より", "より"): "чем (при сравнении); от; с; более",
+        ("じゃ", "じゃ"): "ну тогда; значит; быть (разг. от では)",
+        ("バイト", "バイト"): "подработка; временная работа; подрабатывающий",
+        ("バナナ", "バナナ"): "банан",
+        ("ビル", "ビル"): "многоэтажное здание; офисное здание",
+        ("マナー", "マナー"): "манеры; этикет; правила поведения",
+        ("ミス", "ミス"): "ошибка; промах; оплошность",
+        ("ミニ", "ミニ"): "мини; маленький; мини-юбка",
+        ("プロ", "プロ"): "профессионал; профи",
+        ("キー", "キー"): "ключ; клавиша; тональность",
+        ("ガード", "ガード"): "охрана; защита; железнодорожный путепровод",
+        ("コック", "コック"): "повар; кок; кран",
+        ("ゴール", "ゴール"): "финиш; цель; гол; ворота",
+        ("サイン", "サイン"): "подпись; автограф; знак; сигнал",
+        ("タウン", "タウン"): "город; городок; район",
+        ("ダイヤ", "ダイヤ"): "расписание (поездов); алмаз; бриллиант",
+        ("ダウン", "ダウン"): "падение; снижение; нокдаун; пух",
+        ("テント", "テント"): "палатка; тент",
+        ("バック", "バック"): "задняя сторона; фон; поддержка; задний ход",
+        ("バレー", "バレー"): "волейбол; балет",
+        ("パンク", "パンク"): "прокол (шины); сбой; перегрузка",
+        ("ビラ", "ビラ"): "листовка; флаер; вилла",
+        ("ピン", "ピン"): "булавка; шпилька; кегля; штырёк",
+        ("ベル", "ベル"): "звонок; колокольчик",
+        ("ホール", "ホール"): "зал; холл; зал ресторана; лунка",
+        ("マクロ", "マクロ"): "макро; макрос",
+        ("モノ", "モノ"): "вещь; предмет; моно",
+        ("リード", "リード"): "лидерство; преимущество; поводок",
+        ("ローン", "ローン"): "кредит; заём; ипотека",
+        ("ロック", "ロック"): "рок-музыка; замок; со льдом",
+        ("コート", "コート"): "корт; площадка; пальто",
+        ("ソース", "ソース"): "соус; источник; исходный код",
+        ("ハム", "ハム"): "ветчина; радиолюбитель",
+        ("ファン", "ファン"): "поклонник; фанат; вентилятор",
+        ("グラス", "グラス"): "стакан; бокал; трава",
+        ("シート", "シート"): "сиденье; лист; простыня; таблица",
+        ("カラー", "カラー"): "цвет; воротник",
+        ("ランチ", "ランチ"): "ланч; обед",
+        ("コード", "コード"): "шнур; провод; код; аккорд",
+        ("リスト", "リスト"): "список; перечень; запястье",
+        ("タイム", "タイム"): "время; тайм-аут; тимьян",
+        ("ボール", "ボール"): "мяч; миска; картон",
+        ("ハット", "ハット"): "шляпа; хижина",
+        ("レベル", "レベル"): "уровень; степень",
+        ("ピーク", "ピーク"): "пик; вершина; максимум",
+        ("拉麺", "ラーメン"): "рамэн (японская лапша в бульоне)",
+        ("為る", "する"): "делать; совершать; заниматься",
+        ("不味い", "まずい"): "невкусный; неловкий; неудачный",
+        ("無くす", "なくす"): "терять; утрачивать; устранять",
+        ("無くなる", "なくなる"): "пропадать; заканчиваться; исчезать",
+        ("時には", "ときには"): "иногда; порой; временами",
+        ("何故か", "なぜか"): "почему-то; по какой-то причине",
+        ("何故なら", "なぜなら"): "потому что; ибо; дело в том, что",
+        ("悪戯", "いたずら"): "шалость; проказа; озорство",
+        ("真逆", "まさか"): "не может быть!; неужели?; никак нет",
+        ("人前", "にんまえ"): "порция (на одного человека)",
+        ("吐く", "つく"): "выдыхать; вздыхать; лгать",
+        ("容易い", "たやすい"): "лёгкий; простой; нетрудный",
+        ("一遍に", "いっぺんに"): "сразу; за один раз; одновременно",
+        ("注す", "さす"): "наливать; подливать; закапывать",
+        ("婆さん", "ばあさん"): "бабушка; старушка",
+        ("善くも", "よくも"): "как только посмел!; удивительно, как",
+        ("包む", "くるむ"): "заворачивать; укутывать",
+        ("いっそ", "いっそ"): "уж лучше; скорее; пожалуй",
+        ("バテる", "バテる"): "выдохнуться; выбиться из сил; измотаться",
+        ("せがむ", "せがむ"): "выпрашивать; клянчить; надоедать просьбами",
+        ("おなら", "おなら"): "газы (разг.)",
+        ("カッと", "カッと"): "вспыхнув (от гнева); резко; ярко",
+        ("ぽかん", "ぽかん"): "рассеянно; разинув рот; в оцепенении",
+        ("がらん", "がらん"): "пустынно; гулко и пусто",
+        ("否", "いや"): "нет; не так",
+        ("和やか", "にこやか"): "улыбчивый; приветливый; сияющий",
+        ("浮き浮き", "ウキウキ"): "радостно; в приподнятом настроении",
+        ("揺ら揺ら", "ゆらゆら"): "покачиваясь; колеблясь; колыхаясь",
+        ("泥々", "どろどろ"): "вязкий; мутный; густой; кашеобразный",
+        ("漸と", "やっと"): "наконец-то; с трудом; еле-еле",
+        ("淑やか", "しとやか"): "грациозный; скромный; мягкий; благовоспитанный",
+        ("集る", "たかる"): "толпиться; роиться; нахлебничать",
+        ("摩る", "さする"): "поглаживать; растирать; массировать",
+        ("畝り", "うねり"): "зыбь; волна; изгиб; извилина",
+        ("お凸", "おでこ"): "лоб; выпуклый лоб",
+        ("刻々", "ギザギザ"): "зазубренный; с зубцами; неровный край",
+        ("何れ何れ", "どれどれ"): "ну-ка, посмотрим; дай-ка взглянуть",
+        ("然うして", "そうして"): "и затем; и таким образом",
+        ("馬穴", "バケツ"): "ведро",
+        ("洋杯", "コップ"): "стакан; кружка",
+        ("型録", "カタログ"): "каталог",
+        ("加特力", "カトリック"): "католицизм; католический",
+        ("瓦", "グラム"): "грамм",
+        ("米", "メートル"): "метр",
+        ("歌留多", "かるた"): "карута (традиционная карточная игра)",
+        ("虎列刺", "コレラ"): "холера",
+        ("混凝土", "コンクリート"): "бетон",
+        ("ハイ", "ハイ"): "высокий; на подъёме; эйфория",
+        # Everyday N4 empty glosses
+        ("土曜", "どよう"): "суббота",
+        ("水曜", "すいよう"): "среда",
+        ("朝日", "あさひ"): "утреннее солнце; восходящее солнце",
+        ("昼食", "ちゅうしょく"): "обед; дневная трапеза",
+        ("真ん中", "まんなか"): "середина; центр",
+        ("かも知れない", "かもしれない"): "может быть; возможно; вероятно",
+        ("敵わない", "かなわない"): "не ровня; не выдерживать; нет сил терпеть",
+        ("キラキラ", "キラキラ"): "сверкая; искрясь; переливаясь",
+        ("ぎょっと", "ぎょっと"): "вздрогнув от неожиданности; опешив",
+        ("しゃがむ", "しゃがむ"): "приседать на корточки",
+        ("せっかち", "せっかち"): "нетерпеливый; торопливый; поспешный",
+        ("何故ならば", "なぜならば"): "потому что; ибо; так как",
+        ("ヒソヒソ", "ヒソヒソ"): "шёпотом; вполголоса; тайком",
+        ("びっしり", "びっしり"): "плотно; тесно; битком; сплошь",
+        ("ぶっきら棒", "ぶっきらぼう"): "резкий; грубоватый; отрывистый",
+        ("めっきり", "めっきり"): "заметно; ощутимо; резко (похолодало и т.п.)",
+        ("ようこそ", "ようこそ"): "добро пожаловать!",
+        ("よろよろ", "よろよろ"): "шатаясь; пошатываясь; еле держась на ногах",
+        ("アイドル", "アイドル"): "айдол; кумир; поп-исполнитель",
+        ("インテリア", "インテリア"): "интерьер; дизайн интерьера",
+        ("エアコン", "エアコン"): "кондиционер",
+        ("オリンピック", "オリンピック"): "Олимпиада; Олимпийские игры",
+        ("カセットテープ", "カセットテープ"): "аудиокассета",
+        ("キャッシュカード", "キャッシュカード"): "банковская карта (для банкомата)",
+        ("キリスト教", "キリストきょう"): "христианство",
+        ("コマーシャル", "コマーシャル"): "рекламный ролик; реклама на ТВ/радио",
+        ("シングル", "シングル"): "одиночный; одноместный номер; сингл",
+        ("シンポジウム", "シンポジウム"): "симпозиум",
+        ("ジョギング", "ジョギング"): "бег трусцой; пробежка",
+        ("スタッフ", "スタッフ"): "персонал; сотрудники; команда",
+        ("タイミング", "タイミング"): "подходящий момент; тайминг",
+        ("チャック", "チャック"): "застёжка-молния",
+        ("チョーク", "チョーク"): "мел (школьный); противооткатный упор",
+        ("ティッシュ", "ティッシュ"): "бумажные салфетки; платочки",
+        ("ディスコ", "ディスコ"): "дискотека; диско",
+        ("デザート", "デザート"): "десерт",
+        ("トラック", "トラック"): "грузовик; беговая дорожка; трек",
+        ("ドキュメント", "ドキュメント"): "документ; документальный фильм",
+        ("ドライブ", "ドライブ"): "поездка на автомобиле; прогулка на машине",
+        ("ハードウェア", "ハードウェア"): "аппаратное обеспечение; «железо»",
+        ("ハンドル", "ハンドル"): "руль; рукоятка; ручка",
+        ("バーゲン", "バーゲン"): "распродажа; выгодная покупка",
+        ("ピリオド", "ピリオド"): "точка (знак); период; конец",
+        ("ピンポン", "ピンポン"): "настольный теннис; пинг-понг; звук звонка",
+        ("ファースト", "ファースト"): "первый; быстрый",
+        ("プロテスタント", "プロテスタント"): "протестант; протестантизм",
+        ("マフラー", "マフラー"): "шарф; глушитель автомобиля",
+        ("ミックス", "ミックス"): "смесь; микс; смешивание",
+        ("レジャー", "レジャー"): "досуг; отдых; развлечения",
+        ("ロケット", "ロケット"): "ракета; медальон",
+        ("音読み", "おんよみ"): "онъёми (китайское чтение кандзи)",
+        ("お陰様で", "おかげさまで"): "благодаря вам; к счастью; слава богу",
+        ("ご主人", "ごしゅじん"): "ваш муж; хозяин (вежл.)",
+        ("おせち料理", "おせちりょうり"): "осэти-рёри (новогодние праздничные блюда)",
+        ("お中元", "おちゅうげん"): "отюгэн (летний традиционный подарок)",
+        ("ごめん下さい", "ごめんください"): "разрешите войти?; есть кто дома? (вежл.)",
+        ("左様なら", "さようなら"): "до свидания; прощайте",
+        ("差し当たり", "さしあたり"): "пока что; на первое время; в настоящий момент",
+        ("思いとどまる", "おもいとどまる"): "передумать; отказаться от замысла; удержаться",
+        ("事による", "ことによる"): "зависеть от обстоятельств",
+        ("頂きます", "いただきます"): "приятного аппетита / благодарю за еду (перед едой)",
+        ("着く", "つく"): "прибывать; добираться; садиться (за стол)",
+        ("不動産屋", "ふどうさんや"): "агентство недвижимости; риелтор",
+        ("あくる日", "あくるひ"): "на следующий день",
+        ("立ち読み", "たちよみ"): "чтение книг стоя в магазине (не покупая)",
+        ("料", "りょう"): "плата; сбор; тариф; материал",
+        ("しなやか", "しなやか"): "гибкий; эластичный; плавный; изящный",
+        ("一度に", "いちどに"): "за один раз; сразу; одновременно",
+        ("珍紛漢紛", "ちんぷんかんぷん"): "тарабарщина; полная бессмыслица; китайская грамота",
+        ("都市ガス", "としガス"): "магистральный городской газ",
+        ("夏バテ", "なつばて"): "летнее истощение; упадок сил от жары",
+        ("端たない", "はしたない"): "неприличный; нескромный; невоспитанный",
+        ("不意に", "ふいに"): "внезапно; неожиданно; врасплох",
+        ("歩行者天国", "ほこうしゃてんごく"): "пешеходная зона (улица, закрытая для машин)",
+        ("止めどなく", "とめどなく"): "непрерывно; безудержно; без конца",
+        ("お医者さん", "おいしゃさん"): "врач; доктор (вежл.)",
+        ("さよなら", "さよなら"): "до свидания; прощай",
+        ("度", "ど"): "градус; раз; мера; крайняя степень",
+        ("略", "ほぼ"): "почти; приблизительно; в общих чертах",
+        ("少なからず", "すくなからず"): "немало; в значительной степени",
+        ("写る", "うつる"): "получаться на фото; отражаться; проецироваться",
+        ("建つ", "たつ"): "строиться; возводиться; стоять (о здании)",
+        ("民話", "みんわ"): "народная сказка; фольклорное предание",
+        ("出題", "しゅつだい"): "составление экзаменационного вопроса; задание",
+        ("何千", "なんぜん"): "тысячи; многие тысячи",
+        ("ライター", "ライター"): "зажигалка; автор; писатель",
+        ("ウエスト", "ウエスト"): "талия; запад",
+        ("ロッカー", "ロッカー"): "шкафчик для хранения; рокер",
+        ("ワンピース", "ワンピース"): "цельное платье; сарафан",
+        ("ニコニコ", "ニコニコ"): "радостно улыбаясь; сияя улыбкой",
+        ("スイッチ", "スイッチ"): "выключатель; переключатель",
+        ("メーター", "メーター"): "счётчик; измеритель; метр",
+        ("コロコロ", "コロコロ"): "перекатываясь; легко меняясь; ролик для одежды",
+        ("ハラハラ", "ハラハラ"): "с замиранием сердца; волнуясь; опадая",
+        ("マラソン", "マラソン"): "марафон",
     }
-    for (expr, read), ru_gloss in empty_n5_cc0_ru.items():
+    for (expr, read), ru_gloss in empty_n5_n4_cc0_ru.items():
         cur.execute(
             "UPDATE lexemes SET gloss_ru=? WHERE expression=? AND reading=? AND (gloss_ru IS NULL OR TRIM(gloss_ru)='')",
             (ru_gloss, expr, read),
@@ -303,3 +502,178 @@ def apply_revision(cur):
                 raise ValueError(f"{key} does not match {e['jp']}")
             merged[e["jp"]] = e
         cur.execute("UPDATE grammar_points SET examples_json=? WHERE id=?", (json.dumps(list(merged.values()), ensure_ascii=False), key))
+
+    # Upsert extended JLPT N2 grammar rules (46 -> 118 unique N2 rules)
+    n2_ext_path = HERE / "grammar_n2_ext.json"
+    if n2_ext_path.exists():
+        for row in json.loads(n2_ext_path.read_text(encoding="utf-8")):
+            cur.execute(
+                """INSERT OR REPLACE INTO grammar_points
+                   (id,jlpt,title_jp,formation,category,summary_en,summary_ru,nuance_en,nuance_ru,pattern_regex,examples_json)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    row["id"], row["jlpt"], row["titleJp"], row["formation"], row["category"],
+                    row["summaryEn"], row["summaryRu"], row["nuanceEn"], row["nuanceRu"],
+                    row["regex"], json.dumps(row["examples"], ensure_ascii=False),
+                ),
+            )
+
+    # Reclassify archaic / non-Joyo kanji entries that were mis-tagged as JLPT N5
+    # (preserve 100% of dictionary rows; only fix their jlpt level tag so N5 lists stay clean)
+    kanji_jlpt = dict(cur.execute("SELECT literal, jlpt FROM kanji").fetchall())
+    joyo_set = {r[0] for r in cur.execute("SELECT literal FROM kanji WHERE grade BETWEEN 1 AND 8").fetchall()}
+    protected_n5_exprs = {
+        vk.partition(":")[0]
+        for (vk,) in cur.execute("SELECT item_key FROM course_packs WHERE item_type='LEXEME' AND lesson_id LIKE 'n5_%'").fetchall()
+    }
+    reclass_updates = []
+    for lid, expr, freq_rank in cur.execute("SELECT id, expression, freq_rank FROM lexemes WHERE jlpt=5").fetchall():
+        if expr in protected_n5_exprs:
+            continue
+        kanjis = [c for c in expr if 0x4E00 <= ord(c) <= 0x9FFF]
+        if any(kanji_jlpt.get(c, 0) == 0 or c not in joyo_set for c in kanjis):
+            new_jlpt = 1 if freq_rank <= 15000 else 0
+            reclass_updates.append((new_jlpt, lid))
+    if reclass_updates:
+        cur.executemany("UPDATE lexemes SET jlpt=? WHERE id=?", reclass_updates)
+        print(f"[v8] Reclassified {len(reclass_updates)} non-Joyo/archaic kanji entries out of JLPT N5")
+
+    # Backfill missing pitch accents using Kanjium accents.txt (fixing empty reading column + katakana->hiragana)
+    def _kata_to_hira(text: str) -> str:
+        return "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in text)
+
+    accents_candidates = [
+        HERE / "cache" / "accents.txt",
+        HERE.parent / "data-pipeline" / "cache" / "accents.txt",
+    ]
+    accents_file = next((p for p in accents_candidates if p.exists()), None)
+    if accents_file is None:
+        import urllib.request
+        cache_dir = HERE / "cache"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        accents_file = cache_dir / "accents.txt"
+        urllib.request.urlretrieve(
+            "https://raw.githubusercontent.com/mifunetoshiro/kanjium/master/data/source_files/raw/accents.txt",
+            accents_file,
+        )
+    if accents_file and accents_file.exists():
+        accents, accents_hira = {}, {}
+        for line in accents_file.read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = line.rstrip("\r\n").split("\t")
+            if len(parts) >= 3:
+                k, r, pat = parts[0].strip(), parts[1].strip(), parts[2].strip().split(",")[0].strip()
+                if not pat:
+                    continue
+                if not r:
+                    r = k
+                if not k:
+                    k = r
+                accents.setdefault((k, r), pat)
+                accents.setdefault((r, r), pat)
+                kh, rh = _kata_to_hira(k), _kata_to_hira(r)
+                accents_hira.setdefault((kh, rh), pat)
+                accents_hira.setdefault((rh, rh), pat)
+        pitch_updates = []
+        for lid, expr, rd in cur.execute(
+            "SELECT id, expression, reading FROM lexemes WHERE pitch_pattern IS NULL OR TRIM(pitch_pattern)=''"
+        ).fetchall():
+            eh, rh = _kata_to_hira(expr), _kata_to_hira(rd)
+            pat = (
+                accents.get((expr, rd))
+                or accents.get((rd, rd))
+                or accents_hira.get((eh, rh))
+                or accents_hira.get((rh, rh))
+            )
+            if pat:
+                pitch_updates.append((pat, lid))
+        if pitch_updates:
+            cur.executemany("UPDATE lexemes SET pitch_pattern=? WHERE id=?", pitch_updates)
+            print(f"[v8] Backfilled {len(pitch_updates)} pitch accents via Kanjium empty-reading/kana fix")
+
+    # Populate course_packs for all 30 N3 Bridge units so completing N3 units drips real N3 vocab + kanji + grammar to FSRS
+    n3_bridge_units = [
+        ("n3_bridge_01", ["n3_koro_ni_wa", "n3_shidai", "n3_ta_totan", "n3_tabi_ni", "n3_uchi_ni_n3"]),
+        ("n3_bridge_02", ["n3_kake", "n3_kire_nai", "n3_tsuzukeru", "n3_zu_ni", "n3_ue_de"]),
+        ("n3_bridge_03", ["n3_koto_kara", "n3_ni_yoru_to", "n3_okage_sei", "n3_wake_da", "n3_zuru_n3_moshikashitara"]),
+        ("n3_bridge_04", ["n3_darake", "n3_furi_wo_suru", "n3_gachi", "n3_gimi", "n3_ppoi"]),
+        ("n3_bridge_05", ["n3_ni_kurabete", "n3_ni_taishite", "n3_ni_totte", "n3_to_shite", "n3_toshite_wa"]),
+        ("n3_bridge_06", ["n3_muke_muki", "n3_ni_tsuite", "n3_ni_tsuite_kan_shite", "n3_ni_tsuke", "n3_ni_kagira_zu"]),
+        ("n3_bridge_07", ["n3_ba_hodo", "n3_hodo", "n3_koto_ka", "n3_sae_ba", "n3_sae_even"]),
+        ("n3_bridge_08", ["n3_dake_de_naku", "n3_ippou_de", "n3_kawari_ni", "n3_koto_wa_koto_da_ga", "n3_to_ittemo"]),
+        ("n3_bridge_09", ["n3_beki_da", "n3_kara_ni_wa", "n3_koto_wa_dekiru_n3", "n3_te_kureru_yokatta", "n3_koto_ni_naru"]),
+        ("n3_bridge_10", ["n3_baai", "n3_to_shite_mo_n3", "n3_toshitemo", "n3_koto_naku", "n3_toori_ni"]),
+        ("n3_bridge_11", ["n3_ka_no_you_ni", "n3_ni_chigai_n3_sou_ni_nai", "n3_wake_de_wa_nai", "n3_wake_ga_nai", "n3_you_ni_mieru"]),
+        ("n3_bridge_12", ["n3_kakeru_n3", "n3_koto_ni_wa", "n3_tsui_ni", "n3_you_to_shinai"]),
+        ("n3_bridge_13", ["n3_saichuu", "n3_tokoro_ni", "n3_tokoro_datta", "n3_te_irai"]),
+        ("n3_bridge_14", ["n3_te_kara_denai", "n3_aida_while", "n3_made_ni_deadline", "n3_to_douji", "n3_ka_to_omottara"]),
+        ("n3_bridge_15", ["n3_amari_ni", "n3_sei_ka", "n3_mono_dakara", "n3_bakari_ni"]),
+        ("n3_bridge_16", ["n3_kara_koso", "n3_ni_yori_cause", "n3_tame_da", "n3_kekka", "n3_ageku"]),
+        ("n3_bridge_17", ["n3_kurai_nara", "n3_nanka", "n3_koso", "n3_bakari_ka"]),
+        ("n3_bridge_18", ["n3_mo_ba_mo", "n3_hanmen", "n3_wa_mochiron", "n3_to_iu_yori", "n3_ni_kawatte"]),
+        ("n3_bridge_19", ["n3_te_hajimete", "n3_ta_mama", "n3_tsuideni", "n3_te_kuru_change"]),
+        ("n3_bridge_20", ["n3_ta_tokoro", "n3_te_bakari", "n3_tochuu", "n3_uchi_ni_change", "n3_kiru_finish"]),
+        ("n3_bridge_21", ["n3_te_tamaranai", "n3_te_shikata", "n3_te_naranai", "n3_nai_de_irarenai"]),
+        ("n3_bridge_22", ["n3_zuni_irarenai", "n3_tagaru", "n3_te_moraitai_polite", "n3_to_ii_na", "n3_ba_ii_noni"]),
+        ("n3_bridge_23", ["n3_ni_yotte_varies", "n3_ni_kanren", "n3_ni_tsuite_no", "n3_ni_taisuru"]),
+        ("n3_bridge_24", ["n3_kara_miru", "n3_kara_iu", "n3_to_shite_no", "n3_wo_tsuujite_time", "n3_ni_kakete"]),
+        ("n3_bridge_25", ["n3_to_iu_koto", "n3_to_iu_koto_da", "n3_to_iu_no_wa", "n3_to_iu_to"]),
+        ("n3_bridge_26", ["n3_tte_iu", "n3_to_sareru", "n3_to_ittemo_ii", "n3_to_no_koto", "n3_you_ni_tanomu"]),
+        ("n3_bridge_27", ["n3_to_wa_kagiranai", "n3_kamoshirenai_ga", "n3_osore", "n3_kanousei"]),
+        ("n3_bridge_28", ["n3_ni_kimatte", "n3_rashii_style", "n3_mitai", "n3_wake_niwa_inai", "n3_nai_koto_wa_nai"]),
+        ("n3_bridge_29", ["n3_kke", "n3_no_kana", "n3_kotoni_natteiru", "n3_te_goran"]),
+        ("n3_bridge_30", ["n3_saserareru_short", "n3_te_hoshikunai", "n3_nakute_sumimasu", "n3_temo_kamawanai", "n3_te_itadakemasuka"]),
+    ]
+    existing_pack_lexemes = {
+        k for (k,) in cur.execute("SELECT item_key FROM course_packs WHERE item_type='LEXEME'").fetchall()
+    }
+    n3_kanji_pool = [
+        r[0] for r in cur.execute("SELECT literal FROM kanji WHERE jlpt=3 ORDER BY freq ASC, strokes ASC, literal ASC").fetchall()
+    ]
+    n3_vocab_pool = []
+    seen_n3_vk = set(existing_pack_lexemes)
+    for expr, rd in cur.execute(
+        """SELECT expression, reading FROM lexemes
+           WHERE jlpt=3 AND TRIM(gloss_ru)!='' AND gloss_ru NOT LIKE '%см.%' AND length(expression) BETWEEN 1 AND 6
+           ORDER BY CASE WHEN TRIM(pitch_pattern)!='' THEN 0 ELSE 1 END, freq_rank ASC, id ASC"""
+    ).fetchall():
+        vk = f"{expr}:{rd}"
+        if vk not in seen_n3_vk:
+            seen_n3_vk.add(vk)
+            n3_vocab_pool.append(vk)
+            if len(n3_vocab_pool) >= 750:
+                break
+
+    cur.execute("DELETE FROM course_packs WHERE lesson_id LIKE 'n3_bridge_%'")
+    n3_pack_total = 0
+    k_idx = 0
+    v_idx = 0
+    for idx, (uid, gids) in enumerate(n3_bridge_units):
+        order = 0
+        for gid in gids:
+            cur.execute(
+                "INSERT OR REPLACE INTO course_packs (lesson_id, item_type, item_key, sort_order) VALUES (?, 'GRAMMAR', ?, ?)",
+                (uid, gid, order),
+            )
+            order += 1
+            n3_pack_total += 1
+        k_chunk = 13 if idx < 18 else 12  # distributes all 378 N3 kanji across 30 units (18*13 + 12*12 = 378)
+        for k in n3_kanji_pool[k_idx:k_idx + k_chunk]:
+            cur.execute(
+                "INSERT OR REPLACE INTO course_packs (lesson_id, item_type, item_key, sort_order) VALUES (?, 'KANJI_READ', ?, ?)",
+                (uid, k, order),
+            )
+            order += 1
+            n3_pack_total += 1
+        k_idx += k_chunk
+        for vk in n3_vocab_pool[v_idx:v_idx + 25]:
+            cur.execute(
+                "INSERT OR REPLACE INTO course_packs (lesson_id, item_type, item_key, sort_order) VALUES (?, 'LEXEME', ?, ?)",
+                (uid, vk, order),
+            )
+            order += 1
+            n3_pack_total += 1
+        v_idx += 25
+    print(f"[v8] Populated 30 N3 Bridge course_packs ({n3_pack_total} items: 140 grammar, {k_idx} kanji, {v_idx} vocab)")
+

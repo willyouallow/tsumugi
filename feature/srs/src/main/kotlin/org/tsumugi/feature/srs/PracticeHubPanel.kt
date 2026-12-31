@@ -52,82 +52,88 @@ import org.tsumugi.feature.drills.DrillsStudioPanel
 import org.tsumugi.feature.drills.PodcastChokaiStudioPanel
 import org.tsumugi.feature.grammar.GrammarStudioPanel
 
+private enum class StudioTier(val titleRu: String) {
+    CORE("База · ежедневная практика"),
+    ADVANCED("Углубление и экзамен"),
+    GAMES("Игры на лексику"),
+}
+
 private enum class PracticeStudio(
     val titleRu: String,
     val subtitleRu: String,
     val badge: String,
     val icon: ImageVector,
-    val isLanguageDrill: Boolean,
+    val tier: StudioTier,
 ) {
     GRAMMAR(
         titleRu = "Грамматика",
-        subtitleRu = "397 правил, ввод, 37 таблиц нюансов и RU→JP",
+        subtitleRu = "469 правил, ввод, 37 таблиц нюансов и RU→JP",
         badge = "N5–N1",
         icon = Icons.AutoMirrored.Outlined.MenuBook,
-        isLanguageDrill = true,
+        tier = StudioTier.CORE,
     ),
     KANJI_STUDIO(
         titleRu = "Кандзи и пропись",
         subtitleRu = "2 136 Дзёё, 662 мнемоники N5–N3, 214 радикалов и каллиграфия",
         badge = "Пропись",
         icon = Icons.Outlined.Brush,
-        isLanguageDrill = true,
+        tier = StudioTier.CORE,
     ),
     CONJUGATION(
         titleRu = "Спряжения · 自動/他動",
         subtitleRu = "Формы глаголов/прил. и 107 пар 自動詞↔他動詞",
         badge = "Формы · ペア",
         icon = Icons.Outlined.AutoFixHigh,
-        isLanguageDrill = true,
-    ),
-    COUNTERS(
-        titleRu = "Числа и Аудиоблиц",
-        subtitleRu = "16 счётных суффиксов, даты 1–31日 и 60с блиц на слух",
-        badge = "16 + 60с",
-        icon = Icons.Outlined.Pin,
-        isLanguageDrill = true,
-    ),
-    PITCH(
-        titleRu = "Питч и Shadowing",
-        subtitleRu = "Тоновой акцент, эталон диктора и запись голоса",
-        badge = "Интонация",
-        icon = Icons.Outlined.GraphicEq,
-        isLanguageDrill = true,
+        tier = StudioTier.CORE,
     ),
     PODCAST_CHOKAI(
         titleRu = "Подкаст и 聴解",
         subtitleRu = "Плейлист 47 диалогов (фон), слепое слушание и 30 заданий JLPT",
         badge = "Аудио 聴解",
         icon = Icons.Outlined.Headphones,
-        isLanguageDrill = true,
+        tier = StudioTier.CORE,
+    ),
+    PITCH(
+        titleRu = "Питч и Shadowing",
+        subtitleRu = "Тоновой акцент, эталон диктора и запись голоса",
+        badge = "Интонация",
+        icon = Icons.Outlined.GraphicEq,
+        tier = StudioTier.ADVANCED,
+    ),
+    COUNTERS(
+        titleRu = "Числа и Аудиоблиц",
+        subtitleRu = "16 счётных суффиксов, даты 1–31日 и 60с блиц на слух",
+        badge = "16 + 60с",
+        icon = Icons.Outlined.Pin,
+        tier = StudioTier.ADVANCED,
     ),
     ACTIVE_OUTPUT(
         titleRu = "Перевод и 日記",
         subtitleRu = "100 переводов RU→JP с автопроверкой и 10 дневников",
         badge = "Письмо",
         icon = Icons.Outlined.EditNote,
-        isLanguageDrill = true,
+        tier = StudioTier.ADVANCED,
     ),
     JLPT_EXAM(
         titleRu = "Пробный JLPT",
         subtitleRu = "Экзамен N5 / N4 с таймером (лексика, грамматика, 読解 и 聴解)",
         badge = "N5 · N4",
         icon = Icons.Outlined.Quiz,
-        isLanguageDrill = true,
+        tier = StudioTier.ADVANCED,
     ),
     SHIRITORI(
         titleRu = "Сиритори · しりとり",
         subtitleRu = "Словесная дуэль с ботом по словарю (N5–N3 и все слова)",
         badge = "Лексика",
         icon = Icons.Outlined.AutoFixHigh,
-        isLanguageDrill = false,
+        tier = StudioTier.GAMES,
     ),
     CROSSWORD(
         titleRu = "Кроссворд · クロス",
         subtitleRu = "Японский кроссворд по вашим словам или JLPT N5–N3",
         badge = "Кроссворд",
         icon = Icons.Outlined.EditNote,
-        isLanguageDrill = false,
+        tier = StudioTier.GAMES,
     ),
 }
 
@@ -159,24 +165,30 @@ fun PracticeHubPanel(
             modifier = modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = "Тренажёры и студии (${PracticeStudio.entries.size})",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            StudioCardGrid(
-                studios = PracticeStudio.entries,
-                onSelect = { studio ->
-                    if (studio == PracticeStudio.KANJI_STUDIO) {
-                        onOpenKanjiStudio()
-                    } else {
-                        activeStudioName = studio.name
-                    }
-                },
-            )
+            val selectStudio: (PracticeStudio) -> Unit = { studio ->
+                if (studio == PracticeStudio.KANJI_STUDIO) {
+                    onOpenKanjiStudio()
+                } else {
+                    activeStudioName = studio.name
+                }
+            }
+            StudioTier.entries.forEachIndexed { idx, tier ->
+                if (idx > 0) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
+                Text(
+                    text = tier.titleRu,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                StudioCardGrid(
+                    studios = PracticeStudio.entries.filter { it.tier == tier },
+                    onSelect = selectStudio,
+                )
+            }
             Spacer(modifier = Modifier.height(16.dp))
         }
     } else {

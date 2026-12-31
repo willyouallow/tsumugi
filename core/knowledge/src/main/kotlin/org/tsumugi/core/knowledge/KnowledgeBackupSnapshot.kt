@@ -36,8 +36,41 @@ data class ReadingSessionBackup(
 )
 
 @Serializable
+data class MediaProgressBackup(
+    val mediaId: String,
+    val currentChapterIndex: Int = 0,
+    val scrollPercent: Float = 0f,
+    val progressPosition: Int = 0,
+)
+
+/**
+ * Non-secret study preferences synced across devices in v9 snapshots.
+ * Never includes credentials (AI API keys or WebDAV passwords).
+ */
+@Serializable
+data class PreferencesBackup(
+    val themeMode: String = AppThemeMode.WASHI_LIGHT.name,
+    val readerOrientation: String = ReaderOrientation.HORIZONTAL_TB.name,
+    val furiganaMode: String = FuriganaMode.SMART_ADAPTIVE.name,
+    val readerFontSizeSp: Int = 20,
+    val highlightIPlusOne: Boolean = true,
+    val dailyNewCardLimit: Int = 20,
+    val dailyReviewCap: Int = 100,
+    val studyGoal: String = "jlpt",
+    val dailyMinutesBudget: Int = 20,
+    val desiredRetention: Double = 0.90,
+    val kanaGateSkipped: Boolean = false,
+    val courseDailyWords: Int = 10,
+    val courseDailyKanji: Int = 3,
+    val courseDailyGrammar: Int = 2,
+    val pitchColorEnabled: Boolean = false,
+    val srsReminderEnabled: Boolean = false,
+    val srsReminderHour: Int = 19,
+)
+
+@Serializable
 data class KnowledgeBackupSnapshot(
-    val formatVersion: Int = 8,
+    val formatVersion: Int = 9,
     val exportedAtMs: Long,
     val knowledge: List<UserKnowledge>,
     val minedCards: List<MinedCard>,
@@ -49,4 +82,6 @@ data class KnowledgeBackupSnapshot(
     val bookmarks: List<BookBookmark> = emptyList(),
     val studySchedules: List<StudySchedule> = emptyList(),
     val courseQueue: List<CourseQueueItem> = emptyList(),
+    val mediaProgress: List<MediaProgressBackup> = emptyList(),
+    val preferences: PreferencesBackup? = null,
 )

@@ -58,9 +58,17 @@ object N3BridgeCourse {
         units.map(::header) + LessonCurriculumCatalog.allLessons.filter { it.stage in setOf("N3", "N3→N2", "N2", "N1") }
     }
 
-    fun lesson(unit: UnitSpec, rules: List<GrammarPoint>): StructuredLesson {
+    fun lesson(
+        unit: UnitSpec,
+        rules: List<GrammarPoint>,
+        vocabWords: List<String> = emptyList(),
+        kanjiChars: List<String> = emptyList(),
+        distractorPool: List<GrammarPoint> = rules,
+    ): StructuredLesson {
         val byId = rules.associateBy { it.id }
         val points = unit.ruleIds.map { byId.getValue(it) }
+        val pool = (if (distractorPool.size > points.size) distractorPool else rules)
+            .distinctBy { it.id }
         val slides = points.map { point ->
             TheorySlide(
                 headingRu = point.titleJp, bodyRu = point.summaryRu + "\n" + point.nuanceRu,
@@ -68,13 +76,34 @@ object N3BridgeCourse {
                 examples = point.examples.map { LessonExample(it.jp, it.reading, "", it.ru) },
             )
         }
-        val meanings = points.map { point ->
+        val meanings = points.mapIndexed { idx, point ->
+            val otherCandidates = pool.filter {
+                it.id != point.id && it.summaryRu.isNotBlank() && it.summaryRu != point.summaryRu
+            }
+            val sameCategory = otherCandidates.filter { it.category == point.category }
+            val orderedDistractors = (sameCategory + otherCandidates).distinctBy { it.summaryRu }
+            val offset = (point.id.hashCode() and 0x7FFFFFFF) % orderedDistractors.size.coerceAtLeast(1)
+            val distractors = List(minOf(3, orderedDistractors.size)) { k ->
+                orderedDistractors[(offset + k) % orderedDistractors.size].summaryRu
+            }
+            val rawOptions = (listOf(point.summaryRu) + distractors).distinct()
+            val correctSlot = ((point.id.hashCode() and 0x7FFFFFFF) + idx) % rawOptions.size.coerceAtLeast(1)
+            val rotated = if (rawOptions.size > 1) {
+                val others = rawOptions.drop(1)
+                buildList(rawOptions.size) {
+                    addAll(others.take(correctSlot))
+                    add(point.summaryRu)
+                    addAll(others.drop(correctSlot))
+                }
+            } else {
+                rawOptions
+            }
             LessonExercise(
                 kind = ExerciseKind.CHOICE,
                 promptRu = "Какое значение передаёт ${point.titleJp} в этом примере?",
                 promptJp = point.examples.last().jp,
-                options = points.map { it.summaryRu },
-                correctIndex = points.indexOf(point),
+                options = rotated,
+                correctIndex = rotated.indexOf(point.summaryRu).coerceAtLeast(0),
                 explanationRu = point.examples.last().ru + "\n" + point.nuanceRu,
             )
         }
@@ -87,6 +116,17 @@ object N3BridgeCourse {
                 explanationRu = point.titleJp + " · " + point.summaryRu,
             )
         }
-        return header(unit).copy(theorySlides = slides, exercises = meanings + blanks)
+        val subtitle = if (vocabWords.isNotEmpty() || kanjiChars.isNotEmpty()) {
+            "N3 · ${unit.ruleIds.size} правил · ${vocabWords.size} слов · ${kanjiChars.size} кандзи"
+        } else {
+            "Грамматика N3 · ${unit.ruleIds.size} конструкций"
+        }
+        return header(unit).copy(
+            subtitleRu = subtitle,
+            theorySlides = slides,
+            vocabWords = vocabWords,
+            kanjiChars = kanjiChars,
+            exercises = meanings + blanks,
+        )
     }
 }

@@ -260,10 +260,8 @@ fun CourseHomePanel(
     onOpenGrammar: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: CourseHomeViewModel = hiltViewModel(),
-    arcadeViewModel: ArcadeAndExamViewModel = hiltViewModel(),
 ) {
     val home by viewModel.uiState.collectAsStateWithLifecycle()
-    val arcadeState by arcadeViewModel.uiState.collectAsStateWithLifecycle()
     val completedMap = home.completedLessons
     val semantics = LocalTsumugiColors.current
 
@@ -279,9 +277,11 @@ fun CourseHomePanel(
 
     var selectedCourseLevel by rememberSaveable { mutableIntStateOf(5) }
     var autoSwitchedToN4 by rememberSaveable { mutableStateOf(false) }
-    if (allN5Completed && !autoSwitchedToN4) {
-        selectedCourseLevel = 4
-        autoSwitchedToN4 = true
+    androidx.compose.runtime.LaunchedEffect(allN5Completed) {
+        if (allN5Completed && !autoSwitchedToN4) {
+            selectedCourseLevel = 4
+            autoSwitchedToN4 = true
+        }
     }
 
     val nextActiveLesson = when {
@@ -606,7 +606,7 @@ fun CourseHomePanel(
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Грамматика (397 конструкций · N5–N1)",
+                            text = "Грамматика (469 конструкций · N5–N1)",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -670,13 +670,7 @@ fun CourseHomePanel(
 
             if (isTextbooksSelected) {
                 item(key = "embedded_textbooks") {
-                    TextbookSchedulesSection(
-                        activeSchedules = arcadeState.activeSchedules,
-                        banner = arcadeState.scheduleBanner,
-                        onSubscribe = arcadeViewModel::subscribeAndQueueTextbook,
-                        onUnlockChapter = arcadeViewModel::unlockTextbookChapter,
-                        onDismissBanner = arcadeViewModel::dismissScheduleBanner,
-                    )
+                    EmbeddedTextbookSchedulesHost()
                 }
             } else {
                 item(key = "course_header_$activeStageTag") {
@@ -1218,7 +1212,7 @@ private fun LessonRoadmapRow(
                         )
                     }
                     val metaText = if (lesson.id.startsWith("n3_bridge_")) {
-                        "Грамматический блок N3 · правила и практика"
+                        "Блок N3 · грамматика, 25 слов и 12 кандзи в FSRS"
                     } else if (lesson.dialogue.isNotEmpty()) {
                         "${ruPlural(lesson.theorySlides.size, "слайд", "слайда", "слайдов")} · диалог · ${ruPlural(lesson.exercises.size, "задание", "задания", "заданий")}"
                     } else {
@@ -1278,4 +1272,18 @@ fun TextbookSchedulesStudio(
             onDismissBanner = arcadeViewModel::dismissScheduleBanner,
         )
     }
+}
+
+@Composable
+private fun EmbeddedTextbookSchedulesHost(
+    arcadeViewModel: ArcadeAndExamViewModel = hiltViewModel(),
+) {
+    val arcadeState by arcadeViewModel.uiState.collectAsStateWithLifecycle()
+    TextbookSchedulesSection(
+        activeSchedules = arcadeState.activeSchedules,
+        banner = arcadeState.scheduleBanner,
+        onSubscribe = arcadeViewModel::subscribeAndQueueTextbook,
+        onUnlockChapter = arcadeViewModel::unlockTextbookChapter,
+        onDismissBanner = arcadeViewModel::dismissScheduleBanner,
+    )
 }
