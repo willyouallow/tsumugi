@@ -142,7 +142,7 @@ fun KanaGateScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            if (state.isJapaneseVoiceMissing) {
+            if ((state.isJapaneseVoiceMissing && !state.hasStudioVocabPack) || state.audioPackDownload.active) {
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -151,35 +151,62 @@ fun KanaGateScreen(
                     color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f),
                     border = tsumugiCardBorder(),
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    Column(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Icon(
-                            Icons.AutoMirrored.Outlined.VolumeOff,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                        )
-                        Text(
-                            text = "Нет японского голоса TTS — озвучка и задания на слух могут быть беззвучны.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
-                            modifier = Modifier.weight(1f),
-                        )
-                        TextButton(
-                            onClick = {
-                                runCatching {
-                                    context.startActivity(
-                                        android.content.Intent("com.android.settings.TTS_SETTINGS")
-                                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                                    )
-                                }
-                            },
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text("Установить", style = MaterialTheme.typography.labelMedium)
+                            Icon(
+                                Icons.AutoMirrored.Outlined.VolumeOff,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            )
+                            Text(
+                                text = if (state.audioPackDownload.active) {
+                                    state.audioPackDownload.detail.ifBlank { "Загрузка студийного аудиопака…" }
+                                } else {
+                                    "Нет системного японского голоса TTS. Установите офлайн-аудиопак Kokoro-82M (~9 МБ) в 1 нажатие."
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        if (state.audioPackDownload.active) {
+                            LinearProgressIndicator(
+                                progress = { state.audioPackDownload.progress },
+                                modifier = Modifier.fillMaxWidth().height(6.dp),
+                            )
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Button(
+                                    onClick = viewModel::downloadVocabKanaAudioPack,
+                                    modifier = Modifier.weight(1f),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                                ) {
+                                    Text("Скачать аудиопак", style = MaterialTheme.typography.labelMedium)
+                                }
+                                OutlinedButton(
+                                    onClick = {
+                                        runCatching {
+                                            context.startActivity(
+                                                android.content.Intent("com.android.settings.TTS_SETTINGS")
+                                                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                            )
+                                        }
+                                    },
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                                ) {
+                                    Text("Android TTS", style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
                         }
                     }
                 }

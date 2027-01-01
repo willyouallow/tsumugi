@@ -142,12 +142,18 @@ private fun PodcastPlaylistTab(
                 }
             }
 
-            // Category chips: N5 / N4 / Рассказы
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Category chips: N5 / N4 / Рассказы / N3–N2
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 listOf(
                     "N5" to "N5 (25)",
                     "N4" to "N4 (22)",
                     "STORY" to "Рассказы (10)",
+                    "N3_N2" to "N3–N2 (12)",
                 ).forEach { (cat, label) ->
                     FilterChip(
                         selected = state.categoryFilter == cat,

@@ -99,4 +99,14 @@ class ReaderHtmlAndYoutubeTest {
         assertTrue(html.contains("<span class=\"bunsetsu\">"))
         assertTrue(html.contains("&#8288;"))
     }
+
+    @Test
+    fun `read aloud paragraph splitter maps scroll percent to accurate starting paragraph`() {
+        val text = "第一段落のテスト。\n\n第二段落の少し長い文章です。\n\n第三段落の終わり。"
+        val paras = ReaderViewModel.splitReadAloudParagraphs(text)
+        assertEquals(3, paras.size)
+        assertEquals(0, ReaderViewModel.startParagraphIndexForScroll(paras, 0f))
+        assertEquals(1, ReaderViewModel.startParagraphIndexForScroll(paras, 0.45f))
+        assertEquals(2, ReaderViewModel.startParagraphIndexForScroll(paras, 0.95f))
+    }
 }

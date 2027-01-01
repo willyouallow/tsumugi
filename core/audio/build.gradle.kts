@@ -24,6 +24,7 @@ dependencies {
     implementation(projects.core.model)
     implementation(projects.core.nlp)
     implementation(libs.onnxruntime.android)
+    implementation(libs.okhttp)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.hilt.android)

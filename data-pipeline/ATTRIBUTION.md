@@ -35,12 +35,12 @@ Tsumugi strictly separates its application source code (**`GNU GPL-3.0-or-later`
    * **Origin:** Aozora Bunko Digital Library (`www.aozora.gr.jp`). All included authors died in or before 1948.
    * **License:** Public Domain (expired Japanese literary copyrights).
 
-8. **Tsumugi Original Course Content (397 grammar records, 47 N5+N4 lessons, 662 N5–N3 RU kanji mnemonics, 29 graded/extensive/practical stories & dialogues, Exam `聴解` & Active Output drills)**
+8. **Tsumugi Original Course Content (469 grammar records, 47 N5+N4 lessons, 30 N3 Bridge course packs, 662 N5–N3 RU kanji mnemonics, 61 graded/extensive/practical/N3–N2 stories & dialogues, Exam `聴解` & Active Output drills)**
    * **Origin:** Original educational content authored for Tsumugi.
    * **License:** Creative Commons Zero (`CC0 1.0` Public Domain Dedication).
 
-9. **Kokoro-82M v1.0 Pre-Synthesized Multi-Voice Japanese Course Audio (`assets/course_audio/*.ogg`)**
-   * **Origin:** `hexgrad/Kokoro-82M` (`jf_alpha`, `jf_gongitsune`, `jf_nezumi`, `jf_tebukuro`, `jm_kumo`), encoded to Ogg/Opus 24 kbps via `opus-tools`.
+9. **Kokoro-82M v1.0 Pre-Synthesized Multi-Voice Japanese Audio (`assets/course_audio/*.ogg` — 673 bundled tracks, plus optional downloadable `tsumugi-vocab-kana-audio-v1.zip` — 2,986 vocab & kana tracks)**
+   * **Origin:** `hexgrad/Kokoro-82M` (`jf_alpha`, `jf_gongitsune`, `jf_nezumi`, `jf_tebukuro`, `jm_kumo`), encoded to Ogg/Opus (`24 kbps` bundled course & N3–N2 readings; `16 kbps` optional vocab & kana pack) via `opus-tools`.
    * **License:** `Apache 2.0` — https://huggingface.co/hexgrad/Kokoro-82M
 
 10. **Open-Source Engines:** `Kuromoji IPADIC` (Apache 2.0), `AndroidX Media3 ExoPlayer` (Apache 2.0), `ONNX Runtime` (MIT), `Manga-OCR` (Apache 2.0), `FSRS-5` (MIT).

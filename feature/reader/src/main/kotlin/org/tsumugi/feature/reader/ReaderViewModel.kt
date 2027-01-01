@@ -87,6 +87,7 @@ private data class RenderSnapshot(
     val prefs: UserPreferences,
     val coveragePercent: Float,
     val fluencyMode: Boolean,
+    val hasStudioNarration: Boolean,
 )
 
 @Immutable
@@ -103,6 +104,7 @@ data class ReaderUiState(
     val statusMap: Map<String, KnowledgeStatus> = emptyMap(),
     val coveragePercent: Float = 0f,
     val fluencyMode: Boolean = false,
+    val hasStudioNarration: Boolean = false,
     val fluencySummary: FluencySessionSummary? = null,
     val comprehension: ReaderComprehensionState = ReaderComprehensionState(),
     val popup: LookupPopupState? = null,
@@ -129,6 +131,7 @@ class ReaderViewModel @Inject constructor(
     private var fluencyStartMs = 0L
     private var fluencyStartScroll = 0f
     private var fluencyMaxScroll = 0f
+    private var readAloudJob: kotlinx.coroutines.Job? = null
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     @Volatile
@@ -262,6 +265,11 @@ class ReaderViewModel @Inject constructor(
             lastTokens = emptyList()
             ""
         }
+        val firstPara = splitReadAloudParagraphs(activeText).firstOrNull().orEmpty()
+        val hasStudioAudio = media != null && firstPara.isNotBlank() && (
+            audioEngine.hasBundledAudio(audioKey = "read_${media.id}_0", text = firstPara) ||
+                audioEngine.hasBundledAudio(text = firstPara)
+            )
         RenderSnapshot(
             media = media,
             chapters = chapters,
@@ -270,6 +278,7 @@ class ReaderViewModel @Inject constructor(
             prefs = prefs,
             coveragePercent = coveragePct,
             fluencyMode = fluency,
+            hasStudioNarration = hasStudioAudio,
         )
     }.flowOn(Dispatchers.Default)
 
@@ -308,6 +317,7 @@ class ReaderViewModel @Inject constructor(
             statusMap = statusMap,
             coveragePercent = render.coveragePercent,
             fluencyMode = render.fluencyMode,
+            hasStudioNarration = render.hasStudioNarration,
             fluencySummary = summary,
             comprehension = comp,
             popup = popup,
@@ -448,6 +458,9 @@ class ReaderViewModel @Inject constructor(
     fun selectChapter(index: Int, targetScroll: Float = 0f) {
         val chs = chaptersFlow.value
         if (index !in chs.indices) return
+        readAloudJob?.cancel()
+        readAloudJob = null
+        audioEngine.stop()
         scrollPercentFlow.value = targetScroll.coerceIn(0f, 1f)
         chapterIndexFlow.value = index
         viewModelScope.launch(Dispatchers.IO) {
@@ -477,13 +490,24 @@ class ReaderViewModel @Inject constructor(
     }
 
     fun toggleReadAloud() {
-        if (audioEngine.isSpeaking.value) {
+        if (readAloudJob?.isActive == true || audioEngine.isSpeaking.value) {
+            readAloudJob?.cancel()
+            readAloudJob = null
             audioEngine.stop()
-        } else {
-            val text = activeChapterText()
-            val startIdx = (text.length * scrollPercentFlow.value).toInt().coerceIn(0, (text.length - 1).coerceAtLeast(0))
-            val chunk = text.substring(startIdx, (startIdx + 900).coerceAtMost(text.length))
-            audioEngine.speak(chunk)
+            return
+        }
+        val text = activeChapterText()
+        val paragraphs = splitReadAloudParagraphs(text)
+        if (paragraphs.isEmpty()) return
+        val startPara = startParagraphIndexForScroll(paragraphs, scrollPercentFlow.value)
+        readAloudJob = viewModelScope.launch {
+            for (idx in startPara until paragraphs.size) {
+                val para = paragraphs[idx]
+                audioEngine.speakAndAwait(
+                    text = para,
+                    audioKey = "read_${mediaId}_$idx",
+                )
+            }
         }
     }
 
@@ -615,6 +639,8 @@ class ReaderViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        readAloudJob?.cancel()
+        readAloudJob = null
         audioEngine.stop()
         val totalElapsedMs = System.currentTimeMillis() - sessionStartedAtMs
         val remainingElapsedMs = (totalElapsedMs - recordedSessionMs).coerceAtLeast(0L)
@@ -635,5 +661,25 @@ class ReaderViewModel @Inject constructor(
             appScope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
         }
         super.onCleared()
+    }
+
+    companion object {
+        internal fun splitReadAloudParagraphs(text: String): List<String> =
+            text.split(Regex("\\n+"))
+                .map { it.trim() }
+                .filter { it.isNotBlank() }
+
+        internal fun startParagraphIndexForScroll(paragraphs: List<String>, scrollPercent: Float): Int {
+            if (paragraphs.size <= 1) return 0
+            val clamped = scrollPercent.coerceIn(0f, 1f)
+            val totalChars = paragraphs.sumOf { it.length }.coerceAtLeast(1)
+            val targetOffset = (totalChars * clamped).toInt()
+            var acc = 0
+            for (i in paragraphs.indices) {
+                acc += paragraphs[i].length
+                if (acc > targetOffset) return i
+            }
+            return paragraphs.lastIndex
+        }
     }
 }

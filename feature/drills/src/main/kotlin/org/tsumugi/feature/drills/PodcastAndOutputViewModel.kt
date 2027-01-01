@@ -86,6 +86,7 @@ data class PodcastChokaiUiState(
 @HiltViewModel
 class PodcastChokaiViewModel @Inject constructor(
     private val n5CourseRepo: N5CourseRepository,
+    private val dictRepo: org.tsumugi.core.dictionary.CoreDictionaryRepository,
     private val knowledgeRepo: KnowledgeGraphRepository,
     val audioEngine: TsumugiAudioEngine,
 ) : ViewModel() {
@@ -101,6 +102,11 @@ class PodcastChokaiViewModel @Inject constructor(
             val n5Lessons = n5CourseRepo.loadAllLessons()
             val n4Lessons = n5CourseRepo.loadAllN4Lessons()
             val stories = n5CourseRepo.loadAllStories() + n5CourseRepo.loadAllN4Stories()
+            val modernN3N2Readings = runCatching {
+                dictRepo.loadStarterTexts().filter {
+                    it.id.startsWith("modern_n3_") || it.id.startsWith("modern_n2_")
+                }
+            }.getOrDefault(emptyList())
 
             val builtTracks = buildList {
                 n5Lessons.forEach { lesson ->
@@ -164,6 +170,30 @@ class PodcastChokaiViewModel @Inject constructor(
                                         reading = p.reading.ifBlank { p.jp },
                                         ru = p.ru,
                                         audioKey = "story_${story.id}_$idx",
+                                    )
+                                },
+                            )
+                        )
+                    }
+                }
+                modernN3N2Readings.forEachIndexed { rIdx, text ->
+                    val paras = text.content.split(Regex("\\n+")).map { it.trim() }.filter { it.isNotBlank() }
+                    if (paras.isNotEmpty()) {
+                        val lvl = text.levelHint.ifBlank { if (text.id.startsWith("modern_n2_")) "N2" else "N3" }
+                        add(
+                            PodcastTrack(
+                                id = text.id,
+                                category = "N3_N2",
+                                badge = "$lvl · Текст ${rIdx + 1}",
+                                titleRu = text.titleRu.ifBlank { text.titleEn },
+                                subtitleRu = "${paras.size} абз. · ${text.titleJp}",
+                                lines = paras.mapIndexed { idx, para ->
+                                    PodcastLine(
+                                        speaker = "Диктор · $lvl",
+                                        jp = para,
+                                        reading = para,
+                                        ru = "",
+                                        audioKey = "read_${text.id}_$idx",
                                     )
                                 },
                             )

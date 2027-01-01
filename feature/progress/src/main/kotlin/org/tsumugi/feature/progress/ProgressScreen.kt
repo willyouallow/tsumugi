@@ -179,7 +179,7 @@ fun ProgressScreen(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    if (state.isJapaneseVoiceMissing) {
+                    if ((state.isJapaneseVoiceMissing && !state.hasStudioVocabPack) || state.audioPackDownload.active) {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                             modifier = Modifier.fillMaxWidth(),
@@ -189,26 +189,46 @@ fun ProgressScreen(
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 Text(
-                                    text = if (isRu) {
-                                        "Японский системный голос Android TTS не установлен. Диалоги курса озвучены встроенно, но для отдельных слов словаря и карточек SRS рекомендуется установить голос «Японский»."
+                                    text = if (state.audioPackDownload.active) {
+                                        state.audioPackDownload.detail.ifBlank { "Загрузка студийного аудиопака…" }
+                                    } else if (isRu) {
+                                        "Японский системный голос Android TTS не установлен. Диалоги, рассказы и тексты N3–N2 озвучены встроенно, а для ~3 000 слов и каны можно в 1 нажатие скачать студийный аудиопак Kokoro-82M (~9 МБ)."
                                     } else {
-                                        "No Japanese TTS voice installed. Open Android Settings → Text-to-speech → install Japanese."
+                                        "No Japanese TTS voice installed. Download the offline Kokoro-82M Vocab & Kana Audio Pack (~8 MB) or install Android Japanese TTS."
                                     },
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onErrorContainer,
                                 )
-                                OutlinedButton(
-                                    onClick = {
-                                        runCatching {
-                                            context.startActivity(
-                                                android.content.Intent("com.android.settings.TTS_SETTINGS")
-                                                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                                            )
+                                if (state.audioPackDownload.active) {
+                                    LinearProgressIndicator(
+                                        progress = { state.audioPackDownload.progress },
+                                        modifier = Modifier.fillMaxWidth().height(6.dp),
+                                    )
+                                } else {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        Button(
+                                            onClick = viewModel::downloadVocabKanaAudioPack,
+                                            modifier = Modifier.weight(1f),
+                                        ) {
+                                            Text(if (isRu) "Аудиопак (~9 МБ)" else "Audio Pack (~8 MB)")
                                         }
-                                    },
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Text(if (isRu) "Открыть настройки голоса Android" else "Open Android TTS Settings")
+                                        OutlinedButton(
+                                            onClick = {
+                                                runCatching {
+                                                    context.startActivity(
+                                                        android.content.Intent("com.android.settings.TTS_SETTINGS")
+                                                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                    )
+                                                }
+                                            },
+                                            modifier = Modifier.weight(1f),
+                                        ) {
+                                            Text(if (isRu) "Android TTS" else "Android TTS")
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -370,16 +390,16 @@ fun ProgressScreen(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    if (state.isJapaneseVoiceMissing) {
+                    if (state.isJapaneseVoiceMissing && !state.hasStudioVocabPack) {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Text(
                                 text = if (isRu) {
-                                    "Японский голос не установлен. Озвучка слов и уроков не будет работать: Настройки Android → Синтез речи → Google TTS → установить «Японский»."
+                                    "Системный японский голос Android TTS не установлен. Скачайте студийный аудиопак Kokoro-82M ниже или установите японский голос в настройках Android."
                                 } else {
-                                    "No Japanese TTS voice installed. Open Android Settings → Text-to-speech → Google TTS → install Japanese."
+                                    "No Japanese TTS voice installed. Download the offline Kokoro-82M Studio Audio Pack below or install Japanese in Android TTS Settings."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer,
@@ -550,6 +570,17 @@ fun ProgressScreen(
                             }
                         }
                     }
+
+                    // 2a. Studio Vocab & Kana Audio Pack (1-tap SHA-256 verified)
+                    StudioVocabAudioPackCard(
+                        bundledCourseAudioCount = state.bundledCourseAudioCount,
+                        audioPackCount = state.audioPackCount,
+                        hasStudioVocabPack = state.hasStudioVocabPack,
+                        downloadState = state.audioPackDownload,
+                        onDownloadOfficialPack = viewModel::downloadVocabKanaAudioPack,
+                        onUninstallPack = viewModel::uninstallVocabKanaAudioPack,
+                        onImportCustomZip = { audioPackPicker.launch(arrayOf("application/zip", "*/*")) },
+                    )
 
                     // 2b. Local SRS Reminders & Home Screen Widget
                     SrsRemindersCard(
@@ -1069,9 +1100,43 @@ fun ProgressScreen(
                     }
 
                     HorizontalDivider()
+                    Text("Студийный аудиопак слов N5–N3 и Каны (~9 МБ)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text(
+                        if (state.hasStudioVocabPack) {
+                            "Установлен (${state.audioPackCount} записей Kokoro-82M Opus, SHA-256 проверен)."
+                        } else {
+                            "~3 000 слов курса N5–N3 и вся хирагана/катакана (Kokoro-82M Opus). Работает полностью офлайн без Android TTS."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    if (state.audioPackDownload.active) {
+                        Text(
+                            state.audioPackDownload.detail.ifBlank { "Загрузка аудиопака…" },
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        LinearProgressIndicator(
+                            progress = { state.audioPackDownload.progress },
+                            modifier = Modifier.fillMaxWidth().height(6.dp),
+                        )
+                    } else if (state.hasStudioVocabPack) {
+                        OutlinedButton(onClick = viewModel::uninstallVocabKanaAudioPack, modifier = Modifier.fillMaxWidth()) {
+                            Text("Удалить студийный аудиопак")
+                        }
+                    } else {
+                        Button(
+                            enabled = !state.catalogProgress.active,
+                            onClick = viewModel::downloadVocabKanaAudioPack,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text("Скачать аудиопак N5–N3 и Каны")
+                        }
+                    }
+
+                    HorizontalDivider()
                     Text("Системный японский голос (Android TTS)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text(
-                        "Диалоги, рассказы и 聴解 курса озвучены встроенными студийными голосами Kokoro-82M Opus (${state.bundledCourseAudioCount} дорожек). Для произвольных книг можно включить системный офлайн-голос Android TTS:",
+                        "Диалоги, рассказы, тексты N3–N2 и 聴解 курса озвучены встроенными студийными голосами Kokoro-82M Opus (${state.bundledCourseAudioCount} дорожек). Для произвольных книг можно включить системный офлайн-голос Android TTS:",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     OutlinedButton(

@@ -88,7 +88,7 @@ private enum class PracticeStudio(
     ),
     PODCAST_CHOKAI(
         titleRu = "Подкаст и 聴解",
-        subtitleRu = "Плейлист 47 диалогов (фон), слепое слушание и 30 заданий JLPT",
+        subtitleRu = "Плейлист диалогов, 12 текстов N3–N2 (фон) и 30 заданий 聴解",
         badge = "Аудио 聴解",
         icon = Icons.Outlined.Headphones,
         tier = StudioTier.CORE,

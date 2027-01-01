@@ -20,11 +20,11 @@
 
 ## Что такое Tsumugi
 
-**Tsumugi (紡ぎ — «прядение нитей»)** — бесплатная open-source программа для изучения японского языка на Android, объединяющая **структурированный курс**, **интервальные повторения FSRS-5**, **офлайн японско-русский словарь на 255 768 слов**, **читалку книг и манги с фуриганой и OCR**, **видеоплеер с субтитрами** и **613 студийных аудиозаписей** поверх единого **Графа Знаний**.
+**Tsumugi (紡ぎ — «прядение нитей»)** — бесплатная open-source программа для изучения японского языка на Android, объединяющая **структурированный курс**, **интервальные повторения FSRS-5**, **офлайн японско-русский словарь на 255 768 слов**, **читалку книг и манги с фуриганой и OCR**, **видеоплеер с субтитрами** и **673 встроенных студийных аудиозаписи** (+ опциональный **аудиопак слов и каны на 2 986 треков в 1 нажатие**) поверх единого **Графа Знаний**.
 
 Всё работает **полностью офлайн**, без подписок, без аккаунтов, без рекламы и без телеметрии.
 
-> **Установка на Android:** откройте [последний релиз](https://github.com/willyouallow/tsumugi/releases/latest), скачайте **`Tsumugi-v6.5.0-arm64-v8a.apk`** (**84 МБ**, на 23 МБ легче прошлой версии) и установите — либо добавьте репозиторий в **[Obtainium](https://github.com/ImranR98/Obtainium)** (готовый профиль: [`obtainium.json`](obtainium.json)) для автоматических обновлений напрямую из GitHub Releases. При первом запуске приложение за несколько секунд распакует встроенную офлайн-базу словаря и курса (~102 МБ) — подключение к интернету не требуется.
+> **Установка на Android:** откройте [последний релиз](https://github.com/willyouallow/tsumugi/releases/latest), скачайте **`Tsumugi-v6.6.0-arm64-v8a.apk`** (**89.4 МБ**) и установите — либо добавьте репозиторий в **[Obtainium](https://github.com/ImranR98/Obtainium)** (готовый профиль: [`obtainium.json`](obtainium.json)) для автоматических обновлений напрямую из GitHub Releases. При первом запуске приложение за несколько секунд распакует встроенную офлайн-базу словаря и курса (~102 МБ) — подключение к интернету не требуется. При желании прямо внутри приложения в 1 нажатие скачивается студийный аудиопак слов и каны (**9.1 МБ**, проверка SHA-256), позволяющий полностью обойтись без системного Android TTS.
 
 ---
 
@@ -70,7 +70,8 @@
 - **«Ворота Каны» (31 микрошаг)** — хирагана и катакана с мнемониками, прописью KanjiVG, минимальными парами и озвучкой.
 - **JLPT N5 (25 уроков) + JLPT N4/N4+ (22 урока · 5 модулей)** — уроки в формате `練習A → 練習B → 練習C`: теория, озвученные диалоги с фуриганой только над незнакомыми кандзи, офлайн-разбор предложения в 1 нажатие, карточка кандзи внутри урока и контрольные (`Smart Skip` при `>= 75%` известных слов).
 - **Мост JLPT N3 (30 юнитов · 1 268 элементов курса)** — все 140 конструкций N3, 378 кандзи N3, 750 слов лексики N3 и интеллектуальные тесты с дистракторами по всему каталогу N3.
-- **613 студийных аудиозаписей (Kokoro-82M Opus)** — все диалоги, рассказы, упражнения и экзаменационные задачи `聴解`, включая **фоновое аудио с экрана блокировки**.
+- **673 встроенных студийных аудиозаписи (Kokoro-82M Opus)** — все диалоги, рассказы, упражнения, экзаменационные задачи `聴解` и **все 12 современных текстов N3–N2** (60 абзацев), включая **фоновое аудио с экрана блокировки**.
+- **Опциональный аудиопак слов и каны в 1 нажатие (`9.1 МБ`, SHA-256 проверен)** — **2 986** офлайн-записей Kokoro-82M Opus для 100% Ворот Каны (хирагана/катакана), 100% лексики курсов N5–N3 и 100% слов словаря JLPT N5; полностью заменяет системный Android TTS.
 - **Треки совместимости по учебникам** — неофициальные поглавные планы лексики и грамматики для самостоятельных занятий по популярным учебникам (Genki I/II, Minna no Nihongo I/II, Tobira).
 
 ### Единый Граф Знаний, FSRS-5 и привычка каждый день
@@ -86,7 +87,7 @@
 3. **Спряжения и пары `自動詞 (が) ↔ 他動詞 (を)`** — алгоритмический спрягатель и блиц по 107 парам переходных/непереходных глаголов.
 4. **Числа, цены, даты и 60-сек аудиоблиц** — 16 счётных суффиксов и визуальное разбиение `万`.
 5. **Питч-акцент и Shadowing** — минимальные пары и запись голоса с наложением эталонной кривой $F_0$.
-6. **Подкаст и экзамен `聴解`** — 30 экзаменационных аудирований и фоновый плейлист диалогов курса.
+6. **Подкаст и экзамен `聴解`** — 30 экзаменационных аудирований, фоновый плейлист диалогов курса и **12 озвученных современных текстов N3–N2** (с экрана блокировки).
 7. **Активный вывод** — 100 офлайн-упражнений перевода RU→JP с проверкой через Kuromoji и 10 тем мини-дневника `日記`.
 8. **Сиритори (`しりとり`)** — офлайн-игра в слова на базе словаря из 255 768 статей.
 9. **Японские кроссворды** — генерация по словам из FSRS / JLPT.
@@ -94,7 +95,7 @@
 
 ### Иммерсия: книги, манга (OCR), видео и словарь
 - **Офлайн-словарь на 255 768 слов** (JMdict + полный структурированный Warodai RU с пометками регистров и современными русскими подсказками + расширенное покрытие питч-акцентов Kanjium: **97.6% N5 / 98.3% N4** + 54 994 примера Tatoeba с персональным подбором `i+1` + рукописный ввод + импорт **Yomitan `.zip`** + системный перевод выделенного текста через Android `ACTION_PROCESS_TEXT`).
-- **Читалка книг (EPUB / TXT / Web / YouTube)** — горизонтальный и вертикальный (`縦書き`) режимы, Tap-to-Peek фуригана, предпросмотр сложности книги `«+X%»` и **81 встроенный текст** (**75** в офлайн-БД: **12 современных текстов N3–N2**, 20 адаптированных рассказов, 9 объёмных рассказов N5+/N4/N3, 10 сюжетных рассказов курса и 10 бытовых мини-текстов с вопросами `読解`, 14 классических произведений Aozora Bunko + 6 лёгких новостей).
+- **Читалка книг (EPUB / TXT / Web / YouTube)** — горизонтальный и вертикальный (`縦書き`) режимы, Tap-to-Peek фуригана, поабзацная **студийная озвучка с продолжением с позиции прокрутки**, предпросмотр сложности книги `«+X%»` и **81 встроенный текст** (**75** в офлайн-БД: **12 озвученных современных текстов N3–N2**, 20 адаптированных рассказов, 9 объёмных рассказов N5+/N4/N3, 10 сюжетных рассказов курса и 10 бытовых мини-текстов с вопросами `読解`, 14 классических произведений Aozora Bunko + 6 лёгких новостей).
 - **Читалка манги (CBZ / ZIP / PDF / Mokuro)** — RTL-просмотр, оверлеи Mokuro и **офлайн ONNX Manga-OCR** (выделение облачка, распознавание и добавление в FSRS; модель скачивается по желанию с проверкой SHA-256).
 - **Видеоплеер (Media3 ExoPlayer)** — субтитры `.srt`/`.ass` с кликабельным разбором Kuromoji и майнингом карточек с кадром и аудиофрагментом.
 - **Темы Wabi-Sabi** — светлая Washi, тёмная AMOLED Sumi и высококонтрастная E-Ink.
@@ -103,10 +104,10 @@
 
 ## English Summary
 
-**Tsumugi (紡ぎ)** is an open-source (`GPL-3.0-or-later` code), offline-first, Russian-first Japanese learning and immersion suite for Android (`arm64-v8a`, API 26+, **84 MB** APK):
-- **Structured Course:** 31-step Kana Gate, 47 authored JLPT N5 + N4 lessons (`練習A→B→C`), **30 full N3 Bridge units** (1,268 DB course-pack items: 140 grammar, 378 kanji, 750 vocab + cross-catalog quizzes), and **613 bundled Kokoro-82M Opus studio audio tracks** (including lock-screen commute playback).
+**Tsumugi (紡ぎ)** is an open-source (`GPL-3.0-or-later` code), offline-first, Russian-first Japanese learning and immersion suite for Android (`arm64-v8a`, API 26+, **89.4 MB** APK):
+- **Structured Course & Studio Audio:** 31-step Kana Gate, 47 authored JLPT N5 + N4 lessons (`練習A→B→C`), **30 full N3 Bridge units** (1,268 DB course-pack items: 140 grammar, 378 kanji, 750 vocab + cross-catalog quizzes), **673 bundled Kokoro-82M Opus studio audio tracks** (including all 12 modern N3–N2 graded readings and lock-screen commute playback), plus a **1-tap optional 9.1 MB Studio Vocab & Kana Audio Pack** (2,986 tracks, pinned SHA-256) eliminating the need for Android TTS.
 - **Unified Knowledge Graph, FSRS-5 & Retention:** Queue ETA, typo recovery, daily review cap, vacation freeze, **home-screen 2x2 SRS widget**, opt-in **daily offline SRS reminders**, leech rescue with confusable kanji twins, Keisei phonetic series, 662 hand-crafted Russian N5–N3 kanji mnemonics, **Anki `.apkg` import & export (`.apkg` + `.tsv`)**, **v9 JSON backup** (knowledge + reading progress + non-secret preferences), and ETag-checked **WebDAV sync** with opt-in 12h auto-sync.
-- **Full Immersion Suite:** 255,768-entry offline dictionary (JMdict + structured Warodai RU + modern gloss hints + Kanjium pitch with 97.6% N5 / 98.3% N4 coverage + 54,994 Tatoeba `i+1` sentences + Yomitan `.zip` import + system `ACTION_PROCESS_TEXT` lookup), **469 N5–N1 grammar constructions** (118 N2), Kuromoji EPUB/TXT/Web/YouTube reader (**81 built-in texts** incl. 12 modern N3–N2 graded readings, `縦書き`, Tap-to-Peek furigana), CBZ/PDF/Mokuro manga reader with on-demand SHA-256-verified **offline ONNX Manga-OCR**, and Media3 video player with subtitle mining.
+- **Full Immersion Suite:** 255,768-entry offline dictionary (JMdict + structured Warodai RU + modern gloss hints + Kanjium pitch with 97.6% N5 / 98.3% N4 coverage + 54,994 Tatoeba `i+1` sentences + Yomitan `.zip` import + system `ACTION_PROCESS_TEXT` lookup), **469 N5–N1 grammar constructions** (118 N2), Kuromoji EPUB/TXT/Web/YouTube reader (**81 built-in texts** incl. 12 studio-voiced modern N3–N2 essays with scroll-aware audio resume, `縦書き`, Tap-to-Peek furigana), CBZ/PDF/Mokuro manga reader with on-demand SHA-256-verified **offline ONNX Manga-OCR**, and Media3 video player with subtitle mining.
 
 ---
 
@@ -115,19 +116,19 @@
 - **255 768** лексем `JMdict` (EN `CC BY-SA 4.0` + полный русский словарь Warodai `CC BY-NC-ND 3.0`, 0 заглушек `см./ср.` по всему JLPT N5–N1) + питч-акценты `Kanjium` (**+16 632** восстановленных кана/катакана-акцентов: `97.6%` N5, `98.3%` N4) + поиск FTS5
 - **54 994** примера `Tatoeba` (`CC BY 2.0 FR`, с кликабельными ссылками `Tatoeba #ID`) + **73 308** связей `Tanaka Corpus`
 - **13 108** кандзи `KANJIDIC2` (**100% Joyo 2 136/2 136** на русском, 662 ручных мнемоники N5–N3) + **6 585** векторов черт `KanjiVG` (`CC BY-SA 3.0`)
-- **469** грамматических конструкций N5–N1 (вкл. **118** правил N2) + **3 363** элемента в `course_packs` (47 уроков N5/N4 + 30 модулей N3) + **81** встроенный текст (75 в БД + 6 офлайн-новостей) + **613** студийных записей `Kokoro-82M` (`Apache 2.0`)
-- Сжатый образ: **`37.9 MiB`** (`102.4 MiB` после распаковки и `VACUUM`).
+- **469** грамматических конструкций N5–N1 (вкл. **118** правил N2) + **3 363** элемента в `course_packs` (47 уроков N5/N4 + 30 модулей N3) + **81** встроенный текст (75 в БД + 6 офлайн-новостей) + **673** встроенных студийных записи `Kokoro-82M` (`Apache 2.0`, `16.75 MiB`) + опциональный пакет слов и каны (**2 986** треков, `9.07 MB`, SHA-256 проверен)
+- Сжатый образ БД: **`37.9 MiB`** (`102.4 MiB` после распаковки и `VACUUM`).
 
 ## Архитектура (21 модуль)
 
 | Модуль | Назначение |
 | :--- | :--- |
-| `app/` | Точка входа (`v6.5.0`, `versionCode = 30`, **84 МБ** R8 + ProGuard + сжатые `jniLibs`, HTTPS-only, без телеметрии), 4-вкладочная навигация (`Учёба` · `Чтение` · `Словарь` · `Граф`), `TsumugiSrsWidgetProvider`, `SrsReminderWorker`, `WebDavAutoSyncWorker`, `ProcessTextLookupActivity`, `TsumugiCommuteAudioService` |
+| `app/` | Точка входа (`v6.6.0`, `versionCode = 31`, **89.4 МБ** R8 + ProGuard + сжатые `jniLibs`, HTTPS-only, без телеметрии), 4-вкладочная навигация (`Учёба` · `Чтение` · `Словарь` · `Граф`), `TsumugiSrsWidgetProvider`, `SrsReminderWorker`, `WebDavAutoSyncWorker`, `ProcessTextLookupActivity`, `TsumugiCommuteAudioService` |
 | `core/model/` | Чистые доменные модели курса, FSRS-5, графа знаний и медиа |
 | `core/nlp/` | Синглтон **Kuromoji IPADIC**, `N3BridgeCourse`, `TatoebaIPlusOneRanker`, `OfflineSentenceXRay` (469 правил), `PlacementTestEngine`, `KanaCurriculum`, `KeiseiPhoneticEngine`, `TransitivityPairsCatalog`, `JapaneseConjugator`, `GrammarComparisonCatalog` (37 таблиц), `KanjiStrokeEngine` |
 | `core/knowledge/` | FSRS-5, `FsrsAnalyticsEngine`, `CourseDripPlanner`, **Room v8** (`exportSchema = true`, миграции `2→8` проверены на реальном SQLite), транзакционный импорт, SQL `INNER JOIN` очереди, per-slot `KeystoreSecretBox`, **v9 JSON/WebDAV бэкапы** (граф + прогресс чтения + настройки без секретов) |
 | `core/dictionary/` | `CoreDbBootstrapper` (атомарная 64 КБ буферизованная распаковка `tsumugi_core_v8_8.db` с прогрессом), `WarodaiGlossFormatter`, `CoreDictionaryRepository`, `N5CourseRepository`, потоковый импорт **Yomitan `.zip`** |
-| `core/audio/` | `TsumugiAudioEngine` (Opus-аудио курса, локальные аудиопаки, AOSP TTS), `TsumugiCommuteAudioService`, `ShadowingRecorder` |
+| `core/audio/` | `TsumugiAudioEngine` (673 вшитых трека + O(1) `AudioPackManifest` для локальных аудиопаков и AOSP TTS), `StudioAudioPackDownloader` (1-тап загрузка 2 986 слов и каны с пиннованным SHA-256), `TsumugiCommuteAudioService`, `ShadowingRecorder` |
 | `core/ocr/` | Офлайн **Manga-OCR (ONNX Runtime ARM64)** + `ModelCatalogManager` (пиннованные commit SHA HuggingFace, `Mutex`, лимиты байт, проверка SHA-256) |
 | `core/sync/` | Опциональный **WebDAV** (`ETag`/`If-Match`/`If-None-Match: *`, защита от параллельного синка), `GitHubReleaseChecker` (строго по нажатию), `BackgroundTaskScheduler` и 6 встроенных лёгких новостей |
 | `core/anki/` | Безопасный потоковый импорт **Anki `.apkg`** (`ApkgImporter`) и нативный офлайн-экспорт **`.apkg` (с медиа) / `.tsv`** (`ApkgExporter`) |
@@ -145,7 +146,7 @@
 # 1. Проверить встроенную БД, аудио и сгенерировать тестовую фикстуру
 python3 data-pipeline/build_release.py --mode verify --test-fixture
 
-# 2. Запустить все 21 модуль unit-тестов (193 теста) и собрать Debug APK
+# 2. Запустить все 21 модуль unit-тестов (197 тестов) и собрать Debug APK
 ./gradlew testDebugUnitTest :app:assembleDebug
 
 # 3. Собрать Release APK (R8) и проверить целостность ассетов

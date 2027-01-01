@@ -310,6 +310,38 @@ def collect_all_tasks():
                     "voice": "jf_gongitsune",
                 })
 
+    # 4. All 12 modern N3-N2 graded readings (60 paragraphs, varied Japanese narrator voices)
+    extra_readings_path = ROOT / "data-pipeline/extra_readings_n3_n2.json"
+    if extra_readings_path.exists():
+        reading_voices = {
+            "modern_n3_remote_work": "jf_alpha",
+            "modern_n3_shinkansen_ekiben": "jm_kumo",
+            "modern_n3_konbini_seasons": "jf_nezumi",
+            "modern_n3_baito_cafe": "jf_alpha",
+            "modern_n3_used_bookstore": "jm_kumo",
+            "modern_n3_garbage_sorting": "jf_tebukuro",
+            "modern_n2_digital_detox": "jm_kumo",
+            "modern_n2_regional_revitalization": "jf_gongitsune",
+            "modern_n2_washoku_dashi": "jf_tebukuro",
+            "modern_n2_workstyle_career": "jm_kumo",
+            "modern_n2_disaster_preparedness": "jf_gongitsune",
+            "modern_n2_language_nuance": "jf_gongitsune",
+        }
+        for r in json.loads(extra_readings_path.read_text(encoding="utf-8")):
+            rid = r["id"]
+            paras = [p.strip() for p in r["content"].split("\n\n") if p.strip()]
+            prons = r.get("paragraphReadings") or []
+            if len(prons) != len(paras):
+                raise ValueError(f"{rid}: paragraphReadings count mismatch ({len(prons)} vs {len(paras)})")
+            voice = reading_voices.get(rid, "jf_gongitsune")
+            for idx, (jp, rd) in enumerate(zip(paras, prons)):
+                tasks.append({
+                    "key": f"read_{rid}_{idx}",
+                    "jp": jp,
+                    "reading": rd,
+                    "voice": voice,
+                })
+
     return tasks
 
 import threading

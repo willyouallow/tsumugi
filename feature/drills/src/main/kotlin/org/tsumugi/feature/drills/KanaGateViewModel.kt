@@ -55,6 +55,9 @@ data class KanaGateUiState(
     val kanaGateSkipped: Boolean = false,
     val romajiMode: RomajiMode = RomajiMode.AUTO,
     val isJapaneseVoiceMissing: Boolean = false,
+    val hasStudioVocabPack: Boolean = false,
+    val audioPackDownload: org.tsumugi.core.audio.StudioAudioPackDownloader.DownloadState =
+        org.tsumugi.core.audio.StudioAudioPackDownloader.DownloadState(),
     // Active step / quiz
     val quizKind: KanaQuizKind = KanaQuizKind.STEP,
     val activeStep: KanaStep? = null,
@@ -137,23 +140,48 @@ class KanaGateViewModel @Inject constructor(
     private val knowledgeRepo: KnowledgeGraphRepository,
     private val prefsRepo: UserPreferencesRepository,
     val audioEngine: TsumugiAudioEngine,
+    private val audioPackDownloader: org.tsumugi.core.audio.StudioAudioPackDownloader,
 ) : ViewModel() {
 
     private val localState = MutableStateFlow(KanaGateUiState())
+
+    private val audioStatusFlow = combine(
+        audioEngine.isJapaneseVoiceMissing,
+        audioEngine.hasStudioVocabPack,
+        audioPackDownloader.state,
+    ) { jpMissing, hasPack, dl ->
+        Triple(jpMissing, hasPack, dl)
+    }
 
     val uiState: StateFlow<KanaGateUiState> = combine(
         localState,
         knowledgeRepo.completedLessons,
         prefsRepo.preferences,
-        audioEngine.isJapaneseVoiceMissing,
-    ) { local, completed, prefs, jpMissing ->
+        audioStatusFlow,
+    ) { local, completed, prefs, (jpMissing, hasPack, dl) ->
         local.copy(
             completedMap = completed,
             kanaGateSkipped = prefs.kanaGateSkipped,
             romajiMode = prefs.romajiMode,
             isJapaneseVoiceMissing = jpMissing,
+            hasStudioVocabPack = hasPack,
+            audioPackDownload = dl,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), KanaGateUiState())
+
+    fun downloadVocabKanaAudioPack() {
+        viewModelScope.launch {
+            audioPackDownloader.downloadAndInstallVocabKanaPack().onSuccess { count ->
+                localState.update {
+                    it.copy(bannerMessage = "Студийный аудиопак установлен: $count записей Kokoro-82M (вся кана и слова N5–N3).")
+                }
+            }.onFailure { err ->
+                localState.update {
+                    it.copy(bannerMessage = "Не удалось скачать аудиопак: ${err.message ?: "ошибка сети"}")
+                }
+            }
+        }
+    }
 
     fun selectScript(script: Script) {
         localState.update { it.copy(selectedScript = script) }

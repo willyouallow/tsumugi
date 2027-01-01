@@ -178,3 +178,86 @@ internal fun UpdatesAndDiagnosticsCard(
         }
     }
 }
+
+@Composable
+internal fun StudioVocabAudioPackCard(
+    bundledCourseAudioCount: Int,
+    audioPackCount: Int,
+    hasStudioVocabPack: Boolean,
+    downloadState: org.tsumugi.core.audio.StudioAudioPackDownloader.DownloadState,
+    onDownloadOfficialPack: () -> Unit,
+    onUninstallPack: () -> Unit,
+    onImportCustomZip: () -> Unit,
+) {
+    val semantics = LocalTsumugiColors.current
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = tsumugiCardBorder(),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = "Студийный аудиопак слов и каны",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = if (hasStudioVocabPack) {
+                    "Установлено $audioPackCount студийных записей Kokoro-82M (вся хирагана/катакана + слова N5–N3). Работает офлайн без системного Android TTS."
+                } else {
+                    "Опциональный пакет Kokoro-82M Opus (~9 МБ, SHA-256 проверен): ~3 000 слов курса (N5–N3) и вся кана для словаря, FSRS и Ворот Каны без Android TTS."
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = if (hasStudioVocabPack) semantics.knownMoss else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (bundledCourseAudioCount > 0) {
+                Text(
+                    text = "Вшитые голоса диалогов, рассказов и текстов N3–N2: $bundledCourseAudioCount дорожек",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (downloadState.active) {
+                Text(
+                    text = downloadState.detail.ifBlank { "Загрузка аудиопака…" },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                androidx.compose.material3.LinearProgressIndicator(
+                    progress = { downloadState.progress },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                downloadState.error?.let { err ->
+                    Text(
+                        text = err,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (hasStudioVocabPack) {
+                        OutlinedButton(
+                            onClick = onUninstallPack,
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text("Удалить пак")
+                        }
+                    } else {
+                        Button(
+                            onClick = onDownloadOfficialPack,
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text("Скачать (~9 МБ)")
+                        }
+                    }
+                    OutlinedButton(
+                        onClick = onImportCustomZip,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Text("Свой .zip")
+                    }
+                }
+            }
+        }
+    }
+}

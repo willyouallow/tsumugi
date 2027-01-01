@@ -167,8 +167,9 @@ fun ReaderScreen(
                         }
                         val dirLabel = if (state.prefs.readerOrientation == ReaderOrientation.VERTICAL_RL) "縦" else "横"
                         val chInfo = if (state.chapters.size > 1) " · ${state.currentChapterIndex + 1}/${state.chapters.size}" else ""
+                        val audioTag = if (state.hasStudioNarration) " · Аудио" else ""
                         Text(
-                            text = "$dirLabel · $furiLabel · ${(state.scrollPercent * 100).toInt()}%$chInfo",
+                            text = "$dirLabel · $furiLabel · ${(state.scrollPercent * 100).toInt()}%$chInfo$audioTag",
                             style = MaterialTheme.typography.labelSmall,
                             color = if (state.fluencyMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -179,8 +180,12 @@ fun ReaderScreen(
                     IconButton(onClick = viewModel::toggleReadAloud) {
                         Icon(
                             Icons.AutoMirrored.Outlined.VolumeUp,
-                            contentDescription = "Read aloud",
-                            tint = if (isSpeaking) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            contentDescription = if (state.hasStudioNarration) "Студийная озвучка" else "Read aloud",
+                            tint = when {
+                                isSpeaking -> MaterialTheme.colorScheme.primary
+                                state.hasStudioNarration -> MaterialTheme.colorScheme.tertiary
+                                else -> MaterialTheme.colorScheme.onSurface
+                            },
                         )
                     }
                     IconButton(onClick = { showReaderSettingsSheet = true }) {

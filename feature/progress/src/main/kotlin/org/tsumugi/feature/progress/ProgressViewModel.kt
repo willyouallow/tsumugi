@@ -104,6 +104,9 @@ data class ProgressUiState(
     val dbStats: CoreDbStats = CoreDbStats("full", 0, 0, 0, 0),
     val importedDicts: List<String> = emptyList(),
     val audioPackCount: Int = 0,
+    val hasStudioVocabPack: Boolean = false,
+    val audioPackDownload: org.tsumugi.core.audio.StudioAudioPackDownloader.DownloadState =
+        org.tsumugi.core.audio.StudioAudioPackDownloader.DownloadState(),
     val bundledCourseAudioCount: Int = 0,
     val isJapaneseVoiceMissing: Boolean = false,
     val isMangaOcrInstalled: Boolean = false,
@@ -125,6 +128,7 @@ class ProgressViewModel @Inject constructor(
     private val apkgExporter: ApkgExporter,
     private val aiClient: AiSenseiClient,
     private val audioEngine: TsumugiAudioEngine,
+    private val audioPackDownloader: org.tsumugi.core.audio.StudioAudioPackDownloader,
     private val mangaOcrEngine: MangaOcrEngine,
     val catalogManager: ModelCatalogManager,
     private val webDavClient: WebDavSyncClient,
@@ -147,6 +151,12 @@ class ProgressViewModel @Inject constructor(
             dbStatsFlow.value = dictionaryRepository.getDbStats()
         }
     }
+
+    private val audioPackMetaFlow = combine(
+        audioEngine.audioPackCount,
+        audioEngine.hasStudioVocabPack,
+        audioPackDownloader.state,
+    ) { cnt, hasPack, dlState -> Triple(cnt, hasPack, dlState) }
 
     val uiState: StateFlow<ProgressUiState> = combine(
         combine(
@@ -176,12 +186,15 @@ class ProgressViewModel @Inject constructor(
             audioEngine.isJapaneseVoiceMissing,
             mediaMetaRefresh,
             updateCheckFlow,
-        ) { prog, jpMissing, _, upd -> Triple(prog, jpMissing, upd) },
-    ) { core, analytics, prefs, (dbStats, importedDicts, banner), (catProg, jpMissing, upd) ->
+            audioPackMetaFlow,
+        ) { prog, jpMissing, _, upd, audioMeta -> Pair(Triple(prog, jpMissing, upd), audioMeta) },
+    ) { core, analytics, prefs, (dbStats, importedDicts, banner), (catMeta, audioMeta) ->
         val (all, today, total, rStats) = core
         val (heat, lessonsPair, insights) = analytics
         val (n5Done, n4Done, n3Done) = lessonsPair
+        val (catProg, jpMissing, upd) = catMeta
         val (isCheckingUpd, updResult) = upd
+        val (packCount, hasPack, packDl) = audioMeta
         ProgressUiState(
             knownWordsCount = all.count { it.entityType == EntityType.LEXEME && it.status == KnowledgeStatus.KNOWN },
             learningWordsCount = all.count { it.entityType == EntityType.LEXEME && it.status == KnowledgeStatus.LEARNING },
@@ -205,7 +218,9 @@ class ProgressViewModel @Inject constructor(
             prefs = prefs,
             dbStats = dbStats,
             importedDicts = importedDicts,
-            audioPackCount = audioEngine.getAudioPackCount(),
+            audioPackCount = packCount,
+            hasStudioVocabPack = hasPack,
+            audioPackDownload = packDl,
             bundledCourseAudioCount = audioEngine.bundledCourseAudioCount,
             isJapaneseVoiceMissing = jpMissing,
             isMangaOcrInstalled = mangaOcrEngine.isModelInstalled(),
@@ -487,6 +502,25 @@ class ProgressViewModel @Inject constructor(
                 .onFailure { err ->
                     bannerFlow.value = "Ошибка импорта аудио: ${err.localizedMessage}"
                 }
+        }
+    }
+
+    fun downloadVocabKanaAudioPack() {
+        viewModelScope.launch {
+            audioPackDownloader.downloadAndInstallVocabKanaPack().onSuccess { count ->
+                mediaMetaRefresh.value += 1
+                bannerFlow.value = "Студийный аудиопак Kokoro-82M установлен ($count записей, SHA-256 проверен)."
+            }.onFailure { err ->
+                bannerFlow.value = "Не удалось установить аудиопак: ${err.message ?: "ошибка сети"}"
+            }
+        }
+    }
+
+    fun uninstallVocabKanaAudioPack() {
+        viewModelScope.launch {
+            val removed = audioPackDownloader.uninstallVocabKanaPack()
+            mediaMetaRefresh.value += 1
+            bannerFlow.value = "Локальный аудиопак удалён ($removed файлов)."
         }
     }
 

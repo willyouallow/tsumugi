@@ -15,7 +15,8 @@ Reproducible, dependency-free Python 3 pipeline compiling `tsumugi_core.db.gz` �
 * `grammar_points` contains **469** bilingual entries across five levels (N5: 80, N4: 95, N3: 140, **N2: 118**, N1: 36; zero duplicate `title_jp`). Each entry has verified examples and Russian nuance notes; `grammar_n2_ext.json` adds 72 unique JLPT N2 patterns.
 * `course_packs` — structured per-lesson packs across all **25 JLPT N5 lessons** + **22 JLPT N4 lessons** + **30 JLPT N3 Bridge units (`n3_bridge_01..30`)** (**3,363** total items = 2,095 N5/N4 + 1,268 N3 Bridge, 100% valid `grammar_points` & 100% `gloss_ru` coverage) feeding the Room v8 `course_queue` Course Drip pipeline.
 * The library includes **75** SQLite readings (including **12** modern N3–N2 graded readings from `extra_readings_n3_n2.json`, **9** extensive N5+/N4/N3 graded readers, 10 controlled module stories, 10 practical mini-texts, 20 graded stories, and 14 Aozora Bunko classics) plus **6** offline Easy-Japanese news articles (**81** total built-in texts).
-* `course_audio` contains **613** Kokoro-82M Japanese Opus recordings for 47 lesson dialogues, 10 stories, 64 listening exercises, 30 exam tasks and 12 minimal pairs. The 352 dialogue recordings include measured pitch contours.
+* `course_audio` contains **673** Kokoro-82M Japanese Opus recordings for 47 lesson dialogues, 10 stories, **12 modern N3–N2 graded readings (60 paragraphs)**, 64 listening exercises, 30 exam tasks and 12 minimal pairs. The 352 dialogue recordings include measured pitch contours.
+* `build_vocab_audio_pack.py` generates the optional downloadable **Studio Vocabulary & Kana Audio Pack (`tsumugi-vocab-kana-audio-v1.zip`, 16 kbps Kokoro-82M Opus)** covering 100% of Kana Gate characters & practice words, 100% of N5/N4/N3 `course_packs` vocabulary, and 100% of JLPT N5 dictionary words (`2,986` unique deduplicated recordings indexed via `manifest.json`).
 
 ## Building and verifying the course
 
@@ -36,11 +37,12 @@ python3 data-pipeline/build_release.py --mode full
 
 The optional `--mode seed` writes a small schema v4 fixture under `data-pipeline/out/` for local testing only (not shippable).
 
-To regenerate speech, install Python packages `numpy` and `onnxruntime`, plus FFmpeg. Put `kokoro-v1.0.int8.onnx`, `voices-v1.0.bin` and `config.json` in `data-pipeline/cache/kokoro/`. The builder updates recordings, pitch data, and the manifest. Re-run verification after changes.
+To regenerate speech, install Python packages `numpy` and `onnxruntime`, plus `opusenc` or FFmpeg. Put `kokoro-v1.0.int8.onnx`, `voices-v1.0.bin` and `config.json` in `data-pipeline/cache/kokoro/`. The builder updates recordings, pitch data, and the manifest. Re-run verification after changes.
 
 ```bash
 python3 data-pipeline/build_course_audio.py
 python3 data-pipeline/build_release.py --mode verify
+python3 data-pipeline/build_vocab_audio_pack.py
 ```
 
 ## Licensing
