@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.tsumugi.core.audio.StudioAudioPackDownloader
 import org.tsumugi.core.audio.TsumugiAudioEngine
 import org.tsumugi.core.dictionary.CoreDictionaryRepository
 import org.tsumugi.core.dictionary.N5CourseRepository
@@ -45,7 +46,7 @@ import org.tsumugi.core.nlp.LessonDrillBuilder.BuiltExercise
 import javax.inject.Inject
 import kotlin.random.Random
 
-/** Unified representation of JSON N5 lessons, JSON Module Checkpoints, and legacy v3 lessons. */
+/** Unified representation of JSON N5/N4 lessons, JSON Module Checkpoints, N3 Bridge units, and legacy lessons. */
 data class ActiveLessonModel(
     val id: String,
     val number: Int,
@@ -64,7 +65,10 @@ data class ActiveLessonModel(
     val passThresholdPercent: Int = LessonDrillBuilder.PASS_THRESHOLD_PERCENT,
     val isCheckpoint: Boolean = false,
     val isJsonN5: Boolean = false,
-)
+) {
+    val usesCourseDripQueue: Boolean
+        get() = (isJsonN5 || id.startsWith("n3_bridge_")) && !isCheckpoint
+}
 
 sealed interface LessonStep {
     data class Theory(val slideIndex: Int, val slide: TheorySlide) : LessonStep
@@ -101,6 +105,7 @@ data class DialogueTokenChip(
 data class InspectedDialogueWord(
     val lexeme: Lexeme,
     val status: KnowledgeStatus,
+    val surfaceForm: String = "",
 )
 
 data class InspectedLessonKanji(
@@ -112,6 +117,13 @@ data class InspectedLessonKanji(
     val minedToFsrs: Boolean = false,
 )
 
+data class MissedExerciseReview(
+    val exerciseIndex: Int,
+    val exercise: BuiltExercise,
+    val userInputSummary: String,
+    val correctSummary: String,
+)
+
 @Immutable
 data class LessonPlayerUiState(
     val isLoading: Boolean = true,
@@ -119,12 +131,26 @@ data class LessonPlayerUiState(
     val steps: List<LessonStep> = emptyList(),
     val currentStepIndex: Int = 0,
     val firstPassExerciseCount: Int = 0,
+    val isFocusedMistakePass: Boolean = false,
+    val resumedFromStep: Int? = null,
+    // Dialogue & reading immersion controls
     val showLiteralDialogue: Boolean = false,
     val showPhoneticHints: Boolean = true,
     val showUnknownKanjiRuby: Boolean = true,
+    val hideDialogueTranslation: Boolean = false,
+    val dialogueAudioOnlyMode: Boolean = false,
+    val dialogueSlowSpeed: Boolean = false,
+    val dialogueShadowPause: Boolean = false,
     val peekedReadings: Set<String> = emptySet(),
+    val peekedDialogueLines: Set<Int> = emptySet(),
     val isPlayingFullDialogue: Boolean = false,
     val activeDialogueLineIndex: Int = -1,
+    // Vocab self-test & mining controls
+    val hideVocabTranslations: Boolean = false,
+    val peekedVocabKeys: Set<String> = emptySet(),
+    val minedVocabKeys: Set<String> = emptySet(),
+    val coreVocabContextByKey: Map<String, String> = emptyMap(),
+    // Pre-tokenized dialogue & theory annotations
     val dialogueTokensByLine: Map<Int, List<DialogueTokenChip>> = emptyMap(),
     val exampleTokensByKey: Map<String, List<DialogueTokenChip>> = emptyMap(),
     val theoryBodyAnnotated: Map<Int, String> = emptyMap(),
@@ -150,13 +176,19 @@ data class LessonPlayerUiState(
     val builtTiles: List<Pair<Int, String>> = emptyList(),
     val isExerciseAnswered: Boolean = false,
     val isCurrentAnswerCorrect: Boolean? = null,
-    // Completion & Course Drip Queue state
+    val specificMistakeHint: String? = null,
+    // Completion, Ghost review & Course Drip Queue state
     val isReplay: Boolean = false,
     val isCompletionSaved: Boolean = false,
     val unlockedPackCount: Int? = null,
     val dripBatchResult: DripBatchResult? = null,
     val fsrsQueuedCount: Int? = null,
+    val ghostsQueuedCount: Int? = null,
     val nextLessonId: String? = null,
+    val nextLessonLabel: String? = null,
+    val linkedStoryTitleRu: String? = null,
+    val linkedStoryLevel: String? = null,
+    val missedExercises: List<MissedExerciseReview> = emptyList(),
 ) {
     val currentStep: LessonStep?
         get() = steps.getOrNull(currentStepIndex)
@@ -173,8 +205,29 @@ data class LessonPlayerUiState(
     val isPassed: Boolean
         get() = scorePercent >= lesson.passThresholdPercent
 
+    val primaryStepCount: Int
+        get() = steps.count { it !is LessonStep.Exercise || !it.isRetry }
+
+    val retryStepsTotal: Int
+        get() = steps.count { it is LessonStep.Exercise && it.isRetry }
+
+    val currentRetryPosition: Int
+        get() {
+            val cur = currentStep as? LessonStep.Exercise ?: return 0
+            if (!cur.isRetry) return 0
+            return steps.take(currentStepIndex + 1).count { it is LessonStep.Exercise && it.isRetry }
+        }
+
     val progressFraction: Float
-        get() = if (steps.size <= 1) 1f else (currentStepIndex.toFloat() / (steps.size - 1).toFloat()).coerceIn(0f, 1f)
+        get() {
+            val total = primaryStepCount
+            if (total <= 1) return 1f
+            val cur = currentStep
+            if (cur is LessonStep.Exercise && cur.isRetry) return 0.96f
+            val primaryPos = (steps.take(currentStepIndex + 1).count { it !is LessonStep.Exercise || !it.isRetry } - 1)
+                .coerceAtLeast(0)
+            return (primaryPos.toFloat() / (total - 1).toFloat()).coerceIn(0f, 1f)
+        }
 }
 
 private fun legacyToActive(l: StructuredLesson): ActiveLessonModel = ActiveLessonModel(
@@ -185,6 +238,7 @@ private fun legacyToActive(l: StructuredLesson): ActiveLessonModel = ActiveLesso
     titleRu = l.titleRu,
     titleJp = l.titleJp,
     subtitleRu = l.subtitleRu,
+    canDoRu = l.canDoRu,
     theorySlides = l.theorySlides,
     dialogue = l.dialogue,
     vocabWords = l.vocabWords,
@@ -213,7 +267,16 @@ private fun n5ToActive(l: N5CourseLesson): ActiveLessonModel = ActiveLessonModel
             commonMistakeRu = s.commonMistakeRu,
         )
     },
-    dialogue = l.dialogue.map { d -> DialogueLine(listOf(d.sceneRu, d.speaker).filter { it.isNotBlank() }.joinToString(" · "), d.jp, d.reading, d.literalRu, d.naturalRu) },
+    dialogue = l.dialogue.map { d ->
+        DialogueLine(
+            speaker = d.speaker.ifBlank { d.speakerId.ifBlank { "Собеседник" } },
+            jp = d.jp,
+            reading = d.reading,
+            literalRu = d.literalRu,
+            naturalRu = d.naturalRu,
+            sceneRu = d.sceneRu,
+        )
+    },
     vocabWords = l.vocabKeys,
     kanjiChars = l.kanjiChars,
     grammarIds = l.grammarIds,
@@ -248,7 +311,9 @@ class LessonPlayerViewModel @Inject constructor(
     private val knowledgeRepo: KnowledgeGraphRepository,
     private val prefsRepo: UserPreferencesRepository,
     private val dripCoordinator: CourseDripCoordinator,
+    private val progressStore: LessonProgressStore,
     val audioEngine: TsumugiAudioEngine,
+    val audioPackDownloader: StudioAudioPackDownloader,
 ) : ViewModel() {
 
     private val requestedLessonId: String = savedStateHandle["lessonId"] ?: "n5_01"
@@ -285,6 +350,7 @@ class LessonPlayerViewModel @Inject constructor(
             val builtExercises: List<BuiltExercise>
             val linkedGrammar: List<GrammarPoint>
             val nextId: String?
+            val nextLabel: String?
 
             when {
                 n5Lesson != null -> {
@@ -296,26 +362,38 @@ class LessonPlayerViewModel @Inject constructor(
                     } else {
                         n5CourseRepo.loadAllLessons()
                     }
-                    nextId = sameLevelLessons.firstOrNull { it.number == n5Lesson.number + 1 }?.id
-                        ?: if (n5Lesson.jlpt == 4) N3BridgeCourse.units.first().id else "n4_01"
+                    val nextSame = sameLevelLessons.firstOrNull { it.number == n5Lesson.number + 1 }
+                    if (nextSame != null) {
+                        nextId = nextSame.id
+                        nextLabel = "Перейти к уроку ${nextSame.number} · ${nextSame.titleRu.removePrefix("Урок ${nextSame.number} · ")}"
+                    } else if (n5Lesson.jlpt == 4) {
+                        val firstN3 = N3BridgeCourse.units.first()
+                        nextId = firstN3.id
+                        nextLabel = "Перейти к Мосту N3 · Блок 1: ${firstN3.titleRu}"
+                    } else {
+                        nextId = "n4_01"
+                        nextLabel = "Перейти к JLPT N4 · Урок 1"
+                    }
                 }
                 checkpoint != null -> {
                     active = checkpointToActive(checkpoint)
                     linkedGrammar = emptyList()
                     builtExercises = LessonDrillBuilder.buildForCheckpoint(checkpoint.questions, checkpoint.id)
-                    nextId = when (checkpoint.id) {
-                        "checkpoint_n5_m1" -> "n5_06"
-                        "checkpoint_n5_m2" -> "n5_11"
-                        "checkpoint_n5_m3" -> "n5_16"
-                        "checkpoint_n5_m4" -> "n5_21"
-                        "checkpoint_n5_m5" -> "n4_01"
-                        "checkpoint_n4_m1" -> "n4_06"
-                        "checkpoint_n4_m2" -> "n4_11"
-                        "checkpoint_n4_m3" -> "n4_16"
-                        "checkpoint_n4_m4" -> "n4_21"
-                        "checkpoint_n4_m5" -> N3BridgeCourse.units.first().id
+                    val cpTarget: Pair<String, String>? = when (checkpoint.id) {
+                        "checkpoint_n5_m1" -> "n5_06" to "Перейти к N5 · Модуль 2 (Урок 6)"
+                        "checkpoint_n5_m2" -> "n5_11" to "Перейти к N5 · Модуль 3 (Урок 11)"
+                        "checkpoint_n5_m3" -> "n5_16" to "Перейти к N5 · Модуль 4 (Урок 16)"
+                        "checkpoint_n5_m4" -> "n5_21" to "Перейти к N5 · Модуль 5 (Урок 21)"
+                        "checkpoint_n5_m5" -> "n4_01" to "Перейти к JLPT N4 · Урок 1"
+                        "checkpoint_n4_m1" -> "n4_06" to "Перейти к N4 · Модуль 2 (Урок 6)"
+                        "checkpoint_n4_m2" -> "n4_11" to "Перейти к N4 · Модуль 3 (Урок 11)"
+                        "checkpoint_n4_m3" -> "n4_16" to "Перейти к N4 · Модуль 4 (Урок 16)"
+                        "checkpoint_n4_m4" -> "n4_21" to "Перейти к N4 · Модуль 5 (Урок 21)"
+                        "checkpoint_n4_m5" -> N3BridgeCourse.units.first().id to "Перейти к Мосту N3 · Блок 1"
                         else -> null
                     }
+                    nextId = cpTarget?.first
+                    nextLabel = cpTarget?.second
                 }
                 n3Unit != null -> {
                     val allN3Grammar = dictRepo.loadAllGrammarPoints().filter { it.jlpt == 3 }
@@ -338,14 +416,22 @@ class LessonPlayerViewModel @Inject constructor(
                     }
                     active = legacyToActive(lesson).copy(grammarIds = n3Unit.ruleIds)
                     builtExercises = LessonDrillBuilder.fromLegacyLesson(lesson)
-                    nextId = N3BridgeCourse.roadmap.getOrNull(n3Unit.number)?.id
+                    val nextRoad = N3BridgeCourse.roadmap.getOrNull(n3Unit.number)
+                    nextId = nextRoad?.id
+                    nextLabel = when {
+                        nextRoad == null -> null
+                        nextRoad.id.startsWith("n3_bridge_") -> "Перейти к N3 · Блок ${nextRoad.number}: ${nextRoad.titleRu}"
+                        else -> "Перейти к ${nextRoad.stage} · ${nextRoad.titleRu}"
+                    }
                 }
                 else -> {
                     val leg = legacyLesson!!
                     active = legacyToActive(leg)
                     linkedGrammar = emptyList()
                     builtExercises = LessonDrillBuilder.fromLegacyLesson(leg)
-                    nextId = LessonCurriculumCatalog.allLessons.firstOrNull { it.number == leg.number + 1 }?.id
+                    val nextLeg = LessonCurriculumCatalog.allLessons.firstOrNull { it.number == leg.number + 1 }
+                    nextId = nextLeg?.id
+                    nextLabel = nextLeg?.let { "Перейти к уроку ${it.number} · ${it.titleRu}" }
                 }
             }
 
@@ -370,6 +456,9 @@ class LessonPlayerViewModel @Inject constructor(
                 val exampleTokens: Map<String, List<DialogueTokenChip>>,
                 val theoryBodyAnnotated: Map<Int, String>,
                 val theoryFormulaAnnotated: Map<Int, String>,
+                val coreVocabContext: Map<String, String>,
+                val storyTitleRu: String?,
+                val storyLevel: String?,
             )
 
             val loaded = withContext(Dispatchers.IO) {
@@ -379,6 +468,38 @@ class LessonPlayerViewModel @Inject constructor(
                 val kanjiList = if (active.kanjiChars.isNotEmpty()) {
                     dictRepo.lookupKanji(active.kanjiChars)
                 } else emptyList()
+
+                // Map words that actually appear in this lesson's dialogue or theory examples to their sentence
+                val dialogueSentences = active.dialogue.map { it.jp }
+                val exampleSentences = active.theorySlides.flatMap { s -> s.examples.map { it.jp } }
+                val coreContext = LinkedHashMap<String, String>()
+                for (lex in lexemes) {
+                    val hit = dialogueSentences.firstOrNull { line ->
+                        line.contains(lex.expression) || (lex.reading.length >= 2 && line.contains(lex.reading))
+                    } ?: exampleSentences.firstOrNull { line ->
+                        line.contains(lex.expression) || (lex.reading.length >= 2 && line.contains(lex.reading))
+                    }
+                    if (hit != null) {
+                        coreContext[lex.knowledgeKey] = hit
+                    }
+                }
+
+                // Resolve linked story title and level for rich Summary CTA
+                var storyTitle: String? = null
+                var storyLvl: String? = null
+                if (active.linkedStoryId.isNotBlank()) {
+                    val courseStory = n5CourseRepo.getStoryById(active.linkedStoryId)
+                    if (courseStory != null) {
+                        storyTitle = courseStory.titleRu.ifBlank { courseStory.titleJp }
+                        storyLvl = if (courseStory.id.contains("n4")) "N4" else "N5"
+                    } else {
+                        val starter = dictRepo.loadStarterTexts().firstOrNull { it.id == active.linkedStoryId }
+                        if (starter != null) {
+                            storyTitle = starter.titleRu.ifBlank { starter.titleJp }
+                            storyLvl = starter.levelHint.ifBlank { active.stage }
+                        }
+                    }
+                }
 
                 val engine = KuromojiMorphologicalEngine.shared
                 fun tokenizeToChips(sentence: String): List<DialogueTokenChip> {
@@ -460,7 +581,17 @@ class LessonPlayerViewModel @Inject constructor(
                     }
                 }
 
-                LoadedLessonTokens(lexemes, kanjiList, tokenizedDialogue, tokenizedExamples, bodyAnnotated, formulaAnnotated)
+                LoadedLessonTokens(
+                    vocab = lexemes,
+                    kanji = kanjiList,
+                    dialogueTokens = tokenizedDialogue,
+                    exampleTokens = tokenizedExamples,
+                    theoryBodyAnnotated = bodyAnnotated,
+                    theoryFormulaAnnotated = formulaAnnotated,
+                    coreVocabContext = coreContext,
+                    storyTitleRu = storyTitle,
+                    storyLevel = storyLvl,
+                )
             }
 
             val steps = buildSteps(active, builtExercises)
@@ -469,15 +600,32 @@ class LessonPlayerViewModel @Inject constructor(
             val knownKeys = lexStatusMap.filterValues {
                 it == KnowledgeStatus.KNOWN || it == KnowledgeStatus.SUSPENDED
             }.keys
+            val learningKeys = lexStatusMap.filterValues {
+                it == KnowledgeStatus.LEARNING
+            }.keys
+
+            // Restore saved mid-lesson draft if available and step count still aligns
+            val draft = progressStore.get(active.id)
+                ?.takeIf { it.totalPrimarySteps == steps.size && it.stepIndex in 1 until (steps.size - 1) }
+            val restoredFirstPass = draft?.firstPassAnswers.orEmpty()
+            val restoredStepAnswers = buildMap {
+                restoredFirstPass.forEach { (exIdx, ans) ->
+                    put("ex_$exIdx", ans)
+                }
+            }
+            val startStepIndex = draft?.stepIndex ?: 0
 
             _uiState.value = LessonPlayerUiState(
                 isLoading = false,
                 lesson = active,
                 steps = steps,
-                currentStepIndex = 0,
+                currentStepIndex = startStepIndex,
                 firstPassExerciseCount = builtExercises.size,
+                resumedFromStep = draft?.let { it.stepIndex + 1 },
                 showPhoneticHints = showPhonetics,
                 showUnknownKanjiRuby = true,
+                coreVocabContextByKey = loaded.coreVocabContext,
+                minedVocabKeys = learningKeys,
                 dialogueTokensByLine = loaded.dialogueTokens,
                 exampleTokensByKey = loaded.exampleTokens,
                 theoryBodyAnnotated = loaded.theoryBodyAnnotated,
@@ -488,14 +636,19 @@ class LessonPlayerViewModel @Inject constructor(
                 knownLexemeKeys = knownKeys,
                 knownKanji = knownKanjiSet,
                 shuffledChoices = shuffledChoices,
+                firstPassAnswers = restoredFirstPass,
+                stepAnswers = restoredStepAnswers,
                 isReplay = completedMap.containsKey(active.id),
                 nextLessonId = nextId,
+                nextLessonLabel = nextLabel,
+                linkedStoryTitleRu = loaded.storyTitleRu,
+                linkedStoryLevel = loaded.storyLevel,
             )
 
-            // If checkpoint starts directly on an exercise, prepare its interactive tiles
-            steps.firstOrNull()?.let { firstStep ->
-                if (firstStep is LessonStep.Exercise) {
-                    prepareStepState(0, firstStep)
+            // Prepare interactive tiles / audio if starting or resuming on an Exercise step
+            steps.getOrNull(startStepIndex)?.let { initialStep ->
+                if (initialStep is LessonStep.Exercise) {
+                    prepareStepState(startStepIndex, initialStep)
                 }
             }
         }
@@ -518,11 +671,11 @@ class LessonPlayerViewModel @Inject constructor(
     }
 
     private fun buildShuffledChoices(seedBase: Int, steps: List<LessonStep>): Map<String, ShuffledChoice> = buildMap {
-        val minuteSeed = (System.currentTimeMillis() / 60_000L).toInt()
+        // Stable deterministic shuffle per lesson so restored drafts keep exact option order
         steps.filterIsInstance<LessonStep.Exercise>().forEach { st ->
             val ex = st.exercise
-            if (ex.kind == ExerciseKind.CHOICE || ex.kind == ExerciseKind.LISTENING) {
-                val rng = Random(seedBase * 997 + st.exerciseIndex * 37 + minuteSeed)
+            if ((ex.kind == ExerciseKind.CHOICE || ex.kind == ExerciseKind.LISTENING) && ex.options.isNotEmpty()) {
+                val rng = Random(seedBase * 997 + st.exerciseIndex * 37 + (if (st.isRetry) 4099 else 0))
                 val indexed = ex.options.mapIndexed { idx, text -> idx to text }.shuffled(rng)
                 val newCorrect = indexed.indexOfFirst { it.first == ex.correctIndex }.coerceAtLeast(0)
                 put(st.stepKey, ShuffledChoice(options = indexed.map { it.second }, correctIndex = newCorrect))
@@ -530,14 +683,127 @@ class LessonPlayerViewModel @Inject constructor(
         }
     }
 
-    fun speak(jp: String, reading: String = "", audioKey: String? = null) {
+    private fun persistDraftIfApplicable(state: LessonPlayerUiState) {
+        if (state.isLoading || state.isFocusedMistakePass) return
+        val curStep = state.currentStep
+        if (curStep is LessonStep.Summary || state.currentStepIndex <= 0) return
+        val primaryPos = (state.steps.take(state.currentStepIndex + 1).count { it !is LessonStep.Exercise || !it.isRetry } - 1)
+            .coerceIn(0, (state.primaryStepCount - 1).coerceAtLeast(0))
+        progressStore.save(
+            LessonDraftSnapshot(
+                lessonId = state.lesson.id,
+                stepIndex = primaryPos,
+                totalPrimarySteps = state.primaryStepCount,
+                firstPassAnswers = state.firstPassAnswers,
+            )
+        )
+    }
+
+    fun downloadStudioAudioPack() {
+        viewModelScope.launch {
+            audioPackDownloader.downloadAndInstallVocabKanaPack()
+        }
+    }
+
+    fun dismissResumedNotice() {
+        _uiState.update { it.copy(resumedFromStep = null) }
+    }
+
+    fun restartLessonFromBeginning() {
+        dialoguePlaybackJob?.cancel()
+        audioEngine.stop()
+        finalizeStarted = false
+        unlockPackJob?.cancel()
+        val cur = _uiState.value
+        progressStore.clear(cur.lesson.id)
+        val cleanSteps = buildSteps(cur.lesson, cachedFirstPassExercises)
+        val freshChoices = buildShuffledChoices(cur.lesson.number, cleanSteps)
+        _uiState.update {
+            it.copy(
+                steps = cleanSteps,
+                currentStepIndex = 0,
+                isFocusedMistakePass = false,
+                resumedFromStep = null,
+                shuffledChoices = freshChoices,
+                firstPassAnswers = emptyMap(),
+                stepAnswers = emptyMap(),
+                missedExercises = emptyList(),
+                isCompletionSaved = false,
+                unlockedPackCount = null,
+                dripBatchResult = null,
+                ghostsQueuedCount = null,
+            )
+        }
+        cleanSteps.firstOrNull()?.let { prepareStepState(0, it) }
+    }
+
+    fun speak(jp: String, reading: String = "", audioKey: String? = null, rateOverride: Float? = null) {
         dialoguePlaybackJob?.cancel()
         _uiState.update { it.copy(isPlayingFullDialogue = false, activeDialogueLineIndex = -1) }
-        audioEngine.speak(jp, reading, audioKey = audioKey)
+        audioEngine.speak(jp, reading, audioKey = audioKey, rateOverride = rateOverride)
+    }
+
+    fun speakExerciseAudio(step: LessonStep.Exercise, slow: Boolean = false) {
+        val target = step.exercise.audioText?.ifBlank { step.exercise.promptJp } ?: step.exercise.promptJp
+        if (target.isBlank()) return
+        audioEngine.speak(
+            text = target,
+            audioKey = step.exercise.audioKey,
+            rateOverride = if (slow) 0.72f else null,
+        )
     }
 
     fun toggleLiteralDialogue() {
         _uiState.update { it.copy(showLiteralDialogue = !it.showLiteralDialogue) }
+    }
+
+    fun toggleHideDialogueTranslation() {
+        _uiState.update { it.copy(hideDialogueTranslation = !it.hideDialogueTranslation, peekedDialogueLines = emptySet()) }
+    }
+
+    fun toggleDialogueAudioOnlyMode() {
+        _uiState.update {
+            val next = !it.dialogueAudioOnlyMode
+            it.copy(
+                dialogueAudioOnlyMode = next,
+                hideDialogueTranslation = if (next) true else it.hideDialogueTranslation,
+                peekedDialogueLines = emptySet(),
+            )
+        }
+    }
+
+    fun toggleDialogueSlowSpeed() {
+        _uiState.update { it.copy(dialogueSlowSpeed = !it.dialogueSlowSpeed) }
+    }
+
+    fun toggleDialogueShadowPause() {
+        _uiState.update { it.copy(dialogueShadowPause = !it.dialogueShadowPause) }
+    }
+
+    fun togglePeekDialogueLine(lineIndex: Int) {
+        _uiState.update { cur ->
+            val next = if (lineIndex in cur.peekedDialogueLines) {
+                cur.peekedDialogueLines - lineIndex
+            } else {
+                cur.peekedDialogueLines + lineIndex
+            }
+            cur.copy(peekedDialogueLines = next)
+        }
+    }
+
+    fun toggleHideVocabTranslations() {
+        _uiState.update { it.copy(hideVocabTranslations = !it.hideVocabTranslations, peekedVocabKeys = emptySet()) }
+    }
+
+    fun togglePeekVocab(knowledgeKey: String) {
+        _uiState.update { cur ->
+            val next = if (knowledgeKey in cur.peekedVocabKeys) {
+                cur.peekedVocabKeys - knowledgeKey
+            } else {
+                cur.peekedVocabKeys + knowledgeKey
+            }
+            cur.copy(peekedVocabKeys = next)
+        }
     }
 
     fun toggleAllPhoneticHints() {
@@ -564,7 +830,7 @@ class LessonPlayerViewModel @Inject constructor(
             } ?: return@launch
             val status = knowledgeRepo.lexemeStatusMap.first()[lex.knowledgeKey] ?: KnowledgeStatus.NEW
             audioEngine.speak(lex.expression, lex.reading)
-            _uiState.update { it.copy(inspectedWord = InspectedDialogueWord(lex, status)) }
+            _uiState.update { it.copy(inspectedWord = InspectedDialogueWord(lex, status, surfaceForm = chip.surface)) }
         }
     }
 
@@ -658,9 +924,14 @@ class LessonPlayerViewModel @Inject constructor(
             val prefs = prefsRepo.preferences.first()
             val lesson = _uiState.value.lesson
             val dlgIdx = lesson.dialogue.indexOfFirst { d ->
-                d.jp.contains(lex.expression) || (lex.reading.length >= 3 && d.jp.contains(lex.reading))
+                d.jp.contains(lex.expression) || (lex.reading.length >= 2 && d.jp.contains(lex.reading))
             }
-            val sentenceJp = if (dlgIdx >= 0) lesson.dialogue[dlgIdx].jp else ""
+            val exampleFallback = if (dlgIdx < 0) {
+                lesson.theorySlides.flatMap { it.examples }.firstOrNull { ex ->
+                    ex.jp.contains(lex.expression) || (lex.reading.length >= 2 && ex.jp.contains(lex.reading))
+                }?.jp.orEmpty()
+            } else ""
+            val sentenceJp = if (dlgIdx >= 0) lesson.dialogue[dlgIdx].jp else exampleFallback
             val audioKey = if (dlgIdx >= 0) "dlg_${lesson.id}_$dlgIdx" else null
             val audioPath = if (audioKey != null && audioEngine.hasBundledAudio(audioKey = audioKey)) "asset:$audioKey" else null
             knowledgeRepo.mineCardToFsrs(
@@ -672,6 +943,7 @@ class LessonPlayerViewModel @Inject constructor(
             )
             _uiState.update { cur ->
                 cur.copy(
+                    minedVocabKeys = cur.minedVocabKeys + lex.knowledgeKey,
                     inspectedWord = cur.inspectedWord?.let {
                         if (it.lexeme.knowledgeKey == lex.knowledgeKey) it.copy(status = KnowledgeStatus.LEARNING) else it
                     },
@@ -716,17 +988,31 @@ class LessonPlayerViewModel @Inject constructor(
         dialoguePlaybackJob = viewModelScope.launch {
             _uiState.update { it.copy(isPlayingFullDialogue = true) }
             for (idx in lines.indices) {
+                val cur = _uiState.value
                 val line = lines[idx]
                 _uiState.update { it.copy(activeDialogueLineIndex = idx) }
                 audioEngine.speakAndAwait(
                     text = line.jp,
                     reading = line.reading,
-                    audioKey = "dlg_${_uiState.value.lesson.id}_$idx",
+                    audioKey = "dlg_${cur.lesson.id}_$idx",
+                    rateOverride = if (cur.dialogueSlowSpeed) 0.75f else null,
                 )
-                delay(320L)
+                delay(if (cur.dialogueShadowPause) 2400L else 320L)
             }
             _uiState.update { it.copy(isPlayingFullDialogue = false, activeDialogueLineIndex = -1) }
         }
+    }
+
+    fun jumpToStep(targetIndex: Int) {
+        dialoguePlaybackJob?.cancel()
+        audioEngine.stop()
+        val cur = _uiState.value
+        if (targetIndex !in cur.steps.indices || targetIndex == cur.currentStepIndex) return
+        val target = cur.steps[targetIndex]
+        // Prevent skipping straight into Summary before answering exercises
+        if (target is LessonStep.Summary && cur.firstPassAnswers.size < cur.firstPassExerciseCount) return
+        prepareStepState(targetIndex, target)
+        persistDraftIfApplicable(_uiState.value)
     }
 
     fun goPreviousStep() {
@@ -736,6 +1022,7 @@ class LessonPlayerViewModel @Inject constructor(
         if (cur.currentStepIndex > 0) {
             val prevIdx = cur.currentStepIndex - 1
             prepareStepState(prevIdx, cur.steps[prevIdx])
+            persistDraftIfApplicable(_uiState.value)
         }
     }
 
@@ -747,26 +1034,74 @@ class LessonPlayerViewModel @Inject constructor(
         if (nextIdx < cur.steps.size) {
             val target = cur.steps[nextIdx]
             prepareStepState(nextIdx, target)
-            if (target is LessonStep.Summary && !cur.isCompletionSaved) {
-                finalizeLessonOnSummary()
+            if (target is LessonStep.Summary) {
+                refreshMissedExercisesSummary()
+                if (!cur.isCompletionSaved) {
+                    finalizeLessonOnSummary()
+                }
+            } else {
+                persistDraftIfApplicable(_uiState.value)
             }
         }
     }
 
-    /** Restarts just the practice phases (A->B->C) when the learner scored < 80%. */
+    /** Focused retry of ONLY missed exercises so learners master weak points without repeating already-correct answers. */
+    fun retryMissedExercisesOnly() {
+        val cur = _uiState.value
+        val missedIndices = cachedFirstPassExercises.indices.filter { idx ->
+            cur.firstPassAnswers[idx]?.isCorrect != true
+        }
+        if (missedIndices.isEmpty()) {
+            retryPracticeSection()
+            return
+        }
+        finalizeStarted = false
+        unlockPackJob?.cancel()
+        val focusedSteps = buildList {
+            missedIndices.forEachIndexed { pos, origIdx ->
+                add(
+                    LessonStep.Exercise(
+                        stepKey = "focus_${origIdx}_$pos",
+                        exerciseIndex = origIdx,
+                        exercise = cachedFirstPassExercises[origIdx],
+                        isRetry = true,
+                    )
+                )
+            }
+            add(LessonStep.Summary)
+        }
+        val freshChoices = buildShuffledChoices(cur.lesson.number + 31, focusedSteps)
+        _uiState.update {
+            it.copy(
+                steps = focusedSteps,
+                currentStepIndex = 0,
+                isFocusedMistakePass = true,
+                shuffledChoices = freshChoices,
+                stepAnswers = emptyMap(),
+                isCompletionSaved = false,
+                unlockedPackCount = null,
+                dripBatchResult = null,
+            )
+        }
+        prepareStepState(0, focusedSteps.first())
+    }
+
+    /** Restarts the entire practice phases (A->B->C). */
     fun retryPracticeSection() {
         finalizeStarted = false
         unlockPackJob?.cancel()
         val cur = _uiState.value
-        val firstExIdx = cur.steps.indexOfFirst { it is LessonStep.Exercise }.coerceAtLeast(0)
         val cleanSteps = buildSteps(cur.lesson, cachedFirstPassExercises)
+        val firstExIdx = cleanSteps.indexOfFirst { it is LessonStep.Exercise }.coerceAtLeast(0)
         val freshChoices = buildShuffledChoices(cur.lesson.number + 17, cleanSteps)
         _uiState.update {
             it.copy(
                 steps = cleanSteps,
+                isFocusedMistakePass = false,
                 shuffledChoices = freshChoices,
                 firstPassAnswers = emptyMap(),
                 stepAnswers = emptyMap(),
+                missedExercises = emptyList(),
                 isCompletionSaved = false,
                 unlockedPackCount = null,
                 dripBatchResult = null,
@@ -803,11 +1138,12 @@ class LessonPlayerViewModel @Inject constructor(
                     builtTiles = built,
                     isExerciseAnswered = saved != null,
                     isCurrentAnswerCorrect = saved?.isCorrect,
+                    specificMistakeHint = null,
                 )
             }
             if (saved == null && step.exercise.kind == ExerciseKind.LISTENING) {
                 val text = step.exercise.audioText ?: step.exercise.promptJp
-                if (text.isNotBlank()) audioEngine.speak(text)
+                if (text.isNotBlank()) audioEngine.speak(text, audioKey = step.exercise.audioKey)
             }
         } else {
             _uiState.update {
@@ -818,6 +1154,7 @@ class LessonPlayerViewModel @Inject constructor(
                     inspectedWord = null,
                     isExerciseAnswered = false,
                     isCurrentAnswerCorrect = null,
+                    specificMistakeHint = null,
                 )
             }
         }
@@ -827,16 +1164,24 @@ class LessonPlayerViewModel @Inject constructor(
         val cur = _uiState.value
         val step = cur.currentStep as? LessonStep.Exercise ?: return
         if (cur.isExerciseAnswered) return
-        val effectiveCorrect = cur.shuffledChoices[step.stepKey]?.correctIndex ?: step.exercise.correctIndex
+        val shuffled = cur.shuffledChoices[step.stepKey]
+        val effectiveCorrect = shuffled?.correctIndex ?: step.exercise.correctIndex
+        val pickedText = (shuffled?.options ?: step.exercise.options).getOrNull(optionIndex).orEmpty()
         val isCorrect = optionIndex == effectiveCorrect
+        val trapHint = if (!isCorrect) LessonDrillBuilder.findSpecificMistakeHint(step.exercise, pickedText) else null
         recordExerciseResult(
             step = step,
             answer = SavedExerciseAnswer(isCorrect = isCorrect, selectedOptionIndex = optionIndex),
+            specificHint = trapHint,
         )
-        if (isCorrect) {
-            (step.exercise.audioText ?: step.exercise.promptJp.takeIf { it.isNotBlank() && !it.contains("＿") })?.let {
-                audioEngine.speak(it)
-            }
+        // Always speak the canonical Japanese phrase (slightly slower on mistakes to reinforce correct form)
+        val audioTarget = LessonDrillBuilder.resolveAudioText(step.exercise)
+        if (!audioTarget.isNullOrBlank()) {
+            audioEngine.speak(
+                text = audioTarget,
+                audioKey = step.exercise.audioKey,
+                rateOverride = if (isCorrect) null else 0.85f,
+            )
         }
     }
 
@@ -859,12 +1204,19 @@ class LessonPlayerViewModel @Inject constructor(
                 KanaUtils.katakanaToHiragana(ans) == KanaUtils.katakanaToHiragana(normalized) ||
                 KanaUtils.normalizeKanaAnswer(ans) == normalized
         }
+        val trapHint = if (!isCorrect) LessonDrillBuilder.findSpecificMistakeHint(step.exercise, cur.fillInput) else null
         recordExerciseResult(
             step = step,
             answer = SavedExerciseAnswer(isCorrect = isCorrect, fillInput = cur.fillInput),
+            specificHint = trapHint,
         )
-        if (isCorrect) {
-            step.exercise.audioText?.let { audioEngine.speak(it) }
+        val audioTarget = LessonDrillBuilder.resolveAudioText(step.exercise)
+        if (!audioTarget.isNullOrBlank()) {
+            audioEngine.speak(
+                text = audioTarget,
+                audioKey = step.exercise.audioKey,
+                rateOverride = if (isCorrect) null else 0.85f,
+            )
         }
     }
 
@@ -901,23 +1253,33 @@ class LessonPlayerViewModel @Inject constructor(
         recordExerciseResult(
             step = step,
             answer = SavedExerciseAnswer(isCorrect = isCorrect, builtTiles = cur.builtTiles),
+            specificHint = null,
         )
-        if (isCorrect) {
-            audioEngine.speak(actual)
+        val audioTarget = if (isCorrect) actual else LessonDrillBuilder.resolveAudioText(step.exercise)
+        if (!audioTarget.isNullOrBlank()) {
+            audioEngine.speak(audioTarget, rateOverride = if (isCorrect) null else 0.85f)
         }
     }
 
-    private fun recordExerciseResult(step: LessonStep.Exercise, answer: SavedExerciseAnswer) {
+    private fun recordExerciseResult(
+        step: LessonStep.Exercise,
+        answer: SavedExerciseAnswer,
+        specificHint: String?,
+    ) {
         _uiState.update { cur ->
-            val updatedFirstPass = if (!step.isRetry && step.exerciseIndex !in cur.firstPassAnswers) {
-                cur.firstPassAnswers + (step.exerciseIndex to answer)
-            } else cur.firstPassAnswers
+            val updatedFirstPass = when {
+                cur.isFocusedMistakePass && answer.isCorrect ->
+                    cur.firstPassAnswers + (step.exerciseIndex to answer)
+                !step.isRetry && step.exerciseIndex !in cur.firstPassAnswers ->
+                    cur.firstPassAnswers + (step.exerciseIndex to answer)
+                else -> cur.firstPassAnswers
+            }
 
             // Mistake-retry loop: append missed exercise right before Summary (capped at 2 retries per exercise)
             val existingRetriesForExercise = cur.steps.count {
                 it is LessonStep.Exercise && it.isRetry && it.exerciseIndex == step.exerciseIndex
             }
-            val shouldQueueRetry = !answer.isCorrect && !cur.lesson.isCheckpoint && existingRetriesForExercise < 2
+            val shouldQueueRetry = !answer.isCorrect && !cur.lesson.isCheckpoint && !cur.isFocusedMistakePass && existingRetriesForExercise < 2
             var updatedSteps = cur.steps
             var updatedShuffled = cur.shuffledChoices
             if (shouldQueueRetry) {
@@ -934,8 +1296,8 @@ class LessonPlayerViewModel @Inject constructor(
                 } else {
                     cur.steps + retryStep
                 }
-                if (step.exercise.kind == ExerciseKind.CHOICE || step.exercise.kind == ExerciseKind.LISTENING) {
-                    val rng = Random(System.currentTimeMillis().toInt() + step.exerciseIndex * 53)
+                if ((step.exercise.kind == ExerciseKind.CHOICE || step.exercise.kind == ExerciseKind.LISTENING) && step.exercise.options.isNotEmpty()) {
+                    val rng = Random(cur.lesson.number * 313 + step.exerciseIndex * 53 + cur.steps.size)
                     val indexed = step.exercise.options.mapIndexed { idx, text -> idx to text }.shuffled(rng)
                     val newCorrect = indexed.indexOfFirst { it.first == step.exercise.correctIndex }.coerceAtLeast(0)
                     updatedShuffled = updatedShuffled + (retryKey to ShuffledChoice(indexed.map { it.second }, newCorrect))
@@ -950,7 +1312,94 @@ class LessonPlayerViewModel @Inject constructor(
                 selectedOptionIndex = answer.selectedOptionIndex,
                 isExerciseAnswered = true,
                 isCurrentAnswerCorrect = answer.isCorrect,
+                specificMistakeHint = specificHint,
             )
+        }
+        persistDraftIfApplicable(_uiState.value)
+
+        // Automatically spawn a Bunpro Ghost Review when a grammar rule is missed again on retry
+        if (!answer.isCorrect && step.isRetry && step.exercise.grammarId != null) {
+            spawnGhostForExercise(step.exercise)
+        }
+    }
+
+    private fun spawnGhostForExercise(ex: BuiltExercise) {
+        val gid = ex.grammarId ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            val prefs = prefsRepo.preferences.first()
+            val gp = _uiState.value.resolvedGrammar.firstOrNull { it.id == gid }
+                ?: dictRepo.getGrammarPointsByIds(listOf(gid)).firstOrNull()
+                ?: return@launch
+            knowledgeRepo.spawnGrammarGhostCard(
+                grammarId = gp.id,
+                titleJp = gp.titleJp,
+                hintRu = ex.hintRu.ifBlank { gp.formation },
+                sentenceJp = LessonDrillBuilder.resolveAudioText(ex) ?: ex.promptJp,
+                translationRu = gp.summaryRu,
+                translationEn = gp.summaryEn,
+                ghostMode = prefs.ghostReviewMode,
+            )
+        }
+    }
+
+    private fun refreshMissedExercisesSummary() {
+        val cur = _uiState.value
+        val missed = cachedFirstPassExercises.mapIndexedNotNull { idx, ex ->
+            val ans = cur.firstPassAnswers[idx]
+            if (ans != null && ans.isCorrect) return@mapIndexedNotNull null
+            val correctSummary = when (ex.kind) {
+                ExerciseKind.CHOICE, ExerciseKind.LISTENING ->
+                    ex.options.getOrNull(ex.correctIndex).orEmpty()
+                ExerciseKind.FILL_BLANK ->
+                    ex.acceptedFillAnswers.firstOrNull().orEmpty()
+                ExerciseKind.TILE_ORDER ->
+                    ex.orderedTiles.joinToString(" ")
+            }
+            val userSummary = when {
+                ans == null -> "Нет ответа"
+                ex.kind == ExerciseKind.FILL_BLANK -> ans.fillInput.ifBlank { "Пусто" }
+                ex.kind == ExerciseKind.TILE_ORDER -> ans.builtTiles.joinToString(" ") { it.second }
+                else -> {
+                    val opts = cur.shuffledChoices["ex_$idx"]?.options ?: ex.options
+                    ans.selectedOptionIndex?.let { opts.getOrNull(it) }.orEmpty()
+                }
+            }
+            MissedExerciseReview(
+                exerciseIndex = idx,
+                exercise = ex,
+                userInputSummary = userSummary,
+                correctSummary = correctSummary,
+            )
+        }
+        _uiState.update { it.copy(missedExercises = missed) }
+    }
+
+    fun queueMissedToGhosts() {
+        val cur = _uiState.value
+        if (cur.ghostsQueuedCount != null) return
+        val missed = cur.missedExercises
+        if (missed.isEmpty()) return
+        viewModelScope.launch(Dispatchers.IO) {
+            val prefs = prefsRepo.preferences.first()
+            var spawned = 0
+            val seenIds = HashSet<String>()
+            for (item in missed) {
+                val ex = item.exercise
+                val gid = ex.grammarId ?: cur.lesson.grammarIds.firstOrNull() ?: "${cur.lesson.id}_ex_${item.exerciseIndex}"
+                if (!seenIds.add(gid)) continue
+                val gp = cur.resolvedGrammar.firstOrNull { it.id == gid }
+                knowledgeRepo.spawnGrammarGhostCard(
+                    grammarId = gid,
+                    titleJp = gp?.titleJp ?: item.correctSummary.ifBlank { ex.promptJp.take(24) },
+                    hintRu = ex.hintRu.ifBlank { gp?.formation.orEmpty() },
+                    sentenceJp = LessonDrillBuilder.resolveAudioText(ex) ?: ex.promptJp,
+                    translationRu = gp?.summaryRu ?: ex.explanationRu.take(140),
+                    translationEn = gp?.summaryEn.orEmpty(),
+                    ghostMode = prefs.ghostReviewMode,
+                )
+                spawned++
+            }
+            _uiState.update { it.copy(ghostsQueuedCount = spawned) }
         }
     }
 
@@ -963,8 +1412,9 @@ class LessonPlayerViewModel @Inject constructor(
             return
         }
 
+        progressStore.clear(state.lesson.id)
         unlockPackJob = viewModelScope.launch {
-            val pack = if ((state.lesson.isJsonN5 || state.lesson.id.startsWith("n3_bridge_")) && !state.lesson.isCheckpoint) {
+            val pack = if (state.lesson.usesCourseDripQueue) {
                 dripCoordinator.loadLessonPack(
                     lessonId = state.lesson.id,
                     fallbackVocabKeys = state.lesson.vocabWords,
@@ -1008,10 +1458,10 @@ class LessonPlayerViewModel @Inject constructor(
                     continue
                 }
                 val dlgHit = indexedDialogue.firstOrNull { (_, line) ->
-                    line.contains(lex.expression) || (lex.reading.length >= 3 && line.contains(lex.reading))
+                    line.contains(lex.expression) || (lex.reading.length >= 2 && line.contains(lex.reading))
                 }
                 val contextSentence = dlgHit?.second ?: exampleLines.firstOrNull { line ->
-                    line.contains(lex.expression) || (lex.reading.length >= 3 && line.contains(lex.reading))
+                    line.contains(lex.expression) || (lex.reading.length >= 2 && line.contains(lex.reading))
                 }.orEmpty()
                 val dlgKey = dlgHit?.let { "dlg_${state.lesson.id}_${it.first}" }
                 val audioPath = if (dlgKey != null && audioEngine.hasBundledAudio(audioKey = dlgKey)) "asset:$dlgKey" else null

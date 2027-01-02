@@ -592,64 +592,132 @@ def apply_revision(cur):
             cur.executemany("UPDATE lexemes SET pitch_pattern=? WHERE id=?", pitch_updates)
             print(f"[v8] Backfilled {len(pitch_updates)} pitch accents via Kanjium empty-reading/kana fix")
 
-    # Populate course_packs for all 30 N3 Bridge units so completing N3 units drips real N3 vocab + kanji + grammar to FSRS
+    # Populate course_packs for all 30 N3 Bridge units so completing N3 units drips contextually matched N3 vocab + kanji + grammar to FSRS
     n3_bridge_units = [
-        ("n3_bridge_01", ["n3_koro_ni_wa", "n3_shidai", "n3_ta_totan", "n3_tabi_ni", "n3_uchi_ni_n3"]),
-        ("n3_bridge_02", ["n3_kake", "n3_kire_nai", "n3_tsuzukeru", "n3_zu_ni", "n3_ue_de"]),
-        ("n3_bridge_03", ["n3_koto_kara", "n3_ni_yoru_to", "n3_okage_sei", "n3_wake_da", "n3_zuru_n3_moshikashitara"]),
-        ("n3_bridge_04", ["n3_darake", "n3_furi_wo_suru", "n3_gachi", "n3_gimi", "n3_ppoi"]),
-        ("n3_bridge_05", ["n3_ni_kurabete", "n3_ni_taishite", "n3_ni_totte", "n3_to_shite", "n3_toshite_wa"]),
-        ("n3_bridge_06", ["n3_muke_muki", "n3_ni_tsuite", "n3_ni_tsuite_kan_shite", "n3_ni_tsuke", "n3_ni_kagira_zu"]),
-        ("n3_bridge_07", ["n3_ba_hodo", "n3_hodo", "n3_koto_ka", "n3_sae_ba", "n3_sae_even"]),
-        ("n3_bridge_08", ["n3_dake_de_naku", "n3_ippou_de", "n3_kawari_ni", "n3_koto_wa_koto_da_ga", "n3_to_ittemo"]),
-        ("n3_bridge_09", ["n3_beki_da", "n3_kara_ni_wa", "n3_koto_wa_dekiru_n3", "n3_te_kureru_yokatta", "n3_koto_ni_naru"]),
-        ("n3_bridge_10", ["n3_baai", "n3_to_shite_mo_n3", "n3_toshitemo", "n3_koto_naku", "n3_toori_ni"]),
-        ("n3_bridge_11", ["n3_ka_no_you_ni", "n3_ni_chigai_n3_sou_ni_nai", "n3_wake_de_wa_nai", "n3_wake_ga_nai", "n3_you_ni_mieru"]),
-        ("n3_bridge_12", ["n3_kakeru_n3", "n3_koto_ni_wa", "n3_tsui_ni", "n3_you_to_shinai"]),
-        ("n3_bridge_13", ["n3_saichuu", "n3_tokoro_ni", "n3_tokoro_datta", "n3_te_irai"]),
-        ("n3_bridge_14", ["n3_te_kara_denai", "n3_aida_while", "n3_made_ni_deadline", "n3_to_douji", "n3_ka_to_omottara"]),
-        ("n3_bridge_15", ["n3_amari_ni", "n3_sei_ka", "n3_mono_dakara", "n3_bakari_ni"]),
-        ("n3_bridge_16", ["n3_kara_koso", "n3_ni_yori_cause", "n3_tame_da", "n3_kekka", "n3_ageku"]),
-        ("n3_bridge_17", ["n3_kurai_nara", "n3_nanka", "n3_koso", "n3_bakari_ka"]),
-        ("n3_bridge_18", ["n3_mo_ba_mo", "n3_hanmen", "n3_wa_mochiron", "n3_to_iu_yori", "n3_ni_kawatte"]),
-        ("n3_bridge_19", ["n3_te_hajimete", "n3_ta_mama", "n3_tsuideni", "n3_te_kuru_change"]),
-        ("n3_bridge_20", ["n3_ta_tokoro", "n3_te_bakari", "n3_tochuu", "n3_uchi_ni_change", "n3_kiru_finish"]),
-        ("n3_bridge_21", ["n3_te_tamaranai", "n3_te_shikata", "n3_te_naranai", "n3_nai_de_irarenai"]),
-        ("n3_bridge_22", ["n3_zuni_irarenai", "n3_tagaru", "n3_te_moraitai_polite", "n3_to_ii_na", "n3_ba_ii_noni"]),
-        ("n3_bridge_23", ["n3_ni_yotte_varies", "n3_ni_kanren", "n3_ni_tsuite_no", "n3_ni_taisuru"]),
-        ("n3_bridge_24", ["n3_kara_miru", "n3_kara_iu", "n3_to_shite_no", "n3_wo_tsuujite_time", "n3_ni_kakete"]),
-        ("n3_bridge_25", ["n3_to_iu_koto", "n3_to_iu_koto_da", "n3_to_iu_no_wa", "n3_to_iu_to"]),
-        ("n3_bridge_26", ["n3_tte_iu", "n3_to_sareru", "n3_to_ittemo_ii", "n3_to_no_koto", "n3_you_ni_tanomu"]),
-        ("n3_bridge_27", ["n3_to_wa_kagiranai", "n3_kamoshirenai_ga", "n3_osore", "n3_kanousei"]),
-        ("n3_bridge_28", ["n3_ni_kimatte", "n3_rashii_style", "n3_mitai", "n3_wake_niwa_inai", "n3_nai_koto_wa_nai"]),
-        ("n3_bridge_29", ["n3_kke", "n3_no_kana", "n3_kotoni_natteiru", "n3_te_goran"]),
-        ("n3_bridge_30", ["n3_saserareru_short", "n3_te_hoshikunai", "n3_nakute_sumimasu", "n3_temo_kamawanai", "n3_te_itadakemasuka"]),
+        ("n3_bridge_01", ["n3_koro_ni_wa", "n3_shidai", "n3_ta_totan", "n3_tabi_ni", "n3_uchi_ni_n3"], "modern_n3_konbini_seasons"),
+        ("n3_bridge_02", ["n3_kake", "n3_kire_nai", "n3_tsuzukeru", "n3_zu_ni", "n3_ue_de"], "modern_n3_remote_work"),
+        ("n3_bridge_03", ["n3_koto_kara", "n3_ni_yoru_to", "n3_okage_sei", "n3_wake_da", "n3_zuru_n3_moshikashitara"], "modern_n3_garbage_sorting"),
+        ("n3_bridge_04", ["n3_darake", "n3_furi_wo_suru", "n3_gachi", "n3_gimi", "n3_ppoi"], "modern_n2_digital_detox"),
+        ("n3_bridge_05", ["n3_ni_kurabete", "n3_ni_taishite", "n3_ni_totte", "n3_to_shite", "n3_toshite_wa"], "modern_n2_workstyle_career"),
+        ("n3_bridge_06", ["n3_muke_muki", "n3_ni_tsuite", "n3_ni_tsuite_kan_shite", "n3_ni_tsuke", "n3_ni_kagira_zu"], "modern_n3_used_bookstore"),
+        ("n3_bridge_07", ["n3_ba_hodo", "n3_hodo", "n3_koto_ka", "n3_sae_ba", "n3_sae_even"], "modern_n2_washoku_dashi"),
+        ("n3_bridge_08", ["n3_dake_de_naku", "n3_ippou_de", "n3_kawari_ni", "n3_koto_wa_koto_da_ga", "n3_to_ittemo"], "modern_n2_regional_revitalization"),
+        ("n3_bridge_09", ["n3_beki_da", "n3_kara_ni_wa", "n3_koto_wa_dekiru_n3", "n3_te_kureru_yokatta", "n3_koto_ni_naru"], "modern_n2_disaster_preparedness"),
+        ("n3_bridge_10", ["n3_baai", "n3_to_shite_mo_n3", "n3_toshitemo", "n3_koto_naku", "n3_toori_ni"], "modern_n3_shinkansen_ekiben"),
+        ("n3_bridge_11", ["n3_ka_no_you_ni", "n3_ni_chigai_n3_sou_ni_nai", "n3_wake_de_wa_nai", "n3_wake_ga_nai", "n3_you_ni_mieru"], "everyday_n3_bell"),
+        ("n3_bridge_12", ["n3_kakeru_n3", "n3_koto_ni_wa", "n3_tsui_ni", "n3_you_to_shinai"], "graded_n3_stargazing"),
+        ("n3_bridge_13", ["n3_saichuu", "n3_tokoro_ni", "n3_tokoro_datta", "n3_te_irai"], "starter_n3_night_train"),
+        ("n3_bridge_14", ["n3_te_kara_denai", "n3_aida_while", "n3_made_ni_deadline", "n3_to_douji", "n3_ka_to_omottara"], "extensive_n3_night_express"),
+        ("n3_bridge_15", ["n3_amari_ni", "n3_sei_ka", "n3_mono_dakara", "n3_bakari_ni"], "modern_n3_baito_cafe"),
+        ("n3_bridge_16", ["n3_kara_koso", "n3_ni_yori_cause", "n3_tame_da", "n3_kekka", "n3_ageku"], "graded_n3_library_rain"),
+        ("n3_bridge_17", ["n3_kurai_nara", "n3_nanka", "n3_koso", "n3_bakari_ka"], "graded_n3_craftsman"),
+        ("n3_bridge_18", ["n3_mo_ba_mo", "n3_hanmen", "n3_wa_mochiron", "n3_to_iu_yori", "n3_ni_kawatte"], "extensive_n3_clockmaker"),
+        ("n3_bridge_19", ["n3_te_hajimete", "n3_ta_mama", "n3_tsuideni", "n3_te_kuru_change"], "extensive_n3_coastal_library"),
+        ("n3_bridge_20", ["n3_ta_tokoro", "n3_te_bakari", "n3_tochuu", "n3_uchi_ni_change", "n3_kiru_finish"], "modern_n3_remote_work"),
+        ("n3_bridge_21", ["n3_te_tamaranai", "n3_te_shikata", "n3_te_naranai", "n3_nai_de_irarenai"], "aozora_gongitsune"),
+        ("n3_bridge_22", ["n3_zuni_irarenai", "n3_tagaru", "n3_te_moraitai_polite", "n3_to_ii_na", "n3_ba_ii_noni"], "aozora_mikan"),
+        ("n3_bridge_23", ["n3_ni_yotte_varies", "n3_ni_kanren", "n3_ni_tsuite_no", "n3_ni_taisuru"], "modern_n2_language_nuance"),
+        ("n3_bridge_24", ["n3_kara_miru", "n3_kara_iu", "n3_to_shite_no", "n3_wo_tsuujite_time", "n3_ni_kakete"], "modern_n2_workstyle_career"),
+        ("n3_bridge_25", ["n3_to_iu_koto", "n3_to_iu_koto_da", "n3_to_iu_no_wa", "n3_to_iu_to"], "modern_n2_washoku_dashi"),
+        ("n3_bridge_26", ["n3_tte_iu", "n3_to_sareru", "n3_to_ittemo_ii", "n3_to_no_koto", "n3_you_ni_tanomu"], "starter_n2_bookstore"),
+        ("n3_bridge_27", ["n3_to_wa_kagiranai", "n3_kamoshirenai_ga", "n3_osore", "n3_kanousei"], "modern_n2_disaster_preparedness"),
+        ("n3_bridge_28", ["n3_ni_kimatte", "n3_rashii_style", "n3_mitai", "n3_wake_niwa_inai", "n3_nai_koto_wa_nai"], "modern_n2_digital_detox"),
+        ("n3_bridge_29", ["n3_kke", "n3_no_kana", "n3_kotoni_natteiru", "n3_te_goran"], "modern_n3_baito_cafe"),
+        ("n3_bridge_30", ["n3_saserareru_short", "n3_te_hoshikunai", "n3_nakute_sumimasu", "n3_temo_kamawanai", "n3_te_itadakemasuka"], "modern_n2_language_nuance"),
     ]
+    cur.execute("DELETE FROM course_packs WHERE lesson_id LIKE 'n3_bridge_%'")
     existing_pack_lexemes = {
         k for (k,) in cur.execute("SELECT item_key FROM course_packs WHERE item_type='LEXEME'").fetchall()
     }
-    n3_kanji_pool = [
-        r[0] for r in cur.execute("SELECT literal FROM kanji WHERE jlpt=3 ORDER BY freq ASC, strokes ASC, literal ASC").fetchall()
+    n3_kanji_all = [
+        r[0] for r in cur.execute(
+            "SELECT literal FROM kanji WHERE jlpt=3 ORDER BY CASE WHEN freq IS NULL OR freq<=0 THEN 999999 ELSE freq END ASC, strokes ASC, literal ASC"
+        ).fetchall()
     ]
-    n3_vocab_pool = []
-    seen_n3_vk = set(existing_pack_lexemes)
+    n3_kanji_set = set(n3_kanji_all)
+    num_month_re = re.compile(r"^[一二三四五六七八九十百千万〇零]+[月日人年時分秒枚本個匹冊台回番歳才]?$")
+    n3_vocab_candidates = []
+    seen_cand = set(existing_pack_lexemes)
     for expr, rd in cur.execute(
         """SELECT expression, reading FROM lexemes
            WHERE jlpt=3 AND TRIM(gloss_ru)!='' AND gloss_ru NOT LIKE '%см.%' AND length(expression) BETWEEN 1 AND 6
-           ORDER BY CASE WHEN TRIM(pitch_pattern)!='' THEN 0 ELSE 1 END, freq_rank ASC, id ASC"""
+           ORDER BY CASE WHEN TRIM(pitch_pattern)!='' THEN 0 ELSE 1 END,
+                    CASE WHEN freq_rank IS NULL OR freq_rank<=0 THEN 999999 ELSE freq_rank END ASC,
+                    id ASC"""
     ).fetchall():
+        if num_month_re.match(expr):
+            continue
         vk = f"{expr}:{rd}"
-        if vk not in seen_n3_vk:
-            seen_n3_vk.add(vk)
-            n3_vocab_pool.append(vk)
-            if len(n3_vocab_pool) >= 750:
-                break
+        if vk not in seen_cand:
+            seen_cand.add(vk)
+            n3_vocab_candidates.append((expr, rd, vk))
 
-    cur.execute("DELETE FROM course_packs WHERE lesson_id LIKE 'n3_bridge_%'")
+    # Load grammar example text and linked story text per unit for contextual matching
+    story_content = {
+        sid: txt for sid, txt in cur.execute("SELECT id, content FROM starter_texts").fetchall()
+    }
+    gram_examples = {}
+    for gid, ex_json in cur.execute("SELECT id, examples_json FROM grammar_points WHERE jlpt=3").fetchall():
+        try:
+            gram_examples[gid] = "\n".join(e.get("jp", "") for e in json.loads(ex_json or "[]"))
+        except Exception:
+            gram_examples[gid] = ""
+
+    unit_context = {}
+    for uid, gids, sid in n3_bridge_units:
+        ex_txt = "\n".join(gram_examples.get(g, "") for g in gids)
+        st_txt = story_content.get(sid, "")
+        unit_context[uid] = (ex_txt, st_txt)
+
+    # Pass 1: Contextually match N3 kanji & vocab appearing directly in each unit's examples/story
+    used_kanji = set()
+    used_vocab = set()
+    unit_kanji = {uid: [] for uid, _, _ in n3_bridge_units}
+    unit_vocab = {uid: [] for uid, _, _ in n3_bridge_units}
+    unit_k_cap = {uid: (13 if idx < 18 else 12) for idx, (uid, _, _) in enumerate(n3_bridge_units)}
+
+    for pass_idx in (0, 1):  # 0 = grammar examples first, 1 = linked story second
+        for uid, _, _ in n3_bridge_units:
+            txt = unit_context[uid][pass_idx]
+            if not txt:
+                continue
+            k_cap = unit_k_cap[uid]
+            for ch in txt:
+                if len(unit_kanji[uid]) >= k_cap:
+                    break
+                if ch in n3_kanji_set and ch not in used_kanji:
+                    used_kanji.add(ch)
+                    unit_kanji[uid].append(ch)
+            if len(unit_vocab[uid]) < 25:
+                for expr, _rd, vk in n3_vocab_candidates:
+                    if len(unit_vocab[uid]) >= 25:
+                        break
+                    if len(expr) >= 2 and vk not in used_vocab and expr in txt:
+                        used_vocab.add(vk)
+                        unit_vocab[uid].append(vk)
+
+    matched_k = len(used_kanji)
+    matched_v = len(used_vocab)
+
+    # Pass 2: Fill remaining slots up to exact unit quotas from frequency-ordered N3 pools
+    rem_kanji = [k for k in n3_kanji_all if k not in used_kanji]
+    rem_vocab = [vk for _e, _r, vk in n3_vocab_candidates if vk not in used_vocab]
+    rk_i = 0
+    rv_i = 0
+    for uid, _, _ in n3_bridge_units:
+        k_need = unit_k_cap[uid] - len(unit_kanji[uid])
+        if k_need > 0:
+            unit_kanji[uid].extend(rem_kanji[rk_i:rk_i + k_need])
+            rk_i += k_need
+        v_need = 25 - len(unit_vocab[uid])
+        if v_need > 0:
+            unit_vocab[uid].extend(rem_vocab[rv_i:rv_i + v_need])
+            rv_i += v_need
+
     n3_pack_total = 0
-    k_idx = 0
-    v_idx = 0
-    for idx, (uid, gids) in enumerate(n3_bridge_units):
+    total_k = 0
+    total_v = 0
+    for uid, gids, _sid in n3_bridge_units:
         order = 0
         for gid in gids:
             cur.execute(
@@ -658,22 +726,22 @@ def apply_revision(cur):
             )
             order += 1
             n3_pack_total += 1
-        k_chunk = 13 if idx < 18 else 12  # distributes all 378 N3 kanji across 30 units (18*13 + 12*12 = 378)
-        for k in n3_kanji_pool[k_idx:k_idx + k_chunk]:
+        for k in unit_kanji[uid]:
             cur.execute(
                 "INSERT OR REPLACE INTO course_packs (lesson_id, item_type, item_key, sort_order) VALUES (?, 'KANJI_READ', ?, ?)",
                 (uid, k, order),
             )
             order += 1
             n3_pack_total += 1
-        k_idx += k_chunk
-        for vk in n3_vocab_pool[v_idx:v_idx + 25]:
+            total_k += 1
+        for vk in unit_vocab[uid]:
             cur.execute(
                 "INSERT OR REPLACE INTO course_packs (lesson_id, item_type, item_key, sort_order) VALUES (?, 'LEXEME', ?, ?)",
                 (uid, vk, order),
             )
             order += 1
             n3_pack_total += 1
-        v_idx += 25
-    print(f"[v8] Populated 30 N3 Bridge course_packs ({n3_pack_total} items: 140 grammar, {k_idx} kanji, {v_idx} vocab)")
+            total_v += 1
+    print(f"[v8] Populated 30 N3 Bridge course_packs ({n3_pack_total} items: 140 grammar, {total_k} kanji [{matched_k} contextual], {total_v} vocab [{matched_v} contextual])")
+
 

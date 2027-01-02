@@ -52,5 +52,19 @@ class N3BridgePacksAndDistractorsTest {
         }
         // At least one option across the quiz must come from the wider distractorPool
         assertTrue(choiceQs.any { q -> q.options.any { it.startsWith("Внешний дистрактор") } })
+        assertTrue("All N3 exercises must carry audioText", built.exercises.all { !it.audioText.isNullOrBlank() })
+        assertTrue("N3 unit must link to a real built-in story", built.linkedStoryId.isNotBlank())
+        assertTrue("N3 unit must declare canDoRu", built.canDoRu.isNotBlank())
+    }
+
+    @Test
+    fun `N3BridgeCourse clusters semantic categories and splits natural bunsetsu sentence tiles`() {
+        assertEquals("TIME", N3BridgeCourse.semanticCluster("Time & Sequence"))
+        assertEquals("CAUSE", N3BridgeCourse.semanticCluster("Reason & Result"))
+        assertEquals("CONTRAST", N3BridgeCourse.semanticCluster("Contrast & Concession"))
+
+        val tiles = N3BridgeCourse.buildSentenceTiles("雨が降ってきたので、早く家に帰りました。")
+        assertTrue("Expected 4..6 natural bunsetsu tiles, got $tiles", tiles != null && tiles.size in 4..6)
+        assertEquals("雨が降ってきたので、早く家に帰りました", tiles!!.joinToString(""))
     }
 }

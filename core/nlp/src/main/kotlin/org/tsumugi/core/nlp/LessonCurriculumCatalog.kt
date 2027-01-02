@@ -42,6 +42,7 @@ object LessonCurriculumCatalog {
         val reading: String,
         val literalRu: String,
         val naturalRu: String,
+        val sceneRu: String = "",
     )
 
     enum class ExerciseKind {
@@ -62,6 +63,9 @@ object LessonCurriculumCatalog {
         val orderedTiles: List<String> = emptyList(),
         val acceptedTileOrders: List<List<String>> = emptyList(),
         val explanationRu: String,
+        val hintRu: String = "",
+        val grammarId: String? = null,
+        val commonTraps: Map<String, String> = emptyMap(),
     )
 
     data class StructuredLesson(
@@ -80,6 +84,7 @@ object LessonCurriculumCatalog {
         val grammarKeywords: List<String> = emptyList(),
         val linkedStoryId: String = "",
         val exercises: List<LessonExercise>,
+        val canDoRu: String = "",
     )
 
     val chapters: List<LessonChapter> = listOf(

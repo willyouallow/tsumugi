@@ -1,0 +1,4 @@
+- Major N5, N4 & N3 Lesson Overhaul: automatic mid-lesson draft resume across restarts, clickable section jump strip (Theory / Dialogue / Vocab / Practice), and an in-exercise Lesson Cheat Sheet modal.
+- Fixed silent truncation of authored drills across 33 N5-N4 lessons, removed Bunpro prompt answer leaks, mixed typed conjugation production, added pedagogical trap feedback, and enabled post-answer audio + Sentence X-Ray.
+- Upgraded Lesson Dialogue & Vocab: Audio-Only, Hide-Translation, 0.75x slow speed, Shadowing pause mode, bottom-sheet word inspector, restored pitch diagrams for kana-only vocab, self-check mode, and 1-tap Studio Audio Pack installer inside lessons.
+- Promoted N3+ to a top-level Course tab with context-matched N3 course_packs (Core DB v8_9), interleaved CHOICE/FILL_BLANK/TILE_ORDER drills, linked voiced N3-N2 stories, fixed N3 Course Drip summary, and 1-tap Retry Missed Only + Ghost Review export.

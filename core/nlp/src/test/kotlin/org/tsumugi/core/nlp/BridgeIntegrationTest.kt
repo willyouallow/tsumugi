@@ -19,18 +19,32 @@ class BridgeIntegrationTest {
         val lessons = N3BridgeCourse.units.map { N3BridgeCourse.lesson(it,points) }
         assertEquals(140,lessons.sumOf { it.theorySlides.size })
         var gaps = 0
+        var tileCount = 0
         lessons.forEach { lesson ->
             val qs = LessonDrillBuilder.fromLegacyLesson(lesson)
             assertTrue(qs.size >= 6)
             for (q in qs) {
-                if (q.options.isNotEmpty()) assertEquals(q.options.size,q.options.distinct().size)
-                else {
-                    gaps++
-                    assertTrue(q.promptJp.contains("（　）"))
-                    assertTrue(q.acceptedFillAnswers.isNotEmpty())
+                when (q.kind) {
+                    LessonCurriculumCatalog.ExerciseKind.CHOICE,
+                    LessonCurriculumCatalog.ExerciseKind.LISTENING,
+                    -> {
+                        assertEquals(q.options.size, q.options.distinct().size)
+                        assertTrue(q.options.size >= 2)
+                    }
+                    LessonCurriculumCatalog.ExerciseKind.FILL_BLANK -> {
+                        gaps++
+                        assertTrue(q.promptJp.contains("【＿＿】") || q.promptJp.contains("（　）"))
+                        assertTrue(q.acceptedFillAnswers.isNotEmpty())
+                        assertTrue(q.hintRu.isNotBlank())
+                    }
+                    LessonCurriculumCatalog.ExerciseKind.TILE_ORDER -> {
+                        tileCount++
+                        assertTrue("Expected 4..6 bunsetsu tiles, got ${q.orderedTiles}", q.orderedTiles.size in 4..6)
+                    }
                 }
             }
         }
         assertEquals(140, gaps)
+        assertTrue("Expected N3 sentence-assembly TILE_ORDER drills, got $tileCount", tileCount >= 20)
     }
 }

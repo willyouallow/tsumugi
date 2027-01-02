@@ -331,8 +331,88 @@ class N5CourseEngineTest {
         assertEquals(140, rules.size)
         assertEquals(140, rules.distinct().size)
         assertTrue(course.units.all { it.ruleIds.size in 4..5 })
+        assertTrue("Every N3 unit must link to a built-in story", course.units.all { it.linkedStoryId.isNotBlank() })
+        assertTrue("Every N3 unit must declare canDoRu", course.units.all { it.canDoRu.isNotBlank() })
         assertEquals(course.units.map { it.id }, course.roadmap.take(30).map { it.id })
         assertTrue(course.roadmap.drop(30).any { it.stage == "N2" })
+    }
+
+    @Test
+    fun `LessonDrillBuilder preserves 100 percent of authored N5 and N4 exercises without silent truncation`() {
+        for (level in listOf("n5", "n4")) {
+            val files = findCourseAssetsDir(level).listFiles { _, n -> n.startsWith("lesson_") && n.endsWith(".json") }
+                ?.sortedBy { it.name }.orEmpty()
+            for (file in files) {
+                val lesson = json.decodeFromString<N5CourseLesson>(file.readText(Charsets.UTF_8))
+                val built = LessonDrillBuilder.buildForN5Lesson(lesson, emptyList())
+                val builtAuthoredIds = built.filter { it.id.contains("_ex_") }.map { it.id }.toSet()
+                assertEquals(
+                    "${file.name}: authored exercises were silently dropped!",
+                    lesson.exercises.size,
+                    builtAuthoredIds.size,
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `LessonDrillBuilder resolves audio, prevents Bunpro prompt leaks, and detects pedagogical traps`() {
+        val sampleLesson = N5CourseLesson(
+            id = "n5_leak_check",
+            number = 10,
+            moduleId = "m2",
+            moduleNumber = 2,
+            titleRu = "Проверка",
+            titleJp = "テスト",
+            subtitleRu = "Проверка",
+            grammarIds = listOf("n5_te_kudasai"),
+            conjugationDrillSpecs = listOf(
+                N5ConjugationDrillSpec("食べる", "たべる", "есть", "ICHIDAN", "NEGATIVE_NAI"),
+                N5ConjugationDrillSpec("飲む", "のむ", "пить", "GODAN", "TE_FORM"),
+            ),
+            exercises = listOf(
+                N5Exercise(
+                    phase = "A",
+                    kind = "CHOICE",
+                    promptRu = "Выбери частицу",
+                    promptJp = "図書館【＿＿】本を読みます。",
+                    options = listOf("で", "に", "を"),
+                    correctIndex = 0,
+                    explanationRu = "Место действия — で.",
+                ),
+            ),
+        )
+        val gp = GrammarPoint(
+            id = "n5_te_kudasai",
+            jlpt = 5,
+            titleJp = "〜てください",
+            formation = "V-て + ください",
+            category = "Requests",
+            summaryEn = "Please do ~",
+            summaryRu = "Вежливая просьба",
+            nuanceEn = "",
+            nuanceRu = "",
+            patternRegex = "[てで]ください",
+            examples = listOf(
+                GrammarExample("ここに名前を書いてください。", "ここになまえをかいてください。", "Write your name.", "Напишите имя."),
+            ),
+        )
+        val built = LessonDrillBuilder.buildForN5Lesson(sampleLesson, listOf(gp))
+        val bunpro = built.first { it.id.contains("_bunpro_") }
+        assertFalse("Bunpro prompt must not leak titleJp", bunpro.promptRu.contains("てください"))
+        assertEquals("n5_te_kudasai", bunpro.grammarId)
+        assertTrue(bunpro.hintRu.isNotBlank())
+
+        val choiceEx = built.first { it.id.contains("_ex_0") }
+        assertEquals("図書館で本を読みます。", LessonDrillBuilder.resolveAudioText(choiceEx))
+
+        // Second conjugation drill switches to active typed FILL_BLANK production
+        val conjDrills = built.filter { it.id.contains("_conj_") }
+        assertEquals(LessonCurriculumCatalog.ExerciseKind.CHOICE, conjDrills[0].kind)
+        assertEquals(LessonCurriculumCatalog.ExerciseKind.FILL_BLANK, conjDrills[1].kind)
+
+        val trapEx = bunpro.copy(commonTraps = mapOf("に" to "Для места действия нужна で, а не に."))
+        assertEquals("Для места действия нужна で, а не に.", LessonDrillBuilder.findSpecificMistakeHint(trapEx, "ni"))
     }
 
     private fun validateExercises(sourceName: String, exercises: List<N5Exercise>) {
