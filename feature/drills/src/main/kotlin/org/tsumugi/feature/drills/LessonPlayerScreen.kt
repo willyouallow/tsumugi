@@ -72,6 +72,10 @@ import org.tsumugi.core.designsystem.tsumugiCardBorder
 import org.tsumugi.core.nlp.KanaUtils
 import org.tsumugi.core.nlp.LessonCurriculumCatalog.ExerciseKind
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Download
+
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun LessonPlayerScreen(
@@ -83,11 +87,14 @@ fun LessonPlayerScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val isVoiceMissing by viewModel.audioEngine.isJapaneseVoiceMissing.collectAsStateWithLifecycle()
+    val hasStudioVocabPack by viewModel.audioEngine.hasStudioVocabPack.collectAsStateWithLifecycle()
+    val packDownload by viewModel.audioPackDownloader.state.collectAsStateWithLifecycle()
     val semantics = LocalTsumugiColors.current
     val context = LocalContext.current
     val step = state.currentStep
     val scrollState = rememberScrollState()
     var showExitConfirm by remember { mutableStateOf(false) }
+    var showCheatSheet by remember { mutableStateOf(false) }
 
     val needsExitConfirm = state.currentStepIndex > 0 && step !is LessonStep.Summary
     BackHandler(enabled = needsExitConfirm) {
@@ -97,6 +104,41 @@ fun LessonPlayerScreen(
     LaunchedEffect(state.currentStepIndex) {
         scrollState.scrollTo(0)
     }
+
+    // Smooth auto-scroll during full dialogue playback so active line stays in view
+    LaunchedEffect(state.activeDialogueLineIndex) {
+        val idx = state.activeDialogueLineIndex
+        val totalLines = state.lesson.dialogue.size
+        if (step is LessonStep.Dialogue && idx >= 0 && totalLines > 1 && scrollState.maxValue > 0) {
+            val targetPx = ((idx.toFloat() / (totalLines - 1).toFloat()) * scrollState.maxValue).toInt()
+            scrollState.animateScrollTo(targetPx)
+        }
+    }
+
+    // Section markers for the top quick-jump strip
+    val sectionAnchors = remember(state.steps) {
+        buildList<Pair<String, Int>> {
+            val tIdx = state.steps.indexOfFirst { it is LessonStep.Theory }
+            if (tIdx >= 0) add("Теория" to tIdx)
+            val dIdx = state.steps.indexOfFirst { it is LessonStep.Dialogue }
+            if (dIdx >= 0) add("Диалог" to dIdx)
+            val vIdx = state.steps.indexOfFirst { it is LessonStep.VocabAndKanji }
+            if (vIdx >= 0) add("Слова" to vIdx)
+            val eIdx = state.steps.indexOfFirst { it is LessonStep.Exercise && !it.isRetry }
+            if (eIdx >= 0) add("Практика" to eIdx)
+        }
+    }
+    val activeSectionLabel = when (step) {
+        is LessonStep.Theory -> "Теория"
+        is LessonStep.Dialogue -> "Диалог"
+        is LessonStep.VocabAndKanji -> "Слова"
+        is LessonStep.Exercise -> "Практика"
+        is LessonStep.Summary -> "Итог"
+        null -> ""
+    }
+    val canShowCheatSheet = step is LessonStep.Exercise &&
+        !state.lesson.isCheckpoint &&
+        (state.lesson.theorySlides.isNotEmpty() || state.resolvedGrammar.isNotEmpty())
 
     Scaffold(
         topBar = {
@@ -118,11 +160,13 @@ fun LessonPlayerScreen(
                         Icon(Icons.Outlined.Close, contentDescription = "Закрыть урок")
                     }
                     Column(modifier = Modifier.weight(1f)) {
-                        val headerTitle = if (state.lesson.isCheckpoint) {
-                            state.lesson.titleRu
-                        } else {
-                            val cleanTitle = state.lesson.titleRu.removePrefix("Урок ${state.lesson.number} · ")
-                            "Урок ${state.lesson.number} · $cleanTitle"
+                        val headerTitle = when {
+                            state.lesson.isCheckpoint -> state.lesson.titleRu
+                            state.lesson.id.startsWith("n3_bridge_") -> "N3 · Блок ${state.lesson.number}: ${state.lesson.titleRu}"
+                            else -> {
+                                val cleanTitle = state.lesson.titleRu.removePrefix("Урок ${state.lesson.number} · ")
+                                "Урок ${state.lesson.number} · $cleanTitle"
+                            }
                         }
                         Text(
                             text = headerTitle,
@@ -131,13 +175,47 @@ fun LessonPlayerScreen(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        val stepCaption = if (step is LessonStep.Exercise && step.isRetry) {
+                            "${state.lesson.stage} · Работа над ошибками (${state.currentRetryPosition}/${state.retryStepsTotal.coerceAtLeast(1)})"
+                        } else {
+                            val primaryIdx = (state.steps.take(state.currentStepIndex + 1).count { it !is LessonStep.Exercise || !it.isRetry })
+                                .coerceAtLeast(1)
+                            "${state.lesson.stage} · Шаг $primaryIdx из ${state.primaryStepCount.coerceAtLeast(1)}"
+                        }
                         Text(
-                            text = "${state.lesson.stage} · Шаг ${state.currentStepIndex + 1} из ${state.steps.size}",
+                            text = stepCaption,
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    HankoBadge(text = state.lesson.stage)
+                    if (canShowCheatSheet) {
+                        Surface(
+                            onClick = { showCheatSheet = true },
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Icon(
+                                    Icons.AutoMirrored.Outlined.MenuBook,
+                                    contentDescription = "Шпаргалка урока",
+                                    modifier = Modifier.size(14.dp),
+                                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                )
+                                Text(
+                                    text = "Шпаргалка",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                )
+                            }
+                        }
+                    } else {
+                        HankoBadge(text = state.lesson.stage)
+                    }
                 }
                 Spacer(modifier = Modifier.height(6.dp))
                 LinearProgressIndicator(
@@ -146,9 +224,52 @@ fun LessonPlayerScreen(
                         .fillMaxWidth()
                         .height(6.dp)
                         .clip(RoundedCornerShape(4.dp)),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = if (step is LessonStep.Exercise && step.isRetry) {
+                        MaterialTheme.colorScheme.tertiary
+                    } else {
+                        MaterialTheme.colorScheme.primary
+                    },
                     trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                 )
+                if (sectionAnchors.size >= 2 && step !is LessonStep.Summary && !state.isFocusedMistakePass) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                            .padding(top = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        sectionAnchors.forEach { (label, anchorIdx) ->
+                            val isCurrentSec = label == activeSectionLabel
+                            Surface(
+                                onClick = { viewModel.jumpToStep(anchorIdx) },
+                                shape = RoundedCornerShape(8.dp),
+                                color = if (isCurrentSec) {
+                                    MaterialTheme.colorScheme.primaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.surfaceContainerLow
+                                },
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (isCurrentSec) MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
+                                    else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                                ),
+                            ) {
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = if (isCurrentSec) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (isCurrentSec) {
+                                        MaterialTheme.colorScheme.onPrimaryContainer
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                                )
+                            }
+                        }
+                    }
+                }
             }
         },
         bottomBar = {
@@ -209,31 +330,106 @@ fun LessonPlayerScreen(
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            if (isVoiceMissing && !viewModel.audioEngine.hasBundledCourseAudio && (step is LessonStep.Dialogue || (step is LessonStep.Exercise && step.exercise.kind == ExerciseKind.LISTENING))) {
+            state.resumedFromStep?.let { resumedStep ->
                 Surface(
-                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.6f),
+                    color = semantics.knownMoss.copy(alpha = 0.14f),
                     shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, semantics.knownMoss.copy(alpha = 0.35f)),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
-                        modifier = Modifier.padding(12.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary)
                         Text(
-                            text = "На телефоне не установлен японский голос TTS.",
+                            text = "Продолжаем с шага $resumedStep из ${state.primaryStepCount}",
                             style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.weight(1f),
                         )
                         TextButton(
-                            onClick = {
-                                runCatching {
-                                    context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                                }
-                            },
+                            onClick = viewModel::restartLessonFromBeginning,
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                         ) {
-                            Text("Установить")
+                            Text("С начала")
+                        }
+                        IconButton(
+                            onClick = viewModel::dismissResumedNotice,
+                            modifier = Modifier.size(28.dp),
+                        ) {
+                            Icon(Icons.Outlined.Close, contentDescription = "Скрыть", modifier = Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
+
+            // Show 1-tap Studio Vocab Audio Pack CTA when system Japanese TTS is absent & pack isn't installed
+            val needsVocabOrTtsAudio = step is LessonStep.VocabAndKanji ||
+                step is LessonStep.Theory ||
+                (step is LessonStep.Exercise && !state.lesson.isJsonN5) ||
+                (step is LessonStep.Dialogue && !viewModel.audioEngine.hasBundledCourseAudio)
+            if (isVoiceMissing && !hasStudioVocabPack && needsVocabOrTtsAudio) {
+                Surface(
+                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.55f),
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f)),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary)
+                            Text(
+                                text = "Японский голос Android TTS не установлен — скачайте офлайн-аудиопак слов и каны (9.1 МБ, 2 986 записей) в 1 нажатие.",
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        if (packDownload.active) {
+                            LinearProgressIndicator(
+                                progress = { packDownload.progress },
+                                modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)),
+                            )
+                            if (packDownload.detail.isNotBlank()) {
+                                Text(
+                                    text = packDownload.detail,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        packDownload.error?.let { errMsg ->
+                            Text(
+                                text = errMsg,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(
+                                onClick = viewModel::downloadStudioAudioPack,
+                                enabled = !packDownload.active,
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                            ) {
+                                Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("Скачать аудиопак")
+                            }
+                            TextButton(
+                                onClick = {
+                                    runCatching {
+                                        context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                    }
+                                },
+                            ) {
+                                Text("Android TTS")
+                            }
                         }
                     }
                 }
@@ -270,6 +466,7 @@ fun LessonPlayerScreen(
                         onToggleRuby = viewModel::toggleUnknownKanjiRuby,
                         onTogglePeek = viewModel::togglePeekReading,
                         onSpeak = { jp, reading -> viewModel.speak(jp, reading) },
+                        onOpenSentenceXRay = viewModel::openSentenceXRay,
                     )
                 }
 
@@ -279,14 +476,15 @@ fun LessonPlayerScreen(
                         onToggleLiteral = viewModel::toggleLiteralDialogue,
                         onToggleAllPhonetics = viewModel::toggleAllPhoneticHints,
                         onToggleRuby = viewModel::toggleUnknownKanjiRuby,
+                        onToggleHideTranslation = viewModel::toggleHideDialogueTranslation,
+                        onToggleAudioOnly = viewModel::toggleDialogueAudioOnlyMode,
+                        onToggleSlowSpeed = viewModel::toggleDialogueSlowSpeed,
+                        onToggleShadowPause = viewModel::toggleDialogueShadowPause,
                         onTogglePeek = viewModel::togglePeekReading,
+                        onTogglePeekLine = viewModel::togglePeekDialogueLine,
                         onInspectToken = viewModel::inspectDialogueToken,
-                        onInspectKanji = viewModel::inspectKanji,
-                        onDismissInspect = viewModel::dismissInspectedWord,
-                        onMarkKnown = viewModel::markLexemeKnown,
-                        onMineWord = viewModel::mineInspectedWordToFsrs,
                         onPlayAll = viewModel::playFullDialogue,
-                        onSpeakLine = { jp, reading, key -> viewModel.speak(jp, reading, audioKey = key) },
+                        onSpeakLine = { jp, reading, key, rate -> viewModel.speak(jp, reading, audioKey = key, rateOverride = rate) },
                         onOpenSentenceXRay = viewModel::openSentenceXRay,
                     )
                 }
@@ -297,31 +495,44 @@ fun LessonPlayerScreen(
                         onSpeak = { jp, reading -> viewModel.speak(jp, reading) },
                         onInspectKanji = viewModel::inspectKanji,
                         onMarkKnown = viewModel::markLexemeKnown,
+                        onMineWord = viewModel::mineInspectedWordToFsrs,
+                        onToggleHideTranslations = viewModel::toggleHideVocabTranslations,
+                        onTogglePeekVocab = viewModel::togglePeekVocab,
                     )
                 }
 
                 is LessonStep.Exercise -> {
+                    val speakTarget = step.exercise.audioText?.ifBlank { step.exercise.promptJp } ?: step.exercise.promptJp
+                    val hasStudioForEx = remember(step.stepKey, hasStudioVocabPack) {
+                        viewModel.audioEngine.hasStudioAudio(audioKey = step.exercise.audioKey, text = speakTarget)
+                    }
                     ExerciseStepContent(
                         state = state,
                         step = step,
                         isVoiceMissing = isVoiceMissing,
+                        hasStudioAudioForExercise = hasStudioForEx,
                         onSelectOption = viewModel::selectOption,
                         onFillChange = viewModel::onFillInputChanged,
                         onSubmitFill = viewModel::submitFillBlank,
                         onTapAvailableTile = viewModel::tapAvailableTile,
                         onRemoveBuiltTile = viewModel::removeBuiltTile,
                         onCheckTiles = viewModel::checkTileOrder,
-                        onSpeak = { jp -> viewModel.speak(jp) },
-                        onSpeakSlow = { jp -> viewModel.audioEngine.speak(jp, rateOverride = 0.72f) },
+                        onSpeakExercise = { slow -> viewModel.speakExerciseAudio(step, slow = slow) },
+                        onSpeakSentence = { jp -> viewModel.speak(jp) },
+                        onOpenSentenceXRay = viewModel::openSentenceXRay,
                     )
                 }
 
                 is LessonStep.Summary -> {
                     LessonSummaryContent(
                         state = state,
+                        onRetryMissedOnly = viewModel::retryMissedExercisesOnly,
                         onRetryPractice = viewModel::retryPracticeSection,
+                        onQueueMissedGhosts = viewModel::queueMissedToGhosts,
                         onDripTodayBatch = viewModel::dripTodayCourseBatch,
                         onQueueFsrs = viewModel::queueLessonVocabToFsrs,
+                        onMarkKnownLexeme = viewModel::markLexemeKnown,
+                        onInspectKanji = viewModel::inspectKanji,
                         onOpenStory = onOpenStory,
                         onOpenNextLesson = onOpenNextLesson,
                         onFinish = onBack,
@@ -332,6 +543,30 @@ fun LessonPlayerScreen(
             }
             Spacer(modifier = Modifier.height(12.dp))
         }
+    }
+
+    // Proper bottom sheet for tapped dialogue words (always visible right under the user's thumb)
+    state.inspectedWord?.let { inspected ->
+        InspectedWordBottomSheet(
+            inspected = inspected,
+            knownKanji = state.knownKanji,
+            onDismiss = viewModel::dismissInspectedWord,
+            onSpeak = { jp, reading -> viewModel.speak(jp, reading) },
+            onInspectKanji = { ch ->
+                viewModel.dismissInspectedWord()
+                viewModel.inspectKanji(ch)
+            },
+            onMarkKnown = { viewModel.markLexemeKnown(inspected.lexeme) },
+            onMineFsrs = { viewModel.mineInspectedWordToFsrs(inspected.lexeme) },
+        )
+    }
+
+    if (showCheatSheet) {
+        LessonCheatSheetModal(
+            lesson = state.lesson,
+            grammar = state.resolvedGrammar,
+            onDismiss = { showCheatSheet = false },
+        )
     }
 
     state.inspectedKanji?.let { detail ->
@@ -491,8 +726,8 @@ fun LessonPlayerScreen(
     if (showExitConfirm) {
         AlertDialog(
             onDismissRequest = { showExitConfirm = false },
-            title = { Text("Прервать урок?") },
-            text = { Text("Текущие ответы этого прохождения не сохранятся. Выйти к карте курса?") },
+            title = { Text("Выйти из урока?") },
+            text = { Text("Прогресс сохранён автоматически — вы сможете продолжить с текущего шага позже.") },
             confirmButton = {
                 Button(
                     onClick = {
@@ -503,7 +738,7 @@ fun LessonPlayerScreen(
                 ) { Text("Выйти") }
             },
             dismissButton = {
-                TextButton(onClick = { showExitConfirm = false }) { Text("Продолжить") }
+                TextButton(onClick = { showExitConfirm = false }) { Text("Остаться") }
             },
         )
     }

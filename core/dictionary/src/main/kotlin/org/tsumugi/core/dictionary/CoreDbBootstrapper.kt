@@ -12,7 +12,7 @@ import java.util.zip.GZIPInputStream
  * cleanup of retired schema versions (`v1..v8_3`), and pure dictionary query helpers.
  */
 internal object CoreDbBootstrapper {
-    const val DB_FILE_NAME = "tsumugi_core_v8_8.db"
+    const val DB_FILE_NAME = "tsumugi_core_v8_9.db"
     internal const val ESTIMATED_UNPACKED_BYTES = 107_400_000L
 
     internal val LEGACY_DB_FILES = listOf(
@@ -33,6 +33,7 @@ internal object CoreDbBootstrapper {
         "tsumugi_core_v8_5.db",
         "tsumugi_core_v8_6.db",
         "tsumugi_core_v8_7.db",
+        "tsumugi_core_v8_8.db",
     )
 
     internal fun copyStreamWithProgress(

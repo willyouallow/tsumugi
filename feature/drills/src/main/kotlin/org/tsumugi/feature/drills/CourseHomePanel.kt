@@ -119,6 +119,7 @@ data class CourseHomeUiState(
     val n4Lessons: List<N5CourseLesson> = emptyList(),
     val n4Stories: Map<String, N5StoryAsset> = emptyMap(),
     val n4Checkpoints: Map<String, N5CheckpointAsset> = emptyMap(),
+    val activeDrafts: Map<String, LessonDraftSnapshot> = emptyMap(),
     val dripBanner: String? = null,
 ) {
     val isKanaGatePassed: Boolean
@@ -162,6 +163,7 @@ class CourseHomeViewModel @Inject constructor(
     prefsRepo: UserPreferencesRepository,
     private val n5CourseRepo: N5CourseRepository,
     private val dripCoordinator: CourseDripCoordinator,
+    progressStore: LessonProgressStore,
 ) : ViewModel() {
 
     private val courseAssetsFlow = MutableStateFlow(LoadedCourseAssets())
@@ -205,7 +207,8 @@ class CourseHomeViewModel @Inject constructor(
         queueSummaryFlow,
         courseAssetsFlow,
         dripBannerFlow,
-    ) { core, qSummary, assets, banner ->
+        progressStore.drafts,
+    ) { core, qSummary, assets, banner, drafts ->
         val (completed, knownKeys) = core.a
         CourseHomeUiState(
             completedLessons = completed,
@@ -223,6 +226,7 @@ class CourseHomeViewModel @Inject constructor(
             n4Lessons = assets.n4Lessons,
             n4Stories = assets.n4Stories,
             n4Checkpoints = assets.n4Checkpoints,
+            activeDrafts = drafts,
             dripBanner = banner,
         )
     }.stateIn(
@@ -626,10 +630,11 @@ fun CourseHomePanel(
             }
         }
 
-        // 3. Structured Deep Course (JLPT N5 · 25, JLPT N4 · 22, or Textbook Tracks inside Course)
+        // 3. Structured Deep Course (JLPT N5 · 25, JLPT N4 · 22, JLPT N3+ · 30+ blocks, or Textbook Tracks)
         if (n5Lessons.isNotEmpty() || n4Lessons.isNotEmpty()) {
-            // selectedCourseLevel: 5 = JLPT N5, 4 = JLPT N4, 0 = Textbooks (Genki / Minna / Tobira)
+            // selectedCourseLevel: 5 = JLPT N5, 4 = JLPT N4, 3 = JLPT N3→N1, 0 = Textbooks (Genki / Minna / Tobira)
             val isTextbooksSelected = selectedCourseLevel == 0
+            val isN3Selected = selectedCourseLevel == 3
             val isN4Selected = selectedCourseLevel == 4 && n4Lessons.isNotEmpty()
             val activeModules = if (isN4Selected) home.n4Modules else home.n5Modules
             val activeLessons = if (isN4Selected) n4Lessons else n5Lessons
@@ -644,25 +649,29 @@ fun CourseHomePanel(
             }
 
             item(key = "course_level_switcher") {
-                val n5DoneCount = n5Lessons.count { it.id in completedMap }
-                val n4DoneCount = n4Lessons.count { it.id in completedMap }
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                     SegmentedButton(
-                        selected = !isN4Selected && !isTextbooksSelected,
+                        selected = !isN4Selected && !isN3Selected && !isTextbooksSelected,
                         onClick = { selectedCourseLevel = 5 },
-                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 3),
-                        label = { Text("N5 ($n5DoneCount/${n5Lessons.size})", maxLines = 1, softWrap = false) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 4),
+                        label = { Text("N5", maxLines = 1, softWrap = false) },
                     )
                     SegmentedButton(
                         selected = isN4Selected,
                         onClick = { selectedCourseLevel = 4 },
-                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 3),
-                        label = { Text("N4 ($n4DoneCount/${n4Lessons.size})", maxLines = 1, softWrap = false) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 4),
+                        label = { Text("N4", maxLines = 1, softWrap = false) },
+                    )
+                    SegmentedButton(
+                        selected = isN3Selected,
+                        onClick = { selectedCourseLevel = 3 },
+                        shape = SegmentedButtonDefaults.itemShape(index = 2, count = 4),
+                        label = { Text("N3+", maxLines = 1, softWrap = false) },
                     )
                     SegmentedButton(
                         selected = isTextbooksSelected,
                         onClick = { selectedCourseLevel = 0 },
-                        shape = SegmentedButtonDefaults.itemShape(index = 2, count = 3),
+                        shape = SegmentedButtonDefaults.itemShape(index = 3, count = 4),
                         label = { Text("Учебники", maxLines = 1, softWrap = false) },
                     )
                 }
@@ -671,6 +680,72 @@ fun CourseHomePanel(
             if (isTextbooksSelected) {
                 item(key = "embedded_textbooks") {
                     EmbeddedTextbookSchedulesHost()
+                }
+            } else if (isN3Selected) {
+                val n3UnitsOnly = bridgeN3N1Lessons.filter { it.id.startsWith("n3_bridge_") }
+                val advancedLessons = bridgeN3N1Lessons.filter { !it.id.startsWith("n3_bridge_") }
+                val n3DoneCount = n3UnitsOnly.count { it.id in completedMap }
+                val nextN3Id = bridgeN3N1Lessons.firstOrNull { it.id !in completedMap }?.id
+
+                item(key = "course_header_N3") {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 2.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Мост JLPT N3 · 30 блоков",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                text = "140 правил, 750 слов, 378 кандзи и озвученные тексты N3–N2",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        HankoBadge(
+                            text = "$n3DoneCount / ${n3UnitsOnly.size}",
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        )
+                    }
+                }
+
+                items(n3UnitsOnly, key = { it.id }) { lesson ->
+                    val completion = completedMap[lesson.id]
+                    LessonRoadmapRow(
+                        lesson = lesson,
+                        completion = completion,
+                        draft = home.activeDrafts[lesson.id],
+                        isCurrent = lesson.id == nextN3Id && completion == null,
+                        onClick = { handleN5OrLegacyClick(lesson.id, lesson.stage) },
+                    )
+                }
+
+                if (advancedLessons.isNotEmpty()) {
+                    item(key = "advanced_n2_n1_header") {
+                        Text(
+                            text = "Продвинутый уровень N3→N1 (${advancedLessons.size} уроков)",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                    }
+                    items(advancedLessons, key = { it.id }) { lesson ->
+                        val completion = completedMap[lesson.id]
+                        LessonRoadmapRow(
+                            lesson = lesson,
+                            completion = completion,
+                            draft = home.activeDrafts[lesson.id],
+                            isCurrent = lesson.id == nextN3Id && completion == null,
+                            onClick = { handleN5OrLegacyClick(lesson.id, lesson.stage) },
+                        )
+                    }
                 }
             } else {
                 item(key = "course_header_$activeStageTag") {
@@ -781,6 +856,7 @@ fun CourseHomePanel(
                             N5LessonRoadmapRow(
                                 lesson = lesson,
                                 completion = completion,
+                                draft = home.activeDrafts[lesson.id],
                                 isCurrent = isCurrent,
                                 knownPercent = knownPct,
                                 onClick = { handleN5OrLegacyClick(lesson.id, activeStageTag) },
@@ -849,66 +925,6 @@ fun CourseHomePanel(
                 }
             }
         }
-
-        // 4. Clean Bridge Track (JLPT N3 -> N1 only; legacy v3 N5/N4 duplicates archived)
-        if (bridgeN3N1Lessons.isNotEmpty() && selectedCourseLevel != 0) {
-            item(key = "legacy_section_toggle") {
-                val isLegacyCollapsed = "legacy_n4_n1" in collapsedSet
-                Surface(
-                    onClick = {
-                        val updated = if (isLegacyCollapsed) collapsedSet - "legacy_n4_n1" else collapsedSet + "legacy_n4_n1"
-                        collapsedCsv = updated.joinToString(",")
-                    },
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.58f),
-                    border = tsumugiCardBorder(),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 6.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        HankoBadge(
-                            text = "N3–N1",
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Мост JLPT N3 → N1 (${bridgeN3N1Lessons.size} уроков)",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Text(
-                                text = "Средний и продвинутый японский после завершения N4",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Icon(
-                            if (isLegacyCollapsed) Icons.Outlined.ExpandMore else Icons.Outlined.ExpandLess,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-
-            if ("legacy_n4_n1" !in collapsedSet) {
-                items(bridgeN3N1Lessons, key = { it.id }) { lesson ->
-                    val completion = completedMap[lesson.id]
-                    LessonRoadmapRow(
-                        lesson = lesson,
-                        completion = completion,
-                        isCurrent = false,
-                        onClick = { handleN5OrLegacyClick(lesson.id, lesson.stage) },
-                    )
-                }
-            }
-        }
     }
 
     pendingSoftGateLessonId?.let { targetLessonId ->
@@ -945,26 +961,29 @@ fun CourseHomePanel(
 private fun N5LessonRoadmapRow(
     lesson: N5CourseLesson,
     completion: LessonCompletion?,
+    draft: LessonDraftSnapshot? = null,
     isCurrent: Boolean,
     knownPercent: Int = 0,
     onClick: () -> Unit,
 ) {
     val semantics = LocalTsumugiColors.current
     val isDone = completion != null
+    val hasDraft = draft != null && !isDone && draft.stepIndex > 0
 
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isCurrent) {
+            containerColor = if (isCurrent || hasDraft) {
                 MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.28f)
             } else {
                 MaterialTheme.colorScheme.surface
             },
         ),
         border = BorderStroke(
-            width = if (isCurrent) 1.5.dp else 1.dp,
+            width = if (isCurrent || hasDraft) 1.5.dp else 1.dp,
             color = when {
+                hasDraft -> MaterialTheme.colorScheme.tertiary
                 isCurrent -> MaterialTheme.colorScheme.primary
                 isDone -> semantics.knownMoss.copy(alpha = 0.45f)
                 else -> MaterialTheme.colorScheme.outlineVariant
@@ -984,6 +1003,7 @@ private fun N5LessonRoadmapRow(
                     .background(
                         when {
                             isDone -> semantics.knownMoss
+                            hasDraft -> MaterialTheme.colorScheme.tertiary
                             isCurrent -> MaterialTheme.colorScheme.primary
                             else -> MaterialTheme.colorScheme.surfaceContainerHighest
                         },
@@ -992,7 +1012,7 @@ private fun N5LessonRoadmapRow(
             ) {
                 when {
                     isDone -> Icon(Icons.Outlined.Check, contentDescription = "Пройден", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
-                    isCurrent -> Icon(Icons.Outlined.PlayArrow, contentDescription = "Текущий урок", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
+                    isCurrent || hasDraft -> Icon(Icons.Outlined.PlayArrow, contentDescription = "Текущий урок", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
                     else -> Text(text = "${lesson.number}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -1036,6 +1056,12 @@ private fun N5LessonRoadmapRow(
                     text = "✓ ${completion.bestScorePercent}%",
                     containerColor = semantics.knownMoss.copy(alpha = 0.2f),
                     contentColor = semantics.knownMoss,
+                )
+            } else if (hasDraft) {
+                HankoBadge(
+                    text = "Шаг ${draft!!.stepIndex + 1}/${draft.totalPrimarySteps}",
+                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 )
             } else if (isCurrent) {
                 HankoBadge(
@@ -1114,25 +1140,28 @@ private fun ruPlural(count: Int, one: String, few: String, many: String): String
 private fun LessonRoadmapRow(
     lesson: StructuredLesson,
     completion: LessonCompletion?,
+    draft: LessonDraftSnapshot? = null,
     isCurrent: Boolean,
     onClick: () -> Unit,
 ) {
     val semantics = LocalTsumugiColors.current
     val isDone = completion != null
+    val hasDraft = draft != null && !isDone && draft.stepIndex > 0
 
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isCurrent) {
+            containerColor = if (isCurrent || hasDraft) {
                 MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.28f)
             } else {
                 MaterialTheme.colorScheme.surface
             }
         ),
         border = BorderStroke(
-            width = if (isCurrent) 1.5.dp else 1.dp,
+            width = if (isCurrent || hasDraft) 1.5.dp else 1.dp,
             color = when {
+                hasDraft -> MaterialTheme.colorScheme.tertiary
                 isCurrent -> MaterialTheme.colorScheme.primary
                 isDone -> semantics.knownMoss.copy(alpha = 0.45f)
                 else -> MaterialTheme.colorScheme.outlineVariant
@@ -1152,6 +1181,7 @@ private fun LessonRoadmapRow(
                     .background(
                         when {
                             isDone -> semantics.knownMoss
+                            hasDraft -> MaterialTheme.colorScheme.tertiary
                             isCurrent -> MaterialTheme.colorScheme.primary
                             else -> MaterialTheme.colorScheme.surfaceContainerHighest
                         }
@@ -1165,7 +1195,7 @@ private fun LessonRoadmapRow(
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(20.dp),
                     )
-                    isCurrent -> Icon(
+                    isCurrent || hasDraft -> Icon(
                         Icons.Outlined.PlayArrow,
                         contentDescription = "Текущий урок",
                         tint = MaterialTheme.colorScheme.onPrimary,
@@ -1182,7 +1212,11 @@ private fun LessonRoadmapRow(
 
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = "Урок ${lesson.number} · ${lesson.titleRu}",
+                    text = if (lesson.id.startsWith("n3_bridge_")) {
+                        "Блок ${lesson.number} · ${lesson.titleRu}"
+                    } else {
+                        "Урок ${lesson.number} · ${lesson.titleRu}"
+                    },
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -1212,7 +1246,8 @@ private fun LessonRoadmapRow(
                         )
                     }
                     val metaText = if (lesson.id.startsWith("n3_bridge_")) {
-                        "Блок N3 · грамматика, 25 слов и 12 кандзи в FSRS"
+                        val kCount = if (lesson.number <= 18) 13 else 12
+                        "Блок N3 · 25 слов, $kCount кандзи и рассказ"
                     } else if (lesson.dialogue.isNotEmpty()) {
                         "${ruPlural(lesson.theorySlides.size, "слайд", "слайда", "слайдов")} · диалог · ${ruPlural(lesson.exercises.size, "задание", "задания", "заданий")}"
                     } else {
@@ -1232,6 +1267,12 @@ private fun LessonRoadmapRow(
                         text = "✓ ${completion.bestScorePercent}%",
                         containerColor = semantics.knownMoss.copy(alpha = 0.2f),
                         contentColor = semantics.knownMoss,
+                    )
+                } else if (hasDraft) {
+                    HankoBadge(
+                        text = "Шаг ${draft!!.stepIndex + 1}/${draft.totalPrimarySteps}",
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                     )
                 } else if (isCurrent) {
                     HankoBadge(

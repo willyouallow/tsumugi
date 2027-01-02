@@ -27,6 +27,10 @@ object LessonDrillBuilder {
         val promptRu: String,
         val promptJp: String = "",
         val audioText: String? = null,
+        val audioKey: String? = null,
+        val hintRu: String = "",
+        val grammarId: String? = null,
+        val commonTraps: Map<String, String> = emptyMap(),
         val options: List<String> = emptyList(),
         val correctIndex: Int = 0,
         val acceptedFillAnswers: List<String> = emptyList(),
@@ -35,64 +39,142 @@ object LessonDrillBuilder {
         val explanationRu: String,
     )
 
+    private val BLANK_PLACEHOLDER_RE = Regex("【[＿_　\\s]+】|（[＿_　\\s]+）|\\([＿_　\\s]+\\)|[＿_]{2,}")
+    private val JP_CHAR_RE = Regex("[\\u3040-\\u30FF\\u4E00-\\u9FFF]")
+
+    /**
+     * Resolves a natural full Japanese sentence for audio playback (both on correct and wrong answers),
+     * reconstructing blanked prompts with the canonical answer when [BuiltExercise.audioText] was omitted.
+     */
+    fun resolveAudioText(ex: BuiltExercise): String? {
+        ex.audioText?.trim()?.takeIf { it.isNotBlank() }?.let { return it }
+        if (ex.kind == LessonCurriculumCatalog.ExerciseKind.TILE_ORDER && ex.orderedTiles.isNotEmpty()) {
+            return ex.orderedTiles.joinToString("")
+        }
+        val prompt = ex.promptJp.trim()
+        if (prompt.isNotBlank() && BLANK_PLACEHOLDER_RE.containsMatchIn(prompt)) {
+            val fill = when (ex.kind) {
+                LessonCurriculumCatalog.ExerciseKind.CHOICE ->
+                    ex.options.getOrNull(ex.correctIndex)?.substringBefore("（")?.substringBefore("(")?.trim()
+                LessonCurriculumCatalog.ExerciseKind.FILL_BLANK ->
+                    ex.acceptedFillAnswers.firstOrNull()?.trim()
+                else -> null
+            }
+            if (!fill.isNullOrBlank() && JP_CHAR_RE.containsMatchIn(fill)) {
+                return BLANK_PLACEHOLDER_RE.replaceFirst(prompt, fill).replace(" ", "")
+            }
+        }
+        if (prompt.isNotBlank() && !BLANK_PLACEHOLDER_RE.containsMatchIn(prompt) && JP_CHAR_RE.containsMatchIn(prompt)) {
+            return prompt.substringBefore("（").trim().ifBlank { prompt }
+        }
+        return null
+    }
+
+    /** Matches a learner's incorrect answer against pedagogical traps for specific Russian feedback. */
+    fun findSpecificMistakeHint(ex: BuiltExercise, userInput: String): String? {
+        if (ex.commonTraps.isEmpty() || userInput.isBlank()) return null
+        val norm = KanaUtils.normalizeKanaAnswer(userInput)
+        if (norm.isBlank()) return null
+        for ((trap, hint) in ex.commonTraps) {
+            val normTrap = KanaUtils.normalizeKanaAnswer(trap)
+            if (normTrap.isBlank()) continue
+            val matched = if (normTrap.length <= 1) norm == normTrap else norm == normTrap || norm.contains(normTrap)
+            if (matched) return hint
+        }
+        return null
+    }
+
     fun buildForN5Lesson(
         lesson: N5CourseLesson,
         linkedGrammar: List<GrammarPoint>,
-        maxTotal: Int = 16,
+        maxTotal: Int = 18,
     ): List<BuiltExercise> {
-        val phaseA = mutableListOf<BuiltExercise>()
-        val phaseB = mutableListOf<BuiltExercise>()
-        val phaseC = mutableListOf<BuiltExercise>()
+        val authoredA = mutableListOf<BuiltExercise>()
+        val authoredB = mutableListOf<BuiltExercise>()
+        val authoredC = mutableListOf<BuiltExercise>()
 
-        // 1. Dynamic Phase A drills from conjugationDrillSpecs
-        lesson.conjugationDrillSpecs.take(6).forEachIndexed { idx, spec ->
-            buildConjugationExercise(spec, "${lesson.id}_conj_$idx")?.let { phaseA += it }
-        }
-
-        // 2. Partition authored exercises into A / B / C
+        // 1. Always preserve 100% of authored Phase A/B/C exercises (with explicit listen_ audio keys)
         lesson.exercises.forEachIndexed { idx, ex ->
-            val built = fromN5Exercise(ex, "${lesson.id}_ex_$idx")
+            val kind = runCatching {
+                LessonCurriculumCatalog.ExerciseKind.valueOf(ex.kind.uppercase())
+            }.getOrDefault(LessonCurriculumCatalog.ExerciseKind.CHOICE)
+            val explicitKey = if (kind == LessonCurriculumCatalog.ExerciseKind.LISTENING) {
+                "listen_${lesson.id}_$idx"
+            } else null
+            val built = fromN5Exercise(ex, "${lesson.id}_ex_$idx", audioKey = explicitKey)
             when (built.phase) {
-                "A" -> phaseA += built
-                "C" -> phaseC += built
-                else -> phaseB += built
+                "A" -> authoredA += built
+                "C" -> authoredC += built
+                else -> authoredB += built
             }
         }
 
-        // 3. Dynamic Phase B Bunpro Fill-Blank drills from linked DB v5 grammar points
-        val existingPrompts = (phaseA + phaseB + phaseC).mapTo(HashSet()) { it.promptJp }
-        var addedDynamicB = 0
+        // 2. Dynamic Phase A drills from conjugationDrillSpecs (alternating CHOICE and typed FILL_BLANK)
+        val dynamicA = mutableListOf<BuiltExercise>()
+        lesson.conjugationDrillSpecs.take(6).forEachIndexed { idx, spec ->
+            buildConjugationExercise(
+                spec = spec,
+                id = "${lesson.id}_conj_$idx",
+                typedProduction = idx % 2 == 1,
+            )?.let { dynamicA += it }
+        }
+
+        // 3. Dynamic Phase B Bunpro Fill-Blank drills from linked DB grammar points (zero answer leaks!)
+        val existingPrompts = (authoredA + authoredB + authoredC + dynamicA).mapTo(HashSet()) { it.promptJp }
+        val dynamicB = mutableListOf<BuiltExercise>()
         for (gp in linkedGrammar) {
-            if (addedDynamicB >= 3) break
+            if (dynamicB.size >= 3) break
             val fb = GrammarComparisonCatalog.buildFillBlankQuestion(gp) ?: continue
             val masked = "${fb.beforeBlank}【＿＿】${fb.afterBlank}"
             if (masked in existingPrompts) continue
             existingPrompts += masked
-            phaseB += BuiltExercise(
+            dynamicB += BuiltExercise(
                 id = "${lesson.id}_bunpro_${gp.id}",
                 phase = "B",
                 kind = LessonCurriculumCatalog.ExerciseKind.FILL_BLANK,
-                promptRu = "Вставь конструкцию 「${gp.titleJp}」 (${fb.translationRu})",
+                promptRu = "Дополни предложение по смыслу: «${fb.translationRu}»",
                 promptJp = masked,
                 audioText = "${fb.beforeBlank}${fb.acceptedAnswers.firstOrNull().orEmpty()}${fb.afterBlank}",
+                hintRu = fb.hintRu.ifBlank { "Формула: ${gp.formation}" },
+                grammarId = gp.id,
+                commonTraps = fb.commonTraps,
                 acceptedFillAnswers = fb.acceptedAnswers,
                 explanationRu = "${gp.titleJp}: ${gp.summaryRu}",
             )
-            addedDynamicB++
         }
 
-        val combined = phaseA + phaseB + phaseC
-        return if (combined.size <= maxTotal) combined else {
-            // Preserve balanced representation across phases when capping to maxTotal
-            val capA = minOf(phaseA.size, 6)
-            val capC = minOf(phaseC.size, 5)
-            val capB = (maxTotal - capA - capC).coerceAtLeast(2)
-            phaseA.take(capA) + phaseB.take(capB) + phaseC.take(capC)
+        // 4. Keep ALL authored exercises intact and fill remaining budget cleanly with dynamic drills
+        val authoredCount = authoredA.size + authoredB.size + authoredC.size
+        val dynamicBudget = (maxTotal - authoredCount).coerceAtLeast(0)
+        val (keptDynA, keptDynB) = if (dynamicA.size + dynamicB.size <= dynamicBudget) {
+            dynamicA to dynamicB
+        } else {
+            val targetB = minOf(dynamicB.size, 2.coerceAtMost(dynamicBudget))
+            val targetA = minOf(dynamicA.size, (dynamicBudget - targetB).coerceAtLeast(0))
+            val extraB = (dynamicBudget - targetA - targetB).coerceAtLeast(0)
+            dynamicA.take(targetA) to dynamicB.take(minOf(dynamicB.size, targetB + extraB))
+        }
+
+        // Put authored trap/exception drills first in Phase A, followed by dynamic conjugations
+        val combined = authoredA + keptDynA + authoredB + keptDynB + authoredC
+        return combined.map { ex ->
+            val resolvedAudio = resolveAudioText(ex)
+            if (resolvedAudio != ex.audioText) ex.copy(audioText = resolvedAudio) else ex
         }
     }
 
     fun buildForCheckpoint(questions: List<N5Exercise>, checkpointId: String): List<BuiltExercise> =
-        questions.mapIndexed { idx, ex -> fromN5Exercise(ex, "${checkpointId}_q_$idx") }
+        questions.mapIndexed { idx, ex ->
+            val kind = runCatching {
+                LessonCurriculumCatalog.ExerciseKind.valueOf(ex.kind.uppercase())
+            }.getOrDefault(LessonCurriculumCatalog.ExerciseKind.CHOICE)
+            val explicitKey = if (kind == LessonCurriculumCatalog.ExerciseKind.LISTENING) {
+                "listen_${checkpointId}_$idx"
+            } else null
+            val built = fromN5Exercise(ex, "${checkpointId}_q_$idx", audioKey = explicitKey)
+            val resolvedAudio = resolveAudioText(built)
+            if (resolvedAudio != built.audioText) built.copy(audioText = resolvedAudio) else built
+        }
 
     fun fromLegacyLesson(lesson: LessonCurriculumCatalog.StructuredLesson): List<BuiltExercise> =
         lesson.exercises.mapIndexed { idx, ex ->
@@ -103,13 +185,16 @@ object LessonDrillBuilder {
                 LessonCurriculumCatalog.ExerciseKind.LISTENING,
                 -> "C"
             }
-            BuiltExercise(
+            val built = BuiltExercise(
                 id = "${lesson.id}_leg_$idx",
                 phase = phase,
                 kind = ex.kind,
                 promptRu = ex.promptRu,
                 promptJp = ex.promptJp,
                 audioText = ex.audioText,
+                hintRu = ex.hintRu,
+                grammarId = ex.grammarId,
+                commonTraps = ex.commonTraps,
                 options = ex.options,
                 correctIndex = ex.correctIndex,
                 acceptedFillAnswers = ex.acceptedFillAnswers,
@@ -117,9 +202,11 @@ object LessonDrillBuilder {
                 acceptedTileOrders = ex.acceptedTileOrders,
                 explanationRu = ex.explanationRu,
             )
+            val resolvedAudio = resolveAudioText(built)
+            if (resolvedAudio != built.audioText) built.copy(audioText = resolvedAudio) else built
         }
 
-    fun fromN5Exercise(ex: N5Exercise, id: String): BuiltExercise {
+    fun fromN5Exercise(ex: N5Exercise, id: String, audioKey: String? = null): BuiltExercise {
         val kind = runCatching {
             LessonCurriculumCatalog.ExerciseKind.valueOf(ex.kind.uppercase())
         }.getOrDefault(LessonCurriculumCatalog.ExerciseKind.CHOICE)
@@ -130,6 +217,7 @@ object LessonDrillBuilder {
             promptRu = ex.promptRu,
             promptJp = ex.promptJp,
             audioText = ex.audioText,
+            audioKey = audioKey,
             options = ex.options,
             correctIndex = ex.correctIndex,
             acceptedFillAnswers = ex.acceptedFillAnswers,
@@ -139,7 +227,11 @@ object LessonDrillBuilder {
         )
     }
 
-    private fun buildConjugationExercise(spec: N5ConjugationDrillSpec, id: String): BuiltExercise? {
+    private fun buildConjugationExercise(
+        spec: N5ConjugationDrillSpec,
+        id: String,
+        typedProduction: Boolean = false,
+    ): BuiltExercise? {
         val wordClass = mapWordClass(spec.wordType) ?: return null
         val drillWord = DrillWord(
             kanji = spec.dictionaryForm,
@@ -196,13 +288,27 @@ object LessonDrillBuilder {
             .filter { it.isNotBlank() }
             .distinct()
 
+        val classLabelRu = when (wordClass) {
+            WordClass.GODAN -> "глагол 1-й группы (года́н)"
+            WordClass.ICHIDAN -> "глагол 2-й группы (итида́н)"
+            WordClass.SURU -> "неправильный глагол する"
+            WordClass.KURU -> "неправильный глагол 来る"
+            WordClass.ADJ_I -> "い-прилагательное"
+            WordClass.ADJ_NA -> "な-прилагательное"
+        }
+
         return BuiltExercise(
             id = id,
             phase = "A",
-            kind = LessonCurriculumCatalog.ExerciseKind.CHOICE,
-            promptRu = "Преобразуй «${spec.meaningRu}» в форму: $targetLabelRu",
+            kind = if (typedProduction) LessonCurriculumCatalog.ExerciseKind.FILL_BLANK else LessonCurriculumCatalog.ExerciseKind.CHOICE,
+            promptRu = if (typedProduction) {
+                "Введи форму ($targetLabelRu) для «${spec.meaningRu}»"
+            } else {
+                "Преобразуй «${spec.meaningRu}» в форму: $targetLabelRu"
+            },
             promptJp = "${spec.dictionaryForm}（${spec.reading}）",
             audioText = correctKanji,
+            hintRu = "Класс: $classLabelRu · можно вводить хираганой или ромадзи",
             options = options,
             correctIndex = correctIndex,
             acceptedFillAnswers = acceptedFillAnswers,

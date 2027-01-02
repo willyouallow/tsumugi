@@ -20,9 +20,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Brush
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -30,13 +33,15 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,7 +55,6 @@ import org.tsumugi.core.designsystem.tsumugiCardBorder
 import org.tsumugi.core.nlp.KanaUtils
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
-
 @Composable
 internal fun TheoryStepContent(
     slide: org.tsumugi.core.nlp.LessonCurriculumCatalog.TheorySlide,
@@ -67,6 +71,7 @@ internal fun TheoryStepContent(
     onToggleRuby: () -> Unit,
     onTogglePeek: (String) -> Unit,
     onSpeak: (String, String) -> Unit,
+    onOpenSentenceXRay: (String) -> Unit,
 ) {
     val hasAnyKanji = KanaUtils.containsKanji(slide.bodyRu) ||
         KanaUtils.containsKanji(slide.formulaBox) ||
@@ -117,16 +122,50 @@ internal fun TheoryStepContent(
     } else {
         slide.bodyRu
     }
+    val paragraphs = remember(displayedBody) {
+        displayedBody.split("\n\n", "\n").map { it.trim() }.filter { it.isNotEmpty() }
+    }
+    val isLongBody = displayedBody.length > 560 && paragraphs.size > 1
+    var expandFullBody by remember(slideNumber, slide.headingRu) { mutableStateOf(false) }
+
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = tsumugiCardBorder(),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Text(
-            text = parseBoldMarkdown(displayedBody),
-            style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp),
-            modifier = Modifier.padding(16.dp),
-        )
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (isLongBody && !expandFullBody) {
+                Text(
+                    text = parseBoldMarkdown(paragraphs.first()),
+                    style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp),
+                )
+                TextButton(
+                    onClick = { expandFullBody = true },
+                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                ) {
+                    Text("Показать подробное объяснение (${paragraphs.size - 1})")
+                    Spacer(Modifier.width(4.dp))
+                    Icon(Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(18.dp))
+                }
+            } else {
+                paragraphs.forEach { para ->
+                    Text(
+                        text = parseBoldMarkdown(para),
+                        style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp),
+                    )
+                }
+                if (isLongBody) {
+                    TextButton(
+                        onClick = { expandFullBody = false },
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                    ) {
+                        Text("Свернуть")
+                        Spacer(Modifier.width(4.dp))
+                        Icon(Icons.Outlined.ExpandLess, contentDescription = null, modifier = Modifier.size(18.dp))
+                    }
+                }
+            }
+        }
     }
 
     if (slide.formulaBox.isNotBlank()) {
@@ -149,7 +188,7 @@ internal fun TheoryStepContent(
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    text = displayedFormula,
+                    text = parseBoldMarkdown(displayedFormula),
                     style = MaterialTheme.typography.titleMedium.copy(lineHeight = 26.sp),
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -167,6 +206,8 @@ internal fun TheoryStepContent(
             val peekKey = "ex_${slideNumber}_$exIdx"
             val revealReading = showPhoneticHints || peekKey in peekedReadings
             val exTokens = exampleTokensByKey[peekKey].orEmpty()
+            val readingDuplicatesJp = ex.reading.isBlank() ||
+                KanaUtils.katakanaToHiragana(ex.reading.trim()) == KanaUtils.katakanaToHiragana(ex.jp.trim())
             Card(
                 onClick = { onSpeak(ex.jp, ex.reading) },
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -204,14 +245,31 @@ internal fun TheoryStepContent(
                                 modifier = Modifier.weight(1f),
                             )
                         }
-                        Icon(
-                            Icons.AutoMirrored.Outlined.VolumeUp,
-                            contentDescription = "Озвучить",
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp),
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Surface(
+                                onClick = { onOpenSentenceXRay(ex.jp) },
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            ) {
+                                Text(
+                                    text = "Разбор",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                )
+                            }
+                            Icon(
+                                Icons.AutoMirrored.Outlined.VolumeUp,
+                                contentDescription = "Озвучить",
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
-                    if (ex.reading.isNotBlank()) {
+                    if (!readingDuplicatesJp) {
                         if (revealReading) {
                             Text(
                                 text = ex.reading,
@@ -270,7 +328,7 @@ internal fun TheoryStepContent(
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
-                        text = "Частая ошибка",
+                        text = "Нюанс и частая ошибка",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.tertiary,
@@ -292,24 +350,29 @@ internal fun DialogueStepContent(
     onToggleLiteral: () -> Unit,
     onToggleAllPhonetics: () -> Unit,
     onToggleRuby: () -> Unit,
+    onToggleHideTranslation: () -> Unit,
+    onToggleAudioOnly: () -> Unit,
+    onToggleSlowSpeed: () -> Unit,
+    onToggleShadowPause: () -> Unit,
     onTogglePeek: (String) -> Unit,
+    onTogglePeekLine: (Int) -> Unit,
     onInspectToken: (DialogueTokenChip) -> Unit,
-    onInspectKanji: (String) -> Unit,
-    onDismissInspect: () -> Unit,
-    onMarkKnown: (org.tsumugi.core.model.Lexeme) -> Unit,
-    onMineWord: (org.tsumugi.core.model.Lexeme) -> Unit,
     onPlayAll: () -> Unit,
-    onSpeakLine: (String, String, String?) -> Unit,
+    onSpeakLine: (String, String, String?, Float?) -> Unit,
     onOpenSentenceXRay: (String) -> Unit,
 ) {
-    val semantics = LocalTsumugiColors.current
+    val slowRate = if (state.dialogueSlowSpeed) 0.75f else null
     HankoBadge(
         text = "МИНИ-ДИАЛОГ В КОНТЕКСТЕ",
         containerColor = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
     )
     Text(
-        text = "Послушайте диалог — нажмите на любое слово для разбора",
+        text = if (state.dialogueAudioOnlyMode) {
+            "Режим аудирования: слушайте реплики и открывайте текст по клику"
+        } else {
+            "Послушайте диалог — нажмите на любое слово для разбора"
+        },
         style = MaterialTheme.typography.titleLarge,
         fontWeight = FontWeight.Bold,
     )
@@ -331,6 +394,28 @@ internal fun DialogueStepContent(
             Text(if (state.isPlayingFullDialogue) "Остановить" else "Слушать диалог")
         }
         FilterChip(
+            selected = state.dialogueSlowSpeed,
+            onClick = onToggleSlowSpeed,
+            label = { Text(if (state.dialogueSlowSpeed) "0.75×" else "1.0×") },
+        )
+        FilterChip(
+            selected = state.dialogueShadowPause,
+            onClick = onToggleShadowPause,
+            label = { Text("Пауза-повтор") },
+        )
+        FilterChip(
+            selected = state.dialogueAudioOnlyMode,
+            onClick = onToggleAudioOnly,
+            leadingIcon = { Icon(Icons.Outlined.Headphones, contentDescription = null, modifier = Modifier.size(15.dp)) },
+            label = { Text("Только аудио") },
+        )
+        FilterChip(
+            selected = state.hideDialogueTranslation,
+            onClick = onToggleHideTranslation,
+            leadingIcon = { Icon(Icons.Outlined.VisibilityOff, contentDescription = null, modifier = Modifier.size(15.dp)) },
+            label = { Text("Без перевода") },
+        )
+        FilterChip(
             selected = state.showUnknownKanjiRuby,
             onClick = onToggleRuby,
             label = { Text("Фуригана") },
@@ -347,89 +432,35 @@ internal fun DialogueStepContent(
         )
     }
 
-    state.inspectedWord?.let { inspected ->
-        val lex = inspected.lexeme
-        val isKnown = inspected.status == org.tsumugi.core.model.KnowledgeStatus.KNOWN
-        val kanjiInWord = remember(lex.expression) { KanaUtils.extractUniqueKanji(lex.expression) }
-        Card(
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-            border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "${lex.expression}  (${lex.reading})",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            text = lex.glossRu.ifBlank { lex.glossEn },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    IconButton(onClick = onDismissInspect, modifier = Modifier.size(28.dp)) {
-                        Icon(Icons.Outlined.Close, contentDescription = "Закрыть", modifier = Modifier.size(18.dp))
-                    }
-                }
-                if (kanjiInWord.isNotEmpty()) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        kanjiInWord.forEach { ch ->
-                            val kKnown = ch in state.knownKanji
-                            Surface(
-                                onClick = { onInspectKanji(ch) },
-                                shape = RoundedCornerShape(8.dp),
-                                color = if (kKnown) semantics.knownMoss.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surface,
-                                border = BorderStroke(1.dp, if (kKnown) semantics.knownMoss else MaterialTheme.colorScheme.outlineVariant),
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                ) {
-                                    Text(text = ch, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                                    Icon(Icons.Outlined.Brush, contentDescription = null, modifier = Modifier.size(12.dp), tint = MaterialTheme.colorScheme.primary)
-                                }
-                            }
-                        }
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        onClick = { onMarkKnown(lex) },
-                        enabled = !isKnown,
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                    ) {
-                        Text(if (isKnown) "Знаю ✓" else "Уже знаю ✓")
-                    }
-                    Button(
-                        onClick = { onMineWord(lex) },
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                    ) {
-                        Text("+ В FSRS")
-                    }
-                }
+    var lastSceneShown = ""
+    state.lesson.dialogue.forEachIndexed { idx, line ->
+        if (line.sceneRu.isNotBlank() && line.sceneRu != lastSceneShown) {
+            lastSceneShown = line.sceneRu
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = "Сцена: ${line.sceneRu}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
             }
         }
-    }
-
-    state.lesson.dialogue.forEachIndexed { idx, line ->
         val isActive = state.activeDialogueLineIndex == idx
         val peekKey = "dlg_$idx"
+        val isLinePeeked = idx in state.peekedDialogueLines
+        val showJpText = !state.dialogueAudioOnlyMode || isLinePeeked
+        val showTranslation = !state.hideDialogueTranslation || isLinePeeked
         val revealReading = state.showPhoneticHints || peekKey in state.peekedReadings
+        val readingDuplicatesJp = line.reading.isBlank() ||
+            KanaUtils.katakanaToHiragana(line.reading.trim()) == KanaUtils.katakanaToHiragana(line.jp.trim())
         val chips = state.dialogueTokensByLine[idx].orEmpty()
         Card(
-            onClick = { onSpeakLine(line.jp, line.reading, "dlg_${state.lesson.id}_$idx") },
+            onClick = { onSpeakLine(line.jp, line.reading, "dlg_${state.lesson.id}_$idx", slowRate) },
             colors = CardDefaults.cardColors(
                 containerColor = if (isActive) {
                     MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
@@ -459,7 +490,7 @@ internal fun DialogueStepContent(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = line.speaker.take(1).uppercase(),
+                        text = line.speaker.trim().take(1).uppercase(),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                     )
@@ -480,93 +511,128 @@ internal fun DialogueStepContent(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Surface(
-                                onClick = { onOpenSentenceXRay(line.jp) },
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            ) {
-                                Text(
-                                    text = "Разбор",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                                )
+                            if (showJpText) {
+                                Surface(
+                                    onClick = { onOpenSentenceXRay(line.jp) },
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                ) {
+                                    Text(
+                                        text = "Разбор",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                    )
+                                }
                             }
                             Icon(
                                 Icons.AutoMirrored.Outlined.VolumeUp,
                                 contentDescription = "Озвучить реплику",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp),
                             )
                         }
                     }
-                    if (chips.isNotEmpty()) {
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(3.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                            itemVerticalAlignment = Alignment.Bottom,
+
+                    if (!showJpText) {
+                        Surface(
+                            onClick = { onTogglePeekLine(idx) },
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
-                            chips.forEach { chip ->
-                                if (chip.isWord) {
-                                    Surface(
-                                        onClick = { onInspectToken(chip) },
-                                        shape = RoundedCornerShape(6.dp),
-                                        color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                    ) {
-                                        Box(modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)) {
-                                            RubyTokenText(
-                                                surface = chip.surface,
-                                                reading = chip.reading,
-                                                showRuby = state.showUnknownKanjiRuby,
-                                                knownKanji = state.knownKanji,
-                                                textStyle = MaterialTheme.typography.titleMedium,
-                                            )
+                            Text(
+                                text = "Нажмите на карточку, чтобы прослушать · или сюда, чтобы открыть текст",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                            )
+                        }
+                    } else {
+                        if (chips.isNotEmpty()) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                itemVerticalAlignment = Alignment.Bottom,
+                            ) {
+                                chips.forEach { chip ->
+                                    if (chip.isWord) {
+                                        Surface(
+                                            onClick = { onInspectToken(chip) },
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                        ) {
+                                            Box(modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)) {
+                                                RubyTokenText(
+                                                    surface = chip.surface,
+                                                    reading = chip.reading,
+                                                    showRuby = state.showUnknownKanjiRuby,
+                                                    knownKanji = state.knownKanji,
+                                                    textStyle = MaterialTheme.typography.titleMedium,
+                                                )
+                                            }
                                         }
+                                    } else {
+                                        RubyTokenText(
+                                            surface = chip.surface,
+                                            reading = chip.reading,
+                                            showRuby = state.showUnknownKanjiRuby,
+                                            knownKanji = state.knownKanji,
+                                            textStyle = MaterialTheme.typography.titleMedium,
+                                        )
                                     }
-                                } else {
-                                    RubyTokenText(
-                                        surface = chip.surface,
-                                        reading = chip.reading,
-                                        showRuby = state.showUnknownKanjiRuby,
-                                        knownKanji = state.knownKanji,
-                                        textStyle = MaterialTheme.typography.titleMedium,
+                                }
+                            }
+                        } else {
+                            Text(text = line.jp, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        }
+                        if (!readingDuplicatesJp) {
+                            if (revealReading) {
+                                Text(
+                                    text = line.reading,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            } else {
+                                Surface(
+                                    onClick = { onTogglePeek(peekKey) },
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                ) {
+                                    Text(
+                                        text = "Показать чтение",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                                     )
                                 }
                             }
                         }
-                    } else {
-                        Text(text = line.jp, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    }
-                    if (line.reading.isNotBlank()) {
-                        if (revealReading) {
-                            Text(
-                                text = line.reading,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+                        if (showTranslation) {
+                            if (state.showLiteralDialogue && line.literalRu.isNotBlank()) {
+                                Text(
+                                    text = "Дословно: ${line.literalRu}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.secondary,
+                                )
+                            }
+                            Text(text = line.naturalRu, style = MaterialTheme.typography.bodyMedium)
                         } else {
                             Surface(
-                                onClick = { onTogglePeek(peekKey) },
+                                onClick = { onTogglePeekLine(idx) },
                                 shape = RoundedCornerShape(8.dp),
                                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                             ) {
                                 Text(
-                                    text = "Показать чтение",
+                                    text = "Показать перевод",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
                                 )
                             }
                         }
                     }
-                    if (state.showLiteralDialogue && line.literalRu.isNotBlank()) {
-                        Text(
-                            text = "Дословно: ${line.literalRu}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.secondary,
-                        )
-                    }
-                    Text(text = line.naturalRu, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
@@ -580,8 +646,19 @@ internal fun VocabKanjiStepContent(
     onSpeak: (String, String) -> Unit,
     onInspectKanji: (String) -> Unit,
     onMarkKnown: (org.tsumugi.core.model.Lexeme) -> Unit,
+    onMineWord: (org.tsumugi.core.model.Lexeme) -> Unit,
+    onToggleHideTranslations: () -> Unit,
+    onTogglePeekVocab: (String) -> Unit,
 ) {
     val semantics = LocalTsumugiColors.current
+    var showBonusVocab by remember(state.lesson.id) { mutableStateOf(false) }
+
+    val (coreVocab, bonusVocab) = remember(state.resolvedVocab, state.coreVocabContextByKey) {
+        val core = state.resolvedVocab.filter { it.knowledgeKey in state.coreVocabContextByKey }
+        val bonus = state.resolvedVocab.filter { it.knowledgeKey !in state.coreVocabContextByKey }
+        if (core.size >= 4) core to bonus else state.resolvedVocab to emptyList()
+    }
+
     HankoBadge(
         text = "ПАКЕТ УРОКА · ГРАММАТИКА, КАНДЗИ И СЛОВА",
         containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -593,8 +670,8 @@ internal fun VocabKanjiStepContent(
         fontWeight = FontWeight.Bold,
     )
     Text(
-        text = if (state.lesson.isJsonN5) {
-            "После сдачи урока (≥ ${state.lesson.passThresholdPercent}%) весь пакет откроется в очередь курса и будет поступать в повторения порциями по дневному лимиту. Знакомые слова можно сразу отметить «Знаю ✓»."
+        text = if (state.lesson.usesCourseDripQueue) {
+            "После сдачи урока (≥ ${state.lesson.passThresholdPercent}%) весь пакет откроется в очередь курса и будет поступать в повторения порциями. Знакомые слова отметьте «Знаю», а важные можно сразу отправить в FSRS."
         } else {
             "В конце урока все эти слова можно отправить в повторения для закрепления."
         },
@@ -674,56 +751,87 @@ internal fun VocabKanjiStepContent(
     }
 
     if (state.resolvedVocab.isNotEmpty()) {
-        Text(
-            text = "Слова урока (${state.resolvedVocab.size})",
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-        )
-        state.resolvedVocab.forEach { lex ->
-            val isKnown = lex.knowledgeKey in state.knownLexemeKeys
-            Card(
-                onClick = { onSpeak(lex.expression, lex.reading) },
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(
-                    1.dp,
-                    if (isKnown) semantics.knownMoss.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant,
-                ),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = if (bonusVocab.isNotEmpty()) {
+                    "Ключевые слова в уроке (${coreVocab.size})"
+                } else {
+                    "Слова урока (${state.resolvedVocab.size})"
+                },
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+            )
+            FilterChip(
+                selected = state.hideVocabTranslations,
+                onClick = onToggleHideTranslations,
+                leadingIcon = { Icon(Icons.Outlined.VisibilityOff, contentDescription = null, modifier = Modifier.size(15.dp)) },
+                label = { Text("Проверка себя", style = MaterialTheme.typography.labelSmall) },
+            )
+        }
+
+        coreVocab.forEach { lex ->
+            LessonVocabWordCard(
+                lex = lex,
+                contextSentence = state.coreVocabContextByKey[lex.knowledgeKey],
+                isKnown = lex.knowledgeKey in state.knownLexemeKeys,
+                isMined = lex.knowledgeKey in state.minedVocabKeys,
+                hideTranslation = state.hideVocabTranslations && lex.knowledgeKey !in state.peekedVocabKeys,
+                onSpeak = onSpeak,
+                onTogglePeek = { onTogglePeekVocab(lex.knowledgeKey) },
+                onMarkKnown = { onMarkKnown(lex) },
+                onMineWord = { onMineWord(lex) },
+            )
+        }
+
+        if (bonusVocab.isNotEmpty()) {
+            Surface(
+                onClick = { showBonusVocab = !showBonusVocab },
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = tsumugiCardBorder(),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
-                    modifier = Modifier.padding(12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text(text = lex.expression, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                        if (lex.reading.isNotBlank() && lex.reading != lex.expression) {
-                            PitchAccentDiagram(reading = lex.reading, pitchPattern = lex.pitchPattern)
-                        }
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = lex.glossRu.ifBlank { lex.glossEn },
-                            style = MaterialTheme.typography.bodyMedium,
+                            text = "Дополнительные слова пакета (${bonusVocab.size})",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = "Войдут в очередь курса после сдачи урока",
+                            style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Surface(
-                        onClick = { if (!isKnown) onMarkKnown(lex) },
-                        shape = RoundedCornerShape(8.dp),
-                        color = if (isKnown) semantics.knownMoss.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceContainerHigh,
-                    ) {
-                        Text(
-                            text = if (isKnown) "Знаю ✓" else "Знаю",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (isKnown) semantics.knownMoss else MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
-                        )
-                    }
                     Icon(
-                        Icons.AutoMirrored.Outlined.VolumeUp,
-                        contentDescription = "Озвучить",
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp),
+                        if (showBonusVocab) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            if (showBonusVocab) {
+                bonusVocab.forEach { lex ->
+                    LessonVocabWordCard(
+                        lex = lex,
+                        contextSentence = null,
+                        isKnown = lex.knowledgeKey in state.knownLexemeKeys,
+                        isMined = lex.knowledgeKey in state.minedVocabKeys,
+                        hideTranslation = state.hideVocabTranslations && lex.knowledgeKey !in state.peekedVocabKeys,
+                        onSpeak = onSpeak,
+                        onTogglePeek = { onTogglePeekVocab(lex.knowledgeKey) },
+                        onMarkKnown = { onMarkKnown(lex) },
+                        onMineWord = { onMineWord(lex) },
                     )
                 }
             }
@@ -733,16 +841,129 @@ internal fun VocabKanjiStepContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            state.lesson.vocabWords.forEach { w ->
+            state.lesson.vocabWords.forEach { rawKey ->
+                val cleanWord = rawKey.substringBefore(':').trim()
+                val cleanReading = rawKey.substringAfter(':', "").trim()
                 Surface(
-                    onClick = { onSpeak(w, "") },
+                    onClick = { onSpeak(cleanWord, cleanReading) },
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     border = tsumugiCardBorder(),
                 ) {
-                    Text(text = "$w", modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
+                    Text(text = cleanWord, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
                 }
             }
         }
     }
 }
+
+@Composable
+private fun LessonVocabWordCard(
+    lex: org.tsumugi.core.model.Lexeme,
+    contextSentence: String?,
+    isKnown: Boolean,
+    isMined: Boolean,
+    hideTranslation: Boolean,
+    onSpeak: (String, String) -> Unit,
+    onTogglePeek: () -> Unit,
+    onMarkKnown: () -> Unit,
+    onMineWord: () -> Unit,
+) {
+    val semantics = LocalTsumugiColors.current
+    val pitchReading = lex.reading.ifBlank { lex.expression }
+    val showPitch = lex.pitchPattern.isNotBlank() && pitchReading.isNotBlank()
+    Card(
+        onClick = {
+            onSpeak(lex.expression, lex.reading)
+            if (hideTranslation) onTogglePeek()
+        },
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(
+            1.dp,
+            if (isKnown) semantics.knownMoss.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant,
+        ),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(text = lex.expression, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                    if (showPitch) {
+                        PitchAccentDiagram(reading = pitchReading, pitchPattern = lex.pitchPattern)
+                    } else if (lex.reading.isNotBlank() && lex.reading != lex.expression) {
+                        Text(
+                            text = lex.reading,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    if (hideTranslation) {
+                        Text(
+                            text = "Нажмите, чтобы проверить перевод и услышать слово",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    } else {
+                        Text(
+                            text = lex.glossRu.ifBlank { lex.glossEn },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                Icon(
+                    Icons.AutoMirrored.Outlined.VolumeUp,
+                    contentDescription = "Озвучить",
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            if (!contextSentence.isNullOrBlank()) {
+                Text(
+                    text = "В уроке: $contextSentence",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Surface(
+                    onClick = { if (!isKnown) onMarkKnown() },
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (isKnown) semantics.knownMoss.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceContainerHigh,
+                ) {
+                    Text(
+                        text = if (isKnown) "Знаю ✓" else "Уже знаю",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (isKnown) semantics.knownMoss else MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                    )
+                }
+                if (!isKnown) {
+                    Surface(
+                        onClick = { if (!isMined) onMineWord() },
+                        shape = RoundedCornerShape(8.dp),
+                        color = if (isMined) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerHigh
+                        },
+                    ) {
+                        Text(
+                            text = if (isMined) "В FSRS ✓" else "+ В FSRS",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (isMined) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
